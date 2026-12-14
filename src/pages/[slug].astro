@@ -1,0 +1,70 @@
+---
+import { getEmDashEntry, getSeoMeta, decodeSlug, getSiteSettings } from "emdash";
+import { PortableText } from "emdash/ui";
+import { EmVBPage, resolveEmVBPage } from "@perkyzz/emvb/astro";
+import { EmVBMenuRuntime } from "@perkyzz/emvb/astro/menu";
+import { EmVBTabsRuntime } from "@perkyzz/emvb/astro/tabs";
+import Base from "../layouts/Base.astro";
+import { resolveStarterSiteIdentity } from "../utils/site-identity";
+
+const slug = decodeSlug(Astro.params.slug);
+
+if (!slug) {
+	return Astro.rewrite("/404");
+}
+
+// EmVB pages win over the site's own pages with the same slug.
+const emvb = await resolveEmVBPage(Astro);
+const found = emvb ? null : await getEmDashEntry("pages", slug);
+if (found?.error) throw found.error;
+
+// EmVB pages read site-wide styles on every request, so only site pages are cached.
+if (found && Astro.cache?.enabled) Astro.cache.set(found.cacheHint);
+
+const page = found?.entry;
+// EmVB types its entry data as unknown; it has the id, title and SEO fields used below.
+const entry = (emvb?.entry ?? page) as typeof page;
+if (!entry) {
+	return Astro.rewrite("/404");
+}
+const { siteTitle } = resolveStarterSiteIdentity(await getSiteSettings());
+
+const seo = getSeoMeta(entry, {
+	siteTitle,
+	siteUrl: Astro.url.origin,
+	path: Astro.url.pathname.replace(/\/$/, ""),
+});
+---
+
+{
+	emvb?.canvasMode === "blank" ? (
+		<EmVBPage page={emvb} standalone title={seo.title} description={seo.description} seo={seo}>
+			{emvb.needsTabsRuntime && <EmVBTabsRuntime />}
+			{emvb.needsMenuRuntime && <EmVBMenuRuntime />}
+		</EmVBPage>
+	) : (
+		<Base
+			title={seo.title}
+			pageTitle={seo.ogTitle}
+			description={seo.description}
+			canonical={seo.canonical}
+			content={{ collection: emvb?.collection ?? "pages", id: entry.data.id, slug }}
+			dir={emvb?.dir}
+			translations={emvb?.translations}
+		>
+			{emvb && (
+				<EmVBPage page={emvb}>
+					{emvb.needsTabsRuntime && <EmVBTabsRuntime />}
+					{emvb.needsMenuRuntime && <EmVBMenuRuntime />}
+				</EmVBPage>
+			)}
+			{page && (
+				<article>
+					<h1 {...page.edit.title}>{page.data.title}</h1>
+
+					<PortableText value={page.data.content} />
+				</article>
+			)}
+		</Base>
+	)
+}

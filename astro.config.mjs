@@ -1,0 +1,43 @@
+import node from "@astrojs/node";
+import { fileURLToPath } from "node:url";
+import react from "@astrojs/react";
+import { emvb } from "@perkyzz/emvb";
+import { defineConfig } from "astro/config";
+import emdash, { local } from "emdash/astro";
+import { sqlite } from "emdash/db";
+
+export default defineConfig({
+	output: "server",
+	adapter: node({
+		mode: "standalone",
+	}),
+	image: {
+		layout: "constrained",
+		responsiveStyles: true,
+	},
+	// The old site's address for the news list, and the homepage's own address as an EmVB page.
+	redirects: {
+		"/news-and-events": "/posts",
+		"/home": "/",
+	},
+	integrations: [
+		react(),
+		emdash({
+			database: sqlite({ url: "file:./data.db" }),
+			storage: local({
+				directory: "./uploads",
+				baseUrl: "/_emdash/api/media/file",
+			}),
+			plugins: [
+				emvb({ canvasStyles: ["/styles/site.css"] }),
+				{
+					id: "featured-limit",
+					version: "1.0.0",
+					format: "native",
+					entrypoint: fileURLToPath(new URL("./src/plugins/featured-limit.ts", import.meta.url)),
+				},
+			],
+		}),
+	],
+	devToolbar: { enabled: false },
+});

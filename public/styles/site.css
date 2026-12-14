@@ -1,0 +1,1527 @@
+/*
+ * What EmVB's editor has no setting for. Component values follow IBM's Carbon Design System
+ * (@carbon/styles 1.121); colours, sizes and spacing come from EmVB > Site styles.
+ * The same file is loaded in the EmVB canvas (canvasStyles in astro.config.mjs).
+ */
+
+/* A short page still reaches the bottom of the window. */
+body {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	margin: 0;
+	background: #fbf9f4;
+}
+
+main {
+	flex: 1;
+}
+
+/* Anchors stop below the sticky header at its full height. */
+html {
+	scroll-padding-top: calc(var(--nav-full-height, 3rem) + 1rem);
+}
+
+.emvb-root {
+	--ease: 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+	--ease-nav: 400ms cubic-bezier(0.4, 0.14, 0.3, 1);
+	--focus: var(--emvb-c-text-primary);
+	--focus-inset: var(--emvb-c-surface);
+
+	font-family: var(--emvb-f-body);
+	font-size: var(--emvb-fs-body-02);
+	line-height: 1.5;
+	color: var(--emvb-c-text-primary);
+	-webkit-font-smoothing: antialiased;
+}
+
+.emvb-root h1 {
+	text-wrap: balance;
+}
+
+/* Carbon focus: a 2px line inside the edge, with a second line of the opposite colour within it. */
+.emvb-root :is(a, button, summary, label, [tabindex]):focus-visible,
+.emvb-root .emvb-tabs > .emvb-tab-list > .emvb-tab-label:has(:focus-visible) {
+	outline: 2px solid var(--focus);
+	outline-offset: -2px;
+	box-shadow: inset 0 0 0 3px var(--focus-inset);
+}
+
+.emvb-root .emvb-tab:focus-visible {
+	outline: none;
+	box-shadow: none;
+}
+
+:is(.emvb-k-section-bids, .emvb-k-footer-component, .emvb-k-hero-video-toggle, .emvb-k-is-secondary) {
+	--focus: var(--emvb-c-brand-yellow);
+	--focus-inset: var(--emvb-c-surface-inverse);
+}
+
+/* Text links have no padding to draw the line in. */
+.emvb-root :is(.emvb-link, p a, li a, .emvb-k-nav-brand a):focus-visible {
+	outline-offset: 1px;
+	box-shadow: none;
+}
+
+/* Standalone links: a 34px tap area around 18px text. The negative margin keeps the layout as is. */
+.emvb-root a.emvb-link {
+	display: inline-block;
+	padding-block: 0.5rem;
+	margin-block: -0.5rem;
+}
+
+/* EmVB gives buttons a display value, which would beat the `hidden` attribute. */
+.emvb-root [hidden] {
+	display: none;
+}
+
+.emvb-root .emvb-button-icon {
+	width: 1rem;
+	height: 1rem;
+}
+
+/* Menu links fill their row, so the whole row is clickable. */
+.emvb-root .emvb-menu-item__link {
+	box-sizing: border-box;
+	width: 100%;
+}
+
+/* ---------- Header: Carbon UI shell ---------- */
+
+.emvb-k-nav-brand a {
+	display: block;
+}
+
+.emvb-k-nav-brand img {
+	display: block;
+}
+
+/* Compact bar while scrolling down: see src/scripts/nav-compact.ts. */
+.emvb-theme-header {
+	height: var(--nav-full-height, auto);
+	pointer-events: none;
+}
+
+.emvb-k-nav-component {
+	pointer-events: auto;
+}
+
+.emvb-root .emvb-k-nav-layout {
+	transition: min-height var(--ease-nav);
+}
+
+.emvb-root .emvb-k-nav-logo {
+	transition: width var(--ease-nav);
+}
+
+.emvb-root .emvb-k-nav-hotline {
+	transition: margin var(--ease-nav), background-color var(--ease);
+}
+
+.emvb-root .emvb-k-nav-layout {
+	flex-wrap: nowrap;
+}
+
+/* Small laptops: logo, menu and hotline only fit on one line when each gives up some room. */
+@media (min-width: 1025px) and (max-width: 1279.98px) {
+	.emvb-root .emvb-k-nav-brand {
+		padding-inline-end: 1rem;
+	}
+
+	.emvb-root .emvb-k-nav-logo {
+		width: clamp(140px, 43vw - 300px, 200px);
+	}
+
+	.emvb-root .emvb-k-nav-menu > ul > li > .emvb-menu-item__bar :is(.emvb-menu-item__link, .emvb-menu-item__toggle--label) {
+		padding-inline: clamp(0.5rem, 2vw - 0.75rem, 0.75rem);
+	}
+
+	.emvb-root .emvb-k-nav-hotline {
+		flex-shrink: 0;
+		margin-inline-end: 0;
+	}
+}
+
+/* Phones and tablets: the hotline sits against the menu button. */
+@media (max-width: 1024.98px) {
+	.emvb-root .emvb-k-nav-hotline {
+		margin-inline-end: 0;
+	}
+}
+
+@media (max-width: 767.98px) {
+	.emvb-root .emvb-k-nav-layout {
+		min-height: 64px;
+	}
+
+	/* 13.5rem: the hotline, the menu button and the gaps. */
+	.emvb-root .emvb-k-nav-logo {
+		width: min(160px, 100vw - 13.5rem);
+	}
+}
+
+.is-nav-compact .emvb-root .emvb-k-nav-layout {
+	min-height: 48px;
+}
+
+/* Width, not max-width: EmVB sets a fixed width, and only that can shrink smoothly. */
+.is-nav-compact .emvb-root .emvb-k-nav-logo {
+	width: min(120px, 100vw - 13.5rem);
+}
+
+.is-nav-compact .emvb-root .emvb-k-nav-hotline {
+	margin-block: 0;
+	margin-inline-end: 0;
+}
+
+.emvb-root .emvb-k-nav-menu :is(.emvb-menu-item__link, .emvb-menu-item__toggle--label) {
+	position: relative;
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	height: 3rem;
+	padding: 0 1rem;
+	color: var(--emvb-c-text-secondary);
+	white-space: nowrap;
+	transition: background-color var(--ease), color var(--ease);
+}
+
+.emvb-root .emvb-k-nav-menu :is(.emvb-menu-item__link, .emvb-menu-item__toggle--label):hover,
+.emvb-root .emvb-k-nav-menu [open] > .emvb-menu-item__toggle--label {
+	background: var(--emvb-c-surface-muted);
+	color: var(--emvb-c-text-primary);
+}
+
+.emvb-root .emvb-k-nav-menu .emvb-menu-item__link[aria-current="page"] {
+	color: var(--emvb-c-text-primary);
+}
+
+/* The line under an item grows from the left and leaves to the right. */
+.emvb-k-nav-menu > ul > li > .emvb-menu-item__bar :is(.emvb-menu-item__link, .emvb-menu-item__toggle--label)::after {
+	content: "";
+	position: absolute;
+	inset: auto 0 0;
+	height: 3px;
+	background: var(--emvb-c-brand-yellow);
+	transform: scaleX(0);
+	transform-origin: right;
+	transition: transform 240ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.emvb-k-nav-menu > ul > li:is(:hover, :has([open], [aria-current="page"])) > .emvb-menu-item__bar :is(.emvb-menu-item__link, .emvb-menu-item__toggle--label)::after {
+	transform: none;
+	transform-origin: left;
+}
+
+/* Menu panels (design/theme/menu-panels.mjs). The items fill the bar's height, so the pointer
+   never leaves them on its way down, and the panel hangs from the bar across the whole page. */
+.emvb-root .emvb-k-nav-layout > .emvb-k-nav-menu {
+	position: static;
+	align-self: stretch;
+	align-items: stretch;
+}
+
+.emvb-k-nav-menu > ul > li,
+.emvb-k-nav-menu > ul > li > .emvb-menu-item__bar,
+.emvb-k-nav-menu > ul > li > .emvb-menu-item__bar > .emvb-menu-item__disclosure {
+	display: flex;
+	align-items: stretch;
+}
+
+.emvb-root .emvb-k-nav-menu > ul > li > .emvb-menu-item__bar :is(.emvb-menu-item__link, .emvb-menu-item__toggle--label) {
+	height: auto;
+	min-height: 3rem;
+}
+
+.emvb-k-nav-component {
+	transition: background-color 150ms;
+}
+
+.emvb-k-nav-component:has(.emvb-k-nav-menu :is(.emvb-menu-item--mega:hover, [open])) {
+	background: var(--emvb-c-surface);
+}
+
+.emvb-k-nav-menu .emvb-menu-item--mega .emvb-menu-item__toggle::before {
+	transition: transform 240ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.emvb-k-nav-menu .emvb-menu-item--mega:is(:hover, :has([open])) .emvb-menu-item__toggle::before {
+	transform: translateY(2px) rotate(-135deg);
+}
+
+/* Panels stay rendered, so they can fade out as well as in. `--shown` is 1 for an open one.
+   `--wait` is the pause before a change: opening ignores a pointer that only crosses the menu. */
+.emvb-k-nav-menu .emvb-menu-item--mega {
+	--shown: 0;
+	--visibility: hidden;
+	--wait: 80ms;
+}
+
+.emvb-k-nav-menu .emvb-menu-item--mega:has([open]) {
+	--shown: 1;
+	--visibility: visible;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.emvb-k-nav-menu .emvb-menu-item--mega:hover:not([data-emvb-menu-dismissed]) {
+		--shown: 1;
+		--visibility: visible;
+	}
+
+	/* Moving to another menu: the old panel waits under the new one, so the page doesn't flash
+	   through. This also applies to a panel opened by a click. */
+	.emvb-k-nav-menu > ul:has(> .emvb-menu-item--mega:hover) > .emvb-menu-item--mega:not(:hover) {
+		--shown: 0;
+		--visibility: hidden;
+		--wait: 230ms;
+	}
+}
+
+.emvb-k-nav-menu .emvb-menu-item__disclosure::details-content {
+	content-visibility: visible;
+}
+
+.emvb-root .emvb-k-nav-menu .emvb-menu-panel.emvb-menu-panel--mega {
+	display: block;
+	z-index: calc(1 + var(--shown));
+	visibility: var(--visibility);
+	opacity: var(--shown);
+	inset: 100% 0 auto;
+	width: auto;
+	max-width: none;
+	max-height: calc(100dvh - var(--nav-full-height, 5rem));
+	margin: 0;
+	overflow: auto;
+	border-block-start: 1px solid var(--emvb-c-border);
+	box-shadow: 0 8px 16px rgb(0 0 0 / 0.12);
+	transition: opacity 150ms var(--wait), visibility 150ms var(--wait);
+}
+
+.emvb-k-nav-menu .emvb-k-mega-menu-component {
+	translate: 0 calc((var(--shown) - 1) * 0.75rem);
+	transition: translate 240ms cubic-bezier(0, 0, 0.38, 0.9) var(--wait);
+}
+
+.emvb-root a.emvb-k-mega-menu-feature {
+	transition: background-color var(--ease);
+}
+
+.emvb-root a.emvb-k-mega-menu-feature:hover {
+	background: var(--emvb-c-brand-yellow-hover);
+}
+
+.emvb-k-nav-panel-menu .emvb-menu-item__toggle::before {
+	transition: transform 240ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.emvb-k-nav-panel-menu [open] > .emvb-menu-item__toggle::before {
+	transform: translateY(2px) rotate(-135deg);
+}
+
+/* Long post titles stop after three lines. */
+.emvb-k-mega-menu-download .emvb-k-mega-menu-item-title {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+}
+
+.emvb-k-mega-menu-component svg {
+	flex-shrink: 0;
+}
+
+/* Descriptions line up in a second column. */
+@media (min-width: 1025px) {
+	.emvb-root .emvb-k-mega-menu-row-content > :first-child {
+		flex: 0 0 12rem;
+	}
+
+	.emvb-k-mega-menu-group + .emvb-k-mega-menu-group {
+		margin-block-start: var(--emvb-s-spacing-05);
+		padding-block-start: var(--emvb-s-spacing-06);
+		border-block-start: 1px solid var(--emvb-c-border);
+	}
+}
+
+.emvb-root .emvb-k-nav-menu .emvb-menu-panel {
+	width: 12.5rem;
+	padding: 0;
+	background: var(--emvb-c-surface);
+	color: var(--emvb-c-text-primary);
+	border: 0;
+	border-radius: 0;
+	box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+}
+
+/* Carbon's menu icon stands in for the word, which stays as the button's name. */
+.emvb-root .emvb-k-nav-menu-button {
+	font-size: 0;
+}
+
+.emvb-k-nav-menu-button::before {
+	content: "";
+	width: 1.25rem;
+	height: 1.25rem;
+	background: currentColor;
+	mask: center / contain no-repeat
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 12H14V13H2zM2 9H14V10H2zM2 6H14V7H2zM2 3H14V4H2z'/%3E%3C/svg%3E");
+}
+
+/* Phone panel: Carbon side navigation. Submenus open in place, not as a floating box. */
+.emvb-popup .emvb-root.emvb-root {
+	background: none;
+}
+
+.emvb-popup__dialog {
+	background: var(--emvb-c-background, #fbf9f4);
+	color: #15130e;
+}
+
+.emvb-popup .emvb-popup__close {
+	width: 3rem;
+	height: 3rem;
+	border-radius: 0;
+	margin: -1.5rem -1.5rem 0 0.5rem;
+	top: -1.5rem;
+}
+
+.emvb-popup .emvb-popup__close:focus-visible {
+	outline: 2px solid #15130e;
+	outline-offset: -2px;
+}
+
+.emvb-popup__content {
+	clear: both;
+}
+
+.emvb-root .emvb-k-nav-panel-menu .emvb-menu-item {
+	border-block-end: 1px solid var(--emvb-c-border);
+}
+
+.emvb-root .emvb-k-nav-panel-menu .emvb-menu-item__bar.emvb-menu-item__bar {
+	width: 100%;
+}
+
+.emvb-root .emvb-k-nav-panel-menu .emvb-menu-item__disclosure {
+	flex: 1;
+}
+
+.emvb-root .emvb-k-nav-panel-menu :is(.emvb-menu-item__link, .emvb-menu-item__toggle--label) {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	justify-content: space-between;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 3rem;
+	padding: 0 0.5rem;
+}
+
+.emvb-root .emvb-k-nav-panel-menu .emvb-menu-panel,
+.emvb-root .emvb-k-nav-panel-menu .emvb-menu-panel.emvb-menu-panel--mega {
+	position: static;
+	width: auto;
+	max-width: none;
+	padding: 0 0 var(--emvb-s-spacing-03) var(--emvb-s-spacing-05);
+	border: 0;
+	box-shadow: none;
+	background: none;
+	font-weight: 400;
+}
+
+.emvb-root .emvb-k-nav-panel-menu .emvb-menu-panel .emvb-menu-item {
+	border: 0;
+}
+
+/* Submenus unfold. Browsers without these properties open them at once. */
+.emvb-root .emvb-k-nav-panel-menu {
+	interpolate-size: allow-keywords;
+}
+
+.emvb-root .emvb-k-nav-panel-menu .emvb-menu-panel.emvb-menu-panel--mega {
+	display: block;
+}
+
+.emvb-k-nav-panel-menu .emvb-menu-item__disclosure::details-content {
+	block-size: 0;
+	overflow: clip;
+	transition: block-size 240ms cubic-bezier(0.2, 0, 0.38, 0.9), content-visibility 240ms allow-discrete;
+}
+
+.emvb-k-nav-panel-menu .emvb-menu-item__disclosure[open]::details-content {
+	block-size: auto;
+}
+
+/* EmVB slides the phone menu in; this slides it out again. */
+.emvb-popup--right {
+	transition: display 240ms allow-discrete;
+}
+
+.emvb-popup--right .emvb-popup__dialog {
+	transition: translate 240ms cubic-bezier(0.2, 0, 1, 0.9);
+}
+
+.emvb-popup--right .emvb-popup__backdrop {
+	transition: opacity 240ms;
+
+	@starting-style {
+		opacity: 0;
+	}
+}
+
+.emvb-popup--right[hidden] {
+	pointer-events: none;
+
+	.emvb-popup__dialog {
+		translate: 100% 0;
+	}
+
+	.emvb-popup__backdrop {
+		opacity: 0;
+	}
+}
+
+/* ---------- Homepage ---------- */
+
+.emvb-k-hero-video-toggle:focus-visible {
+	position: relative;
+}
+
+/* Carbon line tabs, on one line that scrolls sideways on phones. */
+.emvb-root .emvb-tab-list {
+	flex-wrap: nowrap;
+	overflow: auto hidden;
+	border: 0;
+	box-shadow: inset 0 -1px var(--emvb-c-border);
+}
+
+.emvb-root .emvb-tab-label {
+	flex: none;
+	margin: 0;
+	padding: 0.6875rem 1rem;
+	border-block-end: 2px solid transparent;
+	color: var(--emvb-c-text-secondary);
+	font-size: var(--emvb-fs-body-01);
+	line-height: 1.28572;
+	letter-spacing: 0.16px;
+	transition: color var(--ease), border-color var(--ease);
+}
+
+.emvb-root .emvb-tab-label:hover {
+	border-color: var(--emvb-c-text-secondary);
+	color: var(--emvb-c-text-primary);
+}
+
+.emvb-root .emvb-tab-label:has([aria-selected="true"]) {
+	border-color: var(--emvb-c-text-primary);
+	color: var(--emvb-c-text-primary);
+	font-weight: 600;
+}
+
+/* Steps to a new connection. The cards are laid out in EmVB, one below the other.
+   src/scripts/connection-steps.ts adds .is-pinned: one card at a time while the page scrolls. */
+.emvb-k-steps-component svg {
+	max-width: 100%;
+	height: auto;
+}
+
+.emvb-root .emvb-k-steps-component nav a[aria-current],
+.emvb-root .emvb-k-steps-component nav a:has(~ [aria-current]) {
+	color: var(--emvb-c-text-primary);
+}
+
+/* The line from each step's 16px icon to the next one. Yellow once the step is done. */
+.emvb-k-steps-component nav a:not(:last-child)::after {
+	content: "";
+	position: absolute;
+	top: calc(50% + 8px);
+	left: calc(var(--emvb-s-spacing-02) + 7px);
+	width: 2px;
+	height: calc(100% - 16px);
+	background: var(--emvb-c-border);
+	pointer-events: none;
+}
+
+.emvb-k-steps-component nav a:has(~ [aria-current])::after {
+	background: var(--emvb-c-brand-yellow);
+}
+
+@media (max-width: 1024px) {
+	.emvb-k-steps-component nav a:not(:last-child)::after {
+		top: calc(50% - 1px);
+		left: calc(50% + 8px);
+		width: calc(100% - 16px);
+		height: 2px;
+	}
+}
+
+.emvb-root .emvb-k-steps-component nav a[aria-current] {
+	font-weight: 600;
+}
+
+/* Carbon's icons for the current step and the ones before it. */
+.emvb-k-steps-component nav a:is([aria-current], :has(~ [aria-current])) svg {
+	background: currentColor;
+	mask: var(--step-icon) center / contain;
+}
+
+.emvb-k-steps-component nav a:is([aria-current], :has(~ [aria-current])) path {
+	display: none;
+}
+
+.emvb-k-steps-component nav a:has(~ [aria-current]) {
+	--step-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M14 21.414 9 16.413 10.413 15 14 18.586 21.585 11 23 12.415 14 21.414z'/%3E%3Cpath d='M16,2A14,14,0,1,0,30,16,14,14,0,0,0,16,2Zm0,26A12,12,0,1,1,28,16,12,12,0,0,1,16,28Z'/%3E%3C/svg%3E");
+}
+
+.emvb-k-steps-component nav a[aria-current] {
+	--step-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M23.7642,6.8593l1.2851-1.5315A13.976,13.976,0,0,0,20.8672,2.887l-.6836,1.8776A11.9729,11.9729,0,0,1,23.7642,6.8593Z'/%3E%3Cpath d='M27.81,14l1.9677-.4128A13.8888,13.8888,0,0,0,28.14,9.0457L26.4087,10A12.52,12.52,0,0,1,27.81,14Z'/%3E%3Cpath d='M20.1836,27.2354l.6836,1.8776a13.976,13.976,0,0,0,4.1821-2.4408l-1.2851-1.5315A11.9729,11.9729,0,0,1,20.1836,27.2354Z'/%3E%3Cpath d='M26.4087,22,28.14,23a14.14,14.14,0,0,0,1.6382-4.5872L27.81,18.0659A12.1519,12.1519,0,0,1,26.4087,22Z'/%3E%3Cpath d='M16,30V2a14,14,0,0,0,0,28Z'/%3E%3C/svg%3E");
+}
+
+/* Short windows (a phone on its side, a zoomed-in page) keep the plain stack. */
+@media (min-height: 34rem) {
+	.emvb-root .emvb-k-steps-component.is-pinned {
+		--pin-height: min(100svh - var(--nav-full-height, 5rem) - 3rem, 36rem);
+		/* Every card gets 40% of a window of scrolling. */
+		height: calc(var(--pin-height) + 11 * 40svh);
+	}
+
+	.emvb-root .is-pinned > :first-child {
+		position: sticky;
+		top: calc(50svh + var(--nav-full-height, 5rem) / 2 - var(--pin-height) / 2);
+		height: var(--pin-height);
+		grid-template-rows: minmax(0, 1fr);
+	}
+
+	.emvb-root .is-pinned nav {
+		justify-content: space-between;
+	}
+
+	.emvb-root .is-pinned nav a {
+		flex: 1;
+	}
+
+	.emvb-root .is-pinned nav + * {
+		display: grid;
+		grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+	}
+
+	.emvb-root .is-pinned nav + * > * {
+		grid-area: 1 / 1;
+		grid-template-rows: minmax(0, 1fr);
+		opacity: 0;
+		transition: opacity 240ms cubic-bezier(0.2, 0, 0.38, 0.9);
+	}
+
+	.emvb-root .is-pinned nav + * > .is-open {
+		z-index: 1;
+		opacity: 1;
+	}
+
+	/* The drawing fits its box whatever the box's shape. */
+	.emvb-root .is-pinned nav + * :is(svg, :has(> svg)) {
+		width: 100%;
+		height: 100%;
+	}
+
+	/* Its lines draw themselves, then the fills cover what is behind. */
+	.is-pinned .is-open path {
+		animation: step-fill 400ms 350ms backwards;
+	}
+
+	.is-pinned .is-open [pathLength] {
+		animation: step-draw 900ms cubic-bezier(0.4, 0.14, 0.3, 1), step-fill 400ms 350ms backwards;
+	}
+
+	@keyframes step-draw {
+		from {
+			stroke-dasharray: 1;
+			stroke-dashoffset: 1;
+		}
+
+		to {
+			stroke-dasharray: 1;
+			stroke-dashoffset: 0;
+		}
+	}
+
+	@keyframes step-fill {
+		from {
+			fill-opacity: 0;
+		}
+	}
+
+	@media (max-width: 1024px) {
+		.emvb-root .is-pinned > :first-child {
+			grid-template-rows: auto minmax(0, 1fr);
+		}
+
+		/* The drawing takes what the text leaves. */
+		.emvb-root .is-pinned nav + * > * {
+			grid-template-rows: minmax(0, 1fr) auto;
+		}
+	}
+}
+
+/* Carbon data table, size lg. */
+.emvb-root .emvb-data-table :is(th, td) {
+	min-width: 0;
+	padding: 0.9375rem 1rem;
+	border: 0;
+	font-size: var(--emvb-fs-body-01);
+	line-height: 1.28572;
+	letter-spacing: 0.16px;
+}
+
+.emvb-root .emvb-data-table th {
+	background: var(--emvb-c-border);
+	font-weight: 600;
+}
+
+.emvb-root .emvb-data-table td {
+	background: var(--emvb-c-surface);
+	border-block-end: 1px solid var(--emvb-c-border);
+	color: var(--emvb-c-text-secondary);
+	transition: background-color var(--ease);
+}
+
+.emvb-root .emvb-data-table tr:hover td {
+	background: var(--emvb-c-surface-muted);
+	color: var(--emvb-c-text-primary);
+}
+
+/* Payment offices: Carbon's expandable rows. Opening
+   takes 240ms, Carbon's time for an expanding part of a page. See src/scripts/office-maps.ts. */
+@media (scripting: enabled) {
+	main [data-office-panels] {
+		display: none;
+	}
+}
+
+.emvb-k-offices-table {
+	--open: 240ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+/* Fixed, so the columns stay put when a name turns bold. */
+.emvb-k-offices-table table {
+	table-layout: fixed;
+}
+
+.emvb-k-offices-table tbody tr {
+	position: relative;
+}
+
+.emvb-root .emvb-k-offices-table tbody td {
+	vertical-align: middle;
+	transition: background-color var(--open), box-shadow var(--open), border-color var(--open);
+}
+
+.emvb-root .emvb-k-offices-table tbody tr:not(.office-detail) td {
+	height: 2rem;
+	padding-block: 0.5rem;
+}
+
+.office-area {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--emvb-c-text-primary);
+	font: inherit;
+	letter-spacing: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+/* The rest of the row works like the area's name. */
+.office-area::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.office-area::before {
+	content: "";
+	flex: none;
+	width: 1rem;
+	height: 1rem;
+	background: currentColor;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 11 3 6 3.7 5.3 8 9.6 12.3 5.3 13 6z'/%3E%3C/svg%3E") center / contain no-repeat;
+	transition: transform var(--open);
+}
+
+.emvb-root .office-area:focus-visible {
+	outline: none;
+	box-shadow: none;
+}
+
+.office-area:focus-visible::after {
+	outline: 2px solid var(--focus);
+	outline-offset: -2px;
+}
+
+.office-list {
+	display: flex;
+	flex-wrap: wrap;
+	column-gap: 1.5rem;
+}
+
+/* A dot marks the office whose details are open. */
+.office-button {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 2rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--emvb-c-text-secondary);
+	font: inherit;
+	letter-spacing: inherit;
+	text-align: start;
+	cursor: pointer;
+	transition: color var(--open);
+}
+
+.office-button::before {
+	content: "";
+	box-sizing: border-box;
+	flex: none;
+	width: 0.625rem;
+	height: 0.625rem;
+	border: 1px solid transparent;
+	border-radius: 50%;
+	background: color-mix(in srgb, var(--emvb-c-text-secondary) 45%, transparent);
+	transition: background-color var(--open), border-color var(--open), scale var(--open);
+}
+
+.office-button:hover {
+	color: var(--emvb-c-text-primary);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.office-button[aria-expanded="true"] {
+	color: var(--emvb-c-text-primary);
+}
+
+/* The ring keeps yellow visible on the sand colour. */
+.office-button[aria-expanded="true"]::before {
+	border-color: var(--emvb-c-text-primary);
+	background: var(--emvb-c-brand-yellow);
+	scale: 1.2;
+}
+
+.emvb-root .office-button:focus-visible {
+	outline-offset: 1px;
+	box-shadow: none;
+}
+
+/* The open area: yellow bar, bold name, and its panel in the same colour. */
+.emvb-root .emvb-k-offices-table :is(tr.is-open, tr.is-open + .office-detail) td {
+	background: var(--emvb-c-surface-muted);
+}
+
+.emvb-root .emvb-k-offices-table td:first-child {
+	box-shadow: inset 0 0 var(--emvb-c-brand-yellow);
+}
+
+.emvb-root .emvb-k-offices-table :is(tr.is-open, tr.is-open + .office-detail) td:first-child {
+	box-shadow: inset 4px 0 var(--emvb-c-brand-yellow);
+}
+
+.emvb-root .emvb-k-offices-table tr.is-open td {
+	border-block-end-color: var(--emvb-c-surface-muted);
+}
+
+.is-open .office-area {
+	font-weight: 600;
+}
+
+.is-open .office-area::before {
+	transform: rotate(180deg);
+}
+
+/* The panel slides open. Closed, it is out of reach of the keyboard and screen readers. */
+.office-detail {
+	visibility: hidden;
+	transition: visibility var(--open);
+}
+
+.is-open + .office-detail {
+	visibility: visible;
+}
+
+.emvb-root .emvb-k-offices-table .office-detail td {
+	padding: 0;
+	border: 0;
+	color: var(--emvb-c-text-primary);
+}
+
+.office-detail td > div {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows var(--open);
+}
+
+.is-open + .office-detail td > div {
+	grid-template-rows: 1fr;
+}
+
+.office-detail td > div > div {
+	min-height: 0;
+	overflow: hidden;
+}
+
+/* Changing office: the new details fade in. */
+.office-detail [data-office] {
+	animation: office-in 400ms cubic-bezier(0, 0, 0.3, 1);
+}
+
+@keyframes office-in {
+	from {
+		opacity: 0;
+		translate: 0 0.75rem;
+	}
+}
+
+/* The panel has the address. Until the map is there, its button isn't needed either. */
+[data-office-panels] .emvb-map-address,
+.office-detail :is(.emvb-map-address, .emvb-map-load, .emvb-map-note) {
+	display: none;
+}
+
+.office-detail .emvb-map {
+	display: flex;
+	flex-direction: column-reverse;
+	align-items: flex-start;
+	gap: 0.75rem;
+}
+
+.emvb-root .office-detail .emvb-map-link {
+	padding-block: 0.5rem;
+	color: var(--emvb-c-brand-yellow-dark);
+}
+
+.office-detail .emvb-map-frame {
+	width: 100%;
+	min-height: 360px;
+	margin: 0;
+	background: var(--emvb-c-border);
+}
+
+.office-detail iframe {
+	opacity: 0;
+	transition: opacity 400ms cubic-bezier(0, 0, 0.3, 1);
+}
+
+.office-detail iframe.is-loaded {
+	opacity: 1;
+}
+
+.emvb-root .emvb-k-rates-table :is(th, td):last-child {
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+}
+
+.emvb-root .emvb-k-rates-table tr:last-child td {
+	color: var(--emvb-c-text-primary);
+	font-weight: 600;
+}
+
+/* ---------- News ---------- */
+
+/* A post without a picture keeps its place in the row with a brand panel. */
+.emvb-k-news-card-media:empty {
+	background: var(--emvb-c-brand-yellow);
+}
+
+/* The whole card is the target; the title stays the link. */
+.emvb-k-news-card {
+	position: relative;
+}
+
+.emvb-root .emvb-k-news-card-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.emvb-k-news-card-title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.emvb-root .emvb-k-news-card-title a:focus-visible {
+	outline: none;
+	box-shadow: none;
+}
+
+.emvb-k-news-card-title a:focus-visible::after {
+	outline: 2px solid var(--focus);
+	outline-offset: -2px;
+	box-shadow: inset 0 0 0 3px var(--focus-inset);
+}
+
+.emvb-root .emvb-k-news-card-excerpt {
+	display: none;
+}
+
+/* Latest post of each category on the homepage. Its layout is in EmVB; this is what EmVB can't do:
+   the mark on the open row, the two-line titles, the row-wide link and the grain. */
+.emvb-root .emvb-k-news-latest-component > nav a[aria-current] {
+	color: var(--emvb-c-text-primary);
+}
+
+.emvb-root .emvb-k-news-latest-component > nav a[aria-current] > :last-child > :first-child {
+	font-weight: 600;
+}
+
+.emvb-k-news-latest-component > nav a:not(:hover, [aria-current]) > :first-child {
+	opacity: 0.4;
+}
+
+.emvb-k-news-latest-component > nav a > :last-child > :last-child {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+.emvb-k-news-latest-component .emvb-button::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+
+.emvb-k-news-latest-art::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	mix-blend-mode: overlay;
+	opacity: 0.8;
+}
+
+/* Post page: the colours behind the picture. src/utils/article-html.ts picks one per post. */
+[data-post-art] {
+	--base: var(--emvb-c-brand-yellow-hover);
+	--mid: var(--emvb-c-brand-yellow);
+	--shine: var(--emvb-c-brand-yellow-light);
+	background: linear-gradient(
+		115deg,
+		var(--base) 0%,
+		var(--mid) 18%,
+		var(--shine) 25%,
+		var(--mid) 32%,
+		var(--base) 50%,
+		var(--mid) 60%,
+		var(--shine) 66%,
+		var(--mid) 73%,
+		var(--base) 91%,
+		var(--mid) 100%
+	);
+}
+
+[data-post-art="1"] {
+	--base: var(--emvb-c-surface-inverse);
+	--mid: var(--emvb-c-brand-yellow-dark);
+	--shine: var(--emvb-c-border);
+}
+
+[data-post-art="2"] {
+	--base: var(--emvb-c-surface-night);
+	--mid: var(--emvb-c-border-inverse);
+	--shine: var(--emvb-c-text-inverse-muted);
+}
+
+[data-post-art="3"] {
+	--base: var(--emvb-c-brand-yellow-dark);
+	--mid: var(--emvb-c-brand-yellow-hover);
+	--shine: var(--emvb-c-brand-yellow-light);
+}
+
+[data-post-art="4"] {
+	--base: var(--emvb-c-surface-inverse);
+	--mid: var(--emvb-c-text-secondary);
+	--shine: var(--emvb-c-border);
+}
+
+[data-post-art="5"] {
+	--base: var(--emvb-c-surface-night);
+	--mid: var(--emvb-c-border-inverse);
+	--shine: var(--emvb-c-brand-yellow);
+}
+
+/* More news loads four stories for three places: the open article drops out, or else the fourth. */
+.emvb-k-section-related .emvb-k-news-list > :has([aria-current="page"]),
+.emvb-k-section-related .emvb-k-news-list:not(:has([aria-current="page"])) > :nth-child(4) {
+	display: none;
+}
+
+/* Four cards to a row where there is room. */
+@media (min-width: 768px) and (max-width: 1279.98px) {
+	.emvb-root .emvb-k-section-news .emvb-k-news-list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1025px) and (max-width: 1279.98px) {
+	.emvb-root .emvb-k-section-news .emvb-k-news-list {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+/* Lead story of /posts: large title, with the excerpt. */
+.emvb-root .emvb-k-is-lead .emvb-k-news-card-title {
+	font-size: var(--emvb-fs-fluid-heading-04);
+	line-height: 1.25;
+}
+
+.emvb-root .emvb-k-is-lead .emvb-k-news-card-excerpt {
+	display: block;
+}
+
+@media (min-width: 768px) {
+	.emvb-root .emvb-k-is-lead .emvb-k-news-card-content {
+		padding: var(--emvb-s-spacing-06);
+	}
+}
+
+.emvb-root .emvb-k-section-news .emvb-k-section-header-component > .emvb-loop {
+	width: 100%;
+}
+
+.emvb-k-section-news a.emvb-k-advisory-content:hover > :last-child {
+	text-decoration: underline;
+}
+
+/* Nothing featured, or only the large story: no empty space or lone heading for the rest. */
+[data-unique-posts] .emvb-k-layout-grid:not(:has(.emvb-loop-item)),
+[data-unique-posts] .emvb-k-section-header-component:not(:has(.emvb-loop-item)) {
+	display: none;
+}
+
+/* Page 2 and later start at the list of all posts. */
+.is-older-page .emvb-k-section-news :is(.emvb-k-layout-grid, .emvb-k-layout-grid + *) {
+	display: none;
+}
+
+[data-post-count] {
+	font-variant-numeric: tabular-nums;
+}
+
+[data-post-count] .visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* "Browse all": eight articles and a button for more, or page links without JavaScript. See
+   src/scripts/load-more.ts. `main` keeps the button visible in the editor. */
+main [data-load-more] {
+	display: none;
+}
+
+@media (scripting: enabled) {
+	main:not(.is-older-page) [data-unique-posts] :is(.emvb-pagination, .emvb-k-news-list > :nth-child(n + 9):not(.is-shown)) {
+		display: none;
+	}
+
+	main:not(.is-older-page) [data-load-more]:not([hidden]):is(.emvb-k-news-list:has(> :nth-child(9)) ~ *, :has(~ .emvb-pagination)) {
+		display: inline-flex;
+	}
+}
+
+[data-load-more][aria-disabled] {
+	cursor: progress;
+}
+
+/* A post's category: Carbon tag, in the category's colour (as on the homepage). */
+.emvb-root .category_tag {
+	position: relative;
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	min-height: 1.5rem;
+	box-sizing: border-box;
+	padding: 0.125rem 0.5rem;
+	border-radius: 1rem;
+	background: var(--emvb-c-border);
+	color: var(--emvb-c-text-primary);
+	font-size: var(--emvb-fs-label-01);
+	line-height: 1.33333;
+	letter-spacing: 0.32px;
+	text-decoration: none;
+	transition: background-color var(--ease);
+}
+
+.emvb-root .category_tag:hover {
+	background: color-mix(in srgb, var(--emvb-c-border), var(--emvb-c-text-primary) 12%);
+}
+
+.emvb-root .category_tag[data-category="notices"] {
+	background: var(--emvb-c-brand-yellow);
+}
+
+.emvb-root .category_tag[data-category="community"] {
+	background: var(--emvb-c-brand-yellow-dark);
+	color: var(--emvb-c-text-inverse);
+}
+
+.emvb-root .category_tag[data-category="power-advisories"] {
+	background: var(--emvb-c-surface-night);
+	color: var(--emvb-c-text-inverse);
+}
+
+.emvb-root .category_tag[data-category="notices"]:hover {
+	background: var(--emvb-c-brand-yellow-hover);
+}
+
+.emvb-root .category_tag[data-category="community"]:hover {
+	background: color-mix(in srgb, var(--emvb-c-brand-yellow-dark), var(--emvb-c-text-primary) 30%);
+}
+
+.emvb-root .category_tag[data-category="power-advisories"]:hover {
+	background: var(--emvb-c-border-inverse);
+}
+
+.emvb-root :is(.category_tag, .emvb-k-news-filter .emvb-menu-item__link):focus-visible {
+	outline-offset: 1px;
+	box-shadow: none;
+}
+
+/* Category pills in the page header: Carbon selectable tags made of links. */
+.emvb-root .emvb-k-news-filter > ul {
+	flex-wrap: wrap;
+}
+
+.emvb-root .emvb-k-news-filter .emvb-menu-item__link {
+	display: flex;
+	align-items: center;
+	min-height: 2rem;
+	padding: 0 0.75rem;
+	border: 1px solid var(--emvb-c-text-primary);
+	border-radius: 1rem;
+	background: var(--emvb-c-surface);
+	color: var(--emvb-c-text-primary);
+	font-size: var(--emvb-fs-label-01);
+	line-height: 1.33333;
+	letter-spacing: 0.32px;
+	white-space: nowrap;
+	transition: background-color var(--ease), color var(--ease);
+}
+
+.emvb-root .emvb-k-news-filter .emvb-menu-item__link:hover {
+	background: var(--emvb-c-border);
+}
+
+.emvb-root .emvb-k-news-filter .emvb-menu-item__link[aria-current="page"] {
+	background: var(--emvb-c-text-primary);
+	border-color: var(--emvb-c-text-primary);
+	color: var(--emvb-c-text-inverse);
+}
+
+/* Carbon search, size lg: the magnifier, which is also the submit button, sits inside the field,
+   so the focus line goes around all of it. */
+.emvb-root .emvb-search-form {
+	position: relative;
+	width: 27rem;
+	flex-shrink: 0;
+}
+
+.emvb-root .emvb-search-input {
+	width: 100%;
+	height: 3rem;
+	box-sizing: border-box;
+	padding: 0 1rem 0 3rem;
+	border: 0;
+	border-block-end: 1px solid var(--emvb-c-text-secondary);
+	border-radius: 0;
+	appearance: none;
+	background: var(--emvb-c-surface);
+	outline: 2px solid transparent;
+	outline-offset: -2px;
+	text-overflow: ellipsis;
+	transition: outline-color var(--ease);
+}
+
+.emvb-root .emvb-search-input::placeholder {
+	color: var(--emvb-c-text-secondary);
+	opacity: 1;
+}
+
+.emvb-root :is(.emvb-search-input, .emvb-search-button):focus {
+	outline: 2px solid var(--focus);
+	outline-offset: -2px;
+	box-shadow: none;
+}
+
+/* Carbon's close icon clears the field (Chrome, Edge and Safari). */
+.emvb-search-input::-webkit-search-cancel-button {
+	appearance: none;
+	width: 1rem;
+	height: 1rem;
+	background: var(--emvb-c-text-primary);
+	mask: center / contain no-repeat
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M17.4141 16 24 9.4141 22.5859 8 16 14.5859 9.4143 8 8 9.4141 14.5859 16 8 22.5859 9.4143 24 16 17.4141 22.5859 24 24 22.5859 17.4141 16z'/%3E%3C/svg%3E");
+	cursor: pointer;
+}
+
+/* The icon stands in for the word, which stays as the button's name. */
+.emvb-root .emvb-search-button {
+	position: absolute;
+	inset: 0 auto 0 0;
+	display: grid;
+	place-content: center;
+	width: 3rem;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	color: var(--emvb-c-text-secondary);
+	font-size: 0;
+}
+
+.emvb-root .emvb-search-button:hover {
+	color: var(--emvb-c-text-primary);
+}
+
+.emvb-search-button::before {
+	content: "";
+	width: 1rem;
+	height: 1rem;
+	background: currentColor;
+	mask: center / contain no-repeat
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000'%3E%3Ccircle cx='6.5' cy='6.5' r='5'/%3E%3Cpath d='M10.2 10.2 14.7 14.7'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 1024.98px) {
+	.emvb-root .emvb-search-form {
+		width: 100%;
+	}
+}
+
+/* Search results: src/pages/search.astro. */
+.emvb-root .search_list {
+	margin: var(--emvb-s-spacing-06) 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.emvb-root .search_item {
+	position: relative;
+	display: grid;
+	grid-template-columns: 15rem minmax(0, 1fr);
+	gap: var(--emvb-s-spacing-06);
+	padding-block: var(--emvb-s-spacing-06);
+	border-block-start: 1px solid var(--emvb-c-border);
+	transition: background-color var(--ease);
+}
+
+.emvb-root .search_item:hover {
+	background: var(--emvb-c-surface-muted);
+}
+
+.emvb-root .search_image {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}
+
+.emvb-root .search_content {
+	grid-column: 2;
+	max-width: 48rem;
+}
+
+.emvb-root .search_meta {
+	display: flex;
+	align-items: center;
+	gap: var(--emvb-s-spacing-04);
+	margin: 0;
+	color: var(--emvb-c-text-secondary);
+	font-size: var(--emvb-fs-label-01);
+}
+
+.emvb-root .search_title {
+	margin: var(--emvb-s-spacing-03) 0;
+	font-size: var(--emvb-fs-heading-03);
+	font-weight: 400;
+	line-height: 1.4;
+}
+
+.emvb-root .search_title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.search_title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.emvb-root .search_title a:focus-visible {
+	outline: none;
+	box-shadow: none;
+}
+
+.search_title a:focus-visible::after {
+	outline: 2px solid var(--focus);
+	outline-offset: -2px;
+}
+
+.emvb-root .search_snippet {
+	margin: 0;
+	color: var(--emvb-c-text-secondary);
+}
+
+.emvb-root .search_snippet mark {
+	background: var(--emvb-c-brand-yellow-light);
+	color: var(--emvb-c-text-primary);
+}
+
+@media (max-width: 767.98px) {
+	.emvb-root .search_item {
+		grid-template-columns: 6rem minmax(0, 1fr);
+		gap: var(--emvb-s-spacing-05);
+	}
+
+	.emvb-root .search_image {
+		aspect-ratio: 1;
+	}
+}
+
+/* Page numbers: 48px targets. */
+.emvb-root .emvb-pagination {
+	gap: 0;
+}
+
+.emvb-root .emvb-pagination a {
+	box-sizing: border-box;
+	min-width: 3rem;
+	padding: 0.9375rem 1rem;
+	text-align: center;
+	text-decoration: none;
+}
+
+.emvb-root .emvb-pagination a:hover {
+	background: var(--emvb-c-surface-muted);
+}
+
+.emvb-root .emvb-pagination a[aria-current="page"] {
+	box-shadow: inset 0 -2px var(--emvb-c-text-primary);
+	font-weight: 600;
+}
+
+/* ---------- Structured lists ---------- */
+
+.emvb-root :is(.emvb-k-advisory-item, .emvb-k-bids-item) > svg,
+.emvb-root :is(.emvb-k-advisory-item, .emvb-k-bids-item) > :has(> svg) {
+	margin-block-start: 0.375rem;
+}
+
+/* ---------- Article text ---------- */
+
+.emvb-k-text-rich-text > * {
+	margin-block: 0 var(--emvb-s-spacing-06);
+}
+
+.emvb-k-text-rich-text > h2 {
+	margin-block: var(--emvb-s-spacing-10) var(--emvb-s-spacing-06);
+}
+
+.emvb-k-text-rich-text > h3 {
+	margin-block: var(--emvb-s-spacing-08) var(--emvb-s-spacing-05);
+}
+
+.emvb-k-text-rich-text > :first-child {
+	margin-block-start: 0;
+}
+
+.emvb-k-text-rich-text :is(ul, ol) {
+	padding-inline-start: var(--emvb-s-spacing-06);
+}
+
+.emvb-k-text-rich-text li + li {
+	margin-block-start: var(--emvb-s-spacing-03);
+}
+
+.emvb-k-text-rich-text a {
+	color: var(--emvb-c-brand-yellow-dark);
+}
+
+.emvb-k-text-rich-text blockquote {
+	margin-inline: 0;
+	padding-inline-start: var(--emvb-s-spacing-06);
+	border-inline-start: 4px solid var(--emvb-c-brand-yellow);
+	font-size: var(--emvb-fs-fluid-heading-03);
+	line-height: 1.35;
+}
+
+.emvb-k-text-rich-text blockquote > :last-child {
+	margin-block-end: 0;
+}
+
+.emvb-k-text-rich-text img {
+	max-width: 100%;
+	height: auto;
+}
+
+/* A document to download: Carbon clickable tile with its download icon. */
+.emvb-root .emvb-k-text-rich-text a[href$=".pdf"] {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--emvb-s-spacing-05);
+	padding: var(--emvb-s-spacing-05);
+	background: var(--emvb-c-surface);
+	border: 1px solid var(--emvb-c-border);
+	color: var(--emvb-c-text-primary);
+	text-decoration: none;
+	transition: background-color var(--ease);
+}
+
+.emvb-root .emvb-k-text-rich-text a[href$=".pdf"]:hover {
+	background: var(--emvb-c-surface-muted);
+}
+
+.emvb-k-text-rich-text a[href$=".pdf"]::after {
+	content: "";
+	flex: none;
+	width: 1rem;
+	height: 1rem;
+	background: currentColor;
+	mask: center / contain no-repeat
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M13 7 12.3 6.3 8.5 10.1 8.5 1 7.5 1 7.5 10.1 3.7 6.3 3 7 8 12z'/%3E%3Cpath d='M13,12v2H3v-2H2v2c0,0.6,0.4,1,1,1h10c0.6,0,1-0.4,1-1v-2H13z'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.emvb-root {
+		--ease: 0s;
+		--ease-nav: 0s;
+	}
+
+	.emvb-theme-header *,
+	.emvb-theme-header ::before,
+	.emvb-theme-header ::after,
+	.emvb-theme-header ::details-content,
+	.emvb-popup,
+	.emvb-popup *,
+	.emvb-popup ::before,
+	.emvb-popup ::details-content,
+	.emvb-k-steps-component *,
+	.emvb-k-offices-table *,
+	.emvb-k-offices-table ::before {
+		transition: none !important;
+		animation: none !important;
+	}
+}

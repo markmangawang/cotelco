@@ -1,0 +1,73 @@
+---
+import { getEmDashCollection, getSeoMeta, getSiteSettings } from "emdash";
+import { Image } from "emdash/ui";
+import { EmVBPage, resolveEmVBPage } from "@perkyzz/emvb/astro";
+import { EmVBMenuRuntime } from "@perkyzz/emvb/astro/menu";
+import { EmVBTabsRuntime } from "@perkyzz/emvb/astro/tabs";
+import Base from "../layouts/Base.astro";
+import { resolveStarterSiteIdentity } from "../utils/site-identity";
+
+// The homepage is the EmVB page with the slug "home". The list below shows until one is published.
+const home = await resolveEmVBPage(Astro, { slug: "home" });
+
+const { entries: posts, cacheHint } = await getEmDashCollection("posts", {
+	orderBy: { published_at: "desc" },
+	limit: 10,
+});
+const { siteTitle, siteTagline } = resolveStarterSiteIdentity(
+	await getSiteSettings(),
+);
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+// Filled in under Page settings > SEO in EmVB. EmVB types its entry data as unknown.
+const entry = home?.entry as Parameters<typeof getSeoMeta>[0] & { data: { id: string } } | undefined;
+const seo = entry && getSeoMeta(entry, { siteTitle, siteUrl: Astro.url.origin, path: "/" });
+---
+
+<Base
+	title={seo?.title ?? siteTitle}
+	pageTitle={seo?.ogTitle}
+	description={seo?.description ?? siteTagline}
+	canonical={seo?.canonical ?? new URL("/", Astro.url).href}
+	content={home && entry ? { collection: home.collection, id: entry.data.id, slug: "home" } : undefined}
+	isFront
+>
+	{home && (
+		<EmVBPage page={home}>
+			{home.needsTabsRuntime && <EmVBTabsRuntime />}
+			{home.needsMenuRuntime && <EmVBMenuRuntime />}
+		</EmVBPage>
+	)}
+
+	{!home && <h1>Recent Posts</h1>}
+	{
+		!home && (posts.length === 0 ? (
+			<p>
+				No posts yet. <a href="/_emdash/admin/content/posts/new">Create one</a>.
+			</p>
+		) : (
+			<ul>
+				{posts.map((post) => (
+					<li>
+						<a href={`/posts/${post.id}`}>
+							{post.data.featured_image && (
+								<div {...post.edit.featured_image}><Image image={post.data.featured_image} /></div>
+							)}
+							<h2 {...post.edit.title}>{post.data.title}</h2>
+						</a>
+						{post.data.excerpt && <p {...post.edit.excerpt}>{post.data.excerpt}</p>}
+						{post.data.publishedAt && (
+							<time datetime={post.data.publishedAt.toISOString()}>
+								{post.data.publishedAt.toLocaleDateString("en-US", {
+									year: "numeric",
+									month: "long",
+									day: "numeric",
+								})}
+							</time>
+						)}
+					</li>
+				))}
+			</ul>
+		))
+	}
+</Base>

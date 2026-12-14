@@ -1,0 +1,224 @@
+---
+import { getMenuWithCacheHint, getSiteSettingsWithCacheHint, getTermsForEntries } from "emdash";
+import { EmDashHead, EmDashBodyStart, EmDashBodyEnd } from "emdash/ui";
+import { createPublicPageContext } from "emdash/page";
+import { getDb } from "emdash/runtime";
+import LiveSearch from "emdash/ui/search";
+import {
+	type ResolvedThemeParts,
+	resolveThemeParts,
+	themeContext404,
+	themeContextFrom,
+	themeContextFront,
+} from "@perkyzz/emvb/astro";
+import { EmVBFloatsRuntime } from "@perkyzz/emvb/astro/floats";
+import { EmVBMenuRuntime } from "@perkyzz/emvb/astro/menu";
+import { EmVBPopupsRuntime } from "@perkyzz/emvb/astro/popups";
+import { EmVBTabsRuntime } from "@perkyzz/emvb/astro/tabs";
+import { EmVBWidgetRuntimes } from "@perkyzz/emvb/astro/widgets";
+import {
+	fillArticle,
+	fillCategoryLinks,
+	fillPostArt,
+	fillPostCount,
+	fillSearchResults,
+	markCurrentLinks,
+	postsWithCategoryLink,
+	removeRepeatedPosts,
+} from "../utils/article-html";
+import { resolveStarterSiteIdentity } from "../utils/site-identity";
+
+type Props = {
+	title: string;
+	pageTitle?: string | null;
+	description?: string | null;
+	image?: string | null;
+	canonical?: string | null;
+	/** Pass content reference for plugin page contributions on content pages */
+	content?: { collection: string; id: string; slug?: string | null };
+	/** Which EmVB theme conditions apply: the 404 route or the front page. */
+	is404?: boolean;
+	isFront?: boolean;
+	/** An EmVB page's text direction and translations (for a header Language switcher). */
+	dir?: "ltr" | "rtl" | "auto";
+	translations?: { locale: string; href: string; current: boolean }[];
+	/** Theme parts the route already resolved (numbered archive pages). */
+	theme?: ResolvedThemeParts;
+};
+
+const {
+	title,
+	pageTitle,
+	description,
+	image,
+	content,
+	is404,
+	isFront,
+	dir,
+	translations,
+} = Astro.props;
+const [settingsResult, menuResult] = await Promise.all([
+	getSiteSettingsWithCacheHint(),
+	getMenuWithCacheHint("primary"),
+]);
+
+const themeCtx = is404
+	? themeContext404(Astro.url.pathname)
+	: isFront
+		? themeContextFront()
+		: themeContextFrom(Astro.url, { content: content ?? null });
+const theme =
+	Astro.props.theme ??
+	(await resolveThemeParts(Astro, themeCtx, translations ? { translations } : {}));
+// The `article` and `results` slots go inside the template: see src/utils/article-html.ts.
+let themeContent = theme.content?.html;
+if (themeContent && Astro.slots.has("article")) {
+	themeContent = fillArticle(themeContent, await Astro.slots.render("article"));
+}
+if (themeContent && Astro.slots.has("results")) {
+	themeContent = fillSearchResults(themeContent, await Astro.slots.render("results"));
+}
+if (themeContent) {
+	themeContent = removeRepeatedPosts(themeContent);
+	if (themeContent.includes("data-post-count")) {
+		// EmDash's public queries don't report a total.
+		const db = await getDb();
+		const { total } = await db
+			.selectFrom("ec_posts" as never)
+			.select(({ fn }) => fn.countAll().as("total"))
+			.where("status" as never, "=", "published" as never)
+			.where("deleted_at" as never, "is", null)
+			.executeTakeFirstOrThrow();
+		themeContent = fillPostCount(themeContent, Number(total));
+	}
+	const post = content?.collection === "posts" ? content.id : undefined;
+	if (post) themeContent = fillPostArt(themeContent, post);
+	const ids = [...postsWithCategoryLink(themeContent), ...(post ? [post] : [])];
+	themeContent = fillCategoryLinks(themeContent, await getTermsForEntries("posts", ids, "category"), post);
+}
+// EmVB archive templates have their own canonical URL per page number.
+const canonical =
+	Astro.props.canonical ??
+	(theme.content && theme.canonicalPath
+		? new URL(theme.canonicalPath, Astro.url).href
+		: undefined);
+
+// EmVB marks A/B-tested and visitor-specific responses private: never cache those.
+const personalized = /\bprivate\b/.test(
+	Astro.response.headers.get("Cache-Control") ?? "",
+);
+if (Astro.cache?.enabled && !personalized) {
+	Astro.cache.set(settingsResult.cacheHint);
+	Astro.cache.set(menuResult.cacheHint);
+}
+
+const { siteTitle, siteTagline, siteLogo } = resolveStarterSiteIdentity(
+	settingsResult.data,
+);
+const titleIncludesSiteName =
+	title === siteTitle ||
+	title.endsWith(` | ${siteTitle}`) ||
+	title.endsWith(` — ${siteTitle}`);
+const fullTitle = titleIncludesSiteName ? title : `${title} — ${siteTitle}`;
+const pageDescription = description ?? siteTagline;
+const menu = menuResult.data;
+
+const pageCtx = createPublicPageContext({
+	Astro,
+	kind: content ? "content" : "custom",
+	pageType: "website",
+	title: fullTitle,
+	pageTitle: pageTitle ?? title,
+	description: pageDescription,
+	canonical,
+	image,
+	content,
+	siteName: siteTitle,
+});
+---
+
+<!doctype html>
+<html lang="en" dir={dir ?? theme.dir}>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{fullTitle}</title>
+		<EmDashHead page={pageCtx} />
+		<link rel="stylesheet" href="/styles/site.css" />
+		{theme.css && <style set:html={theme.css} />}
+	</head>
+	<body>
+		<EmDashBodyStart page={pageCtx} />
+
+		{
+			theme.header ? (
+				<Fragment
+					set:html={markCurrentLinks(theme.header.html, Astro.url.pathname)}
+				/>
+			) : (
+				<header>
+					<nav>
+						<a href="/">
+							{
+								siteLogo ? (
+									<img
+										src={siteLogo.url}
+										alt={siteLogo.alt || siteTitle}
+										style="height:48px;width:auto;margin:-8px 0;display:block;"
+									/>
+								) : (
+									siteTitle
+								)
+							}
+						</a>
+						{
+							menu?.items.map((item) => (
+								<a
+									href={item.url}
+									target={item.target}
+									rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
+								>
+									{item.label}
+								</a>
+							))
+						}
+						<LiveSearch placeholder="Search..." collections={["posts", "pages"]} />
+					</nav>
+				</header>
+			)
+		}
+
+		<main class:list={{ "is-older-page": (theme.archivePage ?? 1) > 1 }}>
+			{
+				themeContent ? (
+					<Fragment
+						set:html={markCurrentLinks(themeContent, Astro.url.pathname)}
+					/>
+				) : (
+					<Fragment>
+						<slot />
+						<slot name="results" />
+					</Fragment>
+				)
+			}
+		</main>
+
+		{theme.footer && <Fragment set:html={theme.footer.html} />}
+		{theme.popups.map((popup) => <Fragment set:html={popup.html} />)}
+		{theme.floats.map((float) => <Fragment set:html={float.html} />)}
+		{theme.needsPopupsRuntime && <EmVBPopupsRuntime />}
+		{theme.needsFloatsRuntime && <EmVBFloatsRuntime />}
+		{theme.needsTabsRuntime && <EmVBTabsRuntime />}
+		{theme.needsMenuRuntime && <EmVBMenuRuntime />}
+		<EmVBWidgetRuntimes names={theme.runtimes} />
+		<script src="../scripts/hero-video.ts"></script>
+		<script src="../scripts/nav-compact.ts"></script>
+		<script src="../scripts/phone-menu.ts"></script>
+		<script src="../scripts/news-latest.ts"></script>
+		<script src="../scripts/connection-steps.ts"></script>
+		<script src="../scripts/load-more.ts"></script>
+		<script src="../scripts/office-maps.ts"></script>
+
+		<EmDashBodyEnd page={pageCtx} />
+	</body>
+</html>

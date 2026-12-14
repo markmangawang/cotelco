@@ -1,0 +1,91 @@
+---
+/** News search: /search?q=words. EmVB's Search results theme part draws the page around it. */
+import { getEmDashCollection, search } from "emdash";
+import { Image } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+
+const query = (Astro.url.searchParams.get("q") ?? "").trim().slice(0, 200);
+const cursor = Astro.url.searchParams.get("cursor") ?? undefined;
+const firstPage = `/search?${new URLSearchParams({ q: query })}`;
+const found = query
+	? await search(query, { collections: ["posts"], limit: 20, cursor }).catch((error) => {
+			// Most likely a mistyped or outdated page address.
+			if (cursor) return null;
+			throw error;
+		})
+	: { items: [] };
+if (!found) return Astro.redirect(firstPage);
+const { items, nextCursor } = found;
+/** Without highlights and escaped characters, to compare a snippet with plain text. */
+const plain = (text: string) => text.replace(/<\/?mark>|&#?\w+;|[&<>"']/g, "");
+
+// The index has no picture, date or category.
+const { entries } = items.length
+	? await getEmDashCollection("posts", { where: { id: items.map(({ id }) => id) }, limit: items.length })
+	: { entries: [] };
+const posts = new Map(entries.map((post) => [post.data.id, post]));
+const results = items.flatMap((item) => {
+	const post = posts.get(item.id);
+	if (!post) return [];
+	// A match in the title gives the title again as the snippet: the excerpt says more.
+	const snippet = item.snippet && plain(item.snippet) === plain(post.data.title) ? undefined : item.snippet;
+	return [{ post, snippet, category: post.data.terms?.category?.[0] }];
+});
+const more = nextCursor && `${firstPage}&${new URLSearchParams({ cursor: nextCursor })}`;
+---
+
+<Base title={query ? `Search news: ${query}` : "Search news"}>
+	<h1>Search news</h1>
+	<Fragment slot="results">
+		{
+			!query ? (
+				<p>Type a word in the search box, such as a place, a date or a topic.</p>
+			) : results.length === 0 ? (
+				<>
+					<h2>No results for “{query}”</h2>
+					<p>Check the spelling, try a shorter word, or pick a category above.</p>
+				</>
+			) : (
+				<>
+					<h2>
+						{!cursor && !more
+							? `${results.length} ${results.length === 1 ? "result" : "results"} for “${query}”`
+							: `Results for “${query}”`}
+					</h2>
+					<ul class="search_list">
+						{results.map(({ post, snippet, category }) => (
+							<li class="search_item">
+								{post.data.featured_image && (
+									<Image image={{ ...post.data.featured_image, alt: "" }} class="search_image" width={480} />
+								)}
+								<div class="search_content">
+									<p class="search_meta">
+										{category && (
+											<a class="category_tag" data-category={category.slug} href={`/category/${category.slug}`}>
+												{category.label}
+											</a>
+										)}
+										{post.data.publishedAt && (
+											<time datetime={post.data.publishedAt.toISOString()}>
+												{post.data.publishedAt.toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" })}
+											</time>
+										)}
+									</p>
+									<h3 class="search_title">
+										<a href={`/posts/${post.id}`}>{post.data.title}</a>
+									</h3>
+									{snippet ? (
+										<p class="search_snippet" set:html={snippet} />
+									) : (
+										<p class="search_snippet">{post.data.excerpt}</p>
+									)}
+								</div>
+							</li>
+						))}
+					</ul>
+					{more && <a href={more}>More results</a>}
+				</>
+			)
+		}
+	</Fragment>
+</Base>

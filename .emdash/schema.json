@@ -1,0 +1,252 @@
+{
+  "collections": [
+    {
+      "slug": "bids",
+      "label": "Bids",
+      "labelSingular": "Bid",
+      "supports": [
+        "drafts",
+        "revisions",
+        "search"
+      ],
+      "hidden": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "slug": "source_url",
+          "label": "Link to the bid documents",
+          "type": "url",
+          "required": false,
+          "unique": false
+        }
+      ]
+    },
+    {
+      "slug": "emvb_pages",
+      "label": "Visual pages",
+      "labelSingular": "Visual page",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview"
+      ],
+      "hidden": true,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "slug": "layout",
+          "label": "Layout",
+          "type": "json",
+          "required": false,
+          "unique": false,
+          "widget": "emvb:layout"
+        },
+        {
+          "slug": "canvas_mode",
+          "label": "Canvas mode",
+          "type": "select",
+          "required": false,
+          "unique": false,
+          "defaultValue": "site-layout",
+          "validation": {
+            "options": [
+              "site-layout",
+              "blank"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "slug": "emvb_theme_parts",
+      "label": "Theme parts",
+      "labelSingular": "Theme part",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview"
+      ],
+      "hidden": true,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "slug": "layout",
+          "label": "Layout",
+          "type": "json",
+          "required": false,
+          "unique": false,
+          "widget": "emvb:layout"
+        },
+        {
+          "slug": "part_type",
+          "label": "Part type",
+          "type": "select",
+          "required": true,
+          "unique": false,
+          "validation": {
+            "options": [
+              "header",
+              "footer",
+              "error_404",
+              "search_results",
+              "single_page",
+              "single_post",
+              "archive",
+              "loop_item",
+              "section",
+              "page_template",
+              "popup",
+              "float"
+            ]
+          }
+        },
+        {
+          "slug": "conditions",
+          "label": "Conditions",
+          "type": "json",
+          "required": false,
+          "unique": false,
+          "defaultValue": {
+            "schemaVersion": 1,
+            "rules": [
+              {
+                "id": "default-entire-site",
+                "op": "include",
+                "group": "general",
+                "name": "entire_site",
+                "args": {}
+              }
+            ]
+          }
+        },
+        {
+          "slug": "triggers",
+          "label": "Triggers",
+          "type": "json",
+          "required": false,
+          "unique": false,
+          "defaultValue": {
+            "schemaVersion": 1,
+            "open": [
+              {
+                "type": "page_load"
+              }
+            ],
+            "advanced": {}
+          }
+        },
+        {
+          "slug": "float",
+          "label": "Float",
+          "type": "json",
+          "required": false,
+          "unique": false,
+          "defaultValue": {
+            "schemaVersion": 1,
+            "edge": "top",
+            "dismiss": false
+          }
+        }
+      ]
+    },
+    {
+      "slug": "pages",
+      "label": "Pages",
+      "labelSingular": "Page",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "hidden": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "portableText",
+          "required": false,
+          "unique": false
+        }
+      ]
+    },
+    {
+      "slug": "posts",
+      "label": "Posts",
+      "labelSingular": "Post",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview",
+        "search",
+        "seo"
+      ],
+      "hidden": false,
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "slug": "featured_image",
+          "label": "Featured Image",
+          "type": "image",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "portableText",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "excerpt",
+          "label": "Excerpt",
+          "type": "text",
+          "required": false,
+          "unique": false
+        },
+        {
+          "slug": "featured",
+          "label": "Featured (top of News & Events, 5 at most)",
+          "type": "boolean",
+          "required": false,
+          "unique": false,
+          "defaultValue": false
+        }
+      ]
+    }
+  ],
+  "version": "1aca3d1f56cd5ac8"
+}
