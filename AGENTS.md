@@ -2,7 +2,7 @@
 
 New website for Cotabato Electric Cooperative, Inc. (COTELCO), replacing https://cotelco.com.ph. Built with EmDash (a CMS on Astro) and designed in the **EmVB** visual page builder (`@perkyzz/emvb`).
 
-Last updated: 14 December 2026. **Update this file whenever something described here changes.**
+Last updated: 15 December 2026. **Update this file whenever something described here changes.**
 
 ## Rules the user has set
 
@@ -122,6 +122,14 @@ npm run design:push  # adds what is missing, changes nothing else
 - `client.update` ignores `seo`: send `PUT /content/{collection}/{id}` with `client.request`.
 - To test with made-up posts, use a copy of the project with its own `node_modules`, never the live database.
 - Editor for a theme part: `/_emdash/admin/plugins/emvb/editor?entry=<id>&collection=emvb_theme_parts`.
+
+## Deployment (parked, to resume after development)
+
+- Hosting options checked (Dec 2026, from docs and search, not live-tested): **Railway** is the current choice (deployed from GitHub); Render (free plan has no disk; paid about $7+ a month plus $0.25/GB); Cloudflare (Workers, D1 and R2 need a different adapter and a migration); Vercel, Netlify and DeployHQ are not suitable. Re-check prices before deciding.
+- GitHub carries code only. `data.db` and `uploads/` are gitignored, so a deploy starts empty. Copy them onto a persistent volume; never commit them.
+- Before Railway works: point `database` and `storage` in `astro.config.mjs` at a persistent folder (e.g. `./persist/`) and add it to `.gitignore`; set `EMDASH_SITE_URL` (after generating the domain, no trailing slash); set `EMDASH_ENCRYPTION_KEY` from `npx emdash secrets generate`.
+- Railway volume: Hobby 5 GB, Pro 1 TB, $0.15/GB/month. Mount path must match the app's working folder (check the deploy logs). Copy files with `railway volume files upload`. Stop the service first, and copy a `sqlite3 ".backup"` file, never the live `data.db`.
+- Full notes: memory file `railway-deploy-notes`.
 
 ## Open items
 
