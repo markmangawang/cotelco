@@ -957,6 +957,58 @@ main [data-reveal] {
 	animation-range: entry 0% cover 40%;
 }
 
+/* GM's Corner: the portrait's white backdrop takes the sand of its box. */
+main [data-gm-portrait] img {
+	mix-blend-mode: multiply;
+}
+
+/* GM's Corner: the earthquake days roll like slot machine reels (src/scripts/reel-numbers.ts).
+   Each strip holds the faces 0–9 once, then up to the digit; it slides up to the last face,
+   fast at first and settling, the digits one after another. */
+main [data-reel].is-reel .reel-value {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+main [data-reel] .reel-row {
+	display: inline-flex;
+	/* Every face the same width, so a reel doesn't jitter as it spins. */
+	font-variant-numeric: tabular-nums;
+}
+
+main [data-reel] .reel {
+	display: inline-block;
+	height: 1.1em;
+	overflow: hidden;
+}
+
+main [data-reel] .reel-strip {
+	display: flex;
+	flex-direction: column;
+	line-height: 1.1;
+}
+
+main [data-reel].is-rolling .reel-strip {
+	animation: reel-roll 2400ms cubic-bezier(0, 0, 0.3, 1) calc(var(--order) * 200ms) both;
+}
+
+@keyframes reel-roll {
+	from {
+		translate: 0 0;
+		filter: blur(1.5px);
+	}
+	70% {
+		filter: blur(0);
+	}
+	to {
+		translate: 0 calc(var(--stop) * -1.1em);
+	}
+}
+
 /* Carbon data table, size lg. */
 .emvb-root .emvb-data-table :is(th, td) {
 	min-width: 0;

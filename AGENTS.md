@@ -45,6 +45,7 @@ Last updated: 16 December 2026. **Update this file whenever something described 
 | `/search` | News search: `search-results` + `src/pages/search.astro` |
 | `/company-profile` | EmVB page `company-profile` (`design/pages/company-profile.mjs`): COTELCO's profile, laid out after chesapeakeplywood.com/about. Drafted parts are listed in `content-to-validate` |
 | `/cotelco-hymn` | EmVB page `cotelco-hymn` (`design/pages/cotelco-hymn.mjs`): the hymn video full width with its own player and sing-along lyrics. In the About menu |
+| `/general-manager-corner` | EmVB page `general-manager-corner` (`design/pages/general-manager-corner.mjs`): the GM's portrait beside COTELCO's 2019 message, its closing line as a quote band, links to the rest of About. In the About menu. `/gms-corner` 301-redirects here (EmDash made it on the slug change) |
 | `/[slug]` | Other pages. None yet |
 | 404 | `not-found` |
 
@@ -55,7 +56,7 @@ Not rebuilt yet, so they link to the old site (the `live()` links in `design/lin
 - `posts`: `title`, `featured_image`, `content`, `excerpt`, `featured` (switch). 8 posts: 4 news, 4 advisories.
 - Categories: `notices`, `community`, `power-advisories`.
 - `bids`: shown on the homepage. `pages`: empty.
-- `emvb_pages`, `emvb_theme_parts`: what EmVB saves. Homepage ID `01M9NWBT8KH3M50TG1KKBBVZ7E`, Company profile `01M9XFKB1GWMT4G02JK7F6E3W2`, COTELCO Hymn `01M9XSGX2GC3SHZ85DTYCWBM0K`.
+- `emvb_pages`, `emvb_theme_parts`: what EmVB saves. Homepage ID `01M9NWBT8KH3M50TG1KKBBVZ7E`, Company profile `01M9XFKB1GWMT4G02JK7F6E3W2`, COTELCO Hymn `01M9XSGX2GC3SHZ85DTYCWBM0K`, GM's Corner `01M9YX0H3YTFQVK067Q4RV7K86`.
 
 ## How the custom parts work
 
@@ -87,7 +88,9 @@ EmVB's element styles have low specificity (`:where`), so a `site.css` rule beat
 - Lyrics mode covers the video in yellow; the line being sung (`src/utils/lyrics.ts`) turns dark and scrolls to the middle, and a click on a line jumps there. On phones the player grows to 70% of the screen in this mode.
 - Without JavaScript, and in the editor, the browser's controls stay and the lyrics show under the video. The H1 is hidden visually.
 
-**Other scripts** (`src/scripts/`): `connection-steps` (pinned steps and the milestones), `news-latest` (active category on the homepage), `nav-compact` (header shrinks on scroll), `phone-menu`, `hero-video` (pause button).
+**GM's Corner.** EmVB, with code only where it has no setting: the portrait's white backdrop is blended into the sand box behind it (`data-gm-portrait`, `mix-blend-mode: multiply` in `site.css`), and the earthquake days roll into place like slot machine reels as they scroll in (`data-reel`, `src/scripts/reel-numbers.ts` and `site.css`; plain numbers without JavaScript or with reduced motion). The quote reuses the company profile's `data-reveal`, and the tiles its `data-profile-motion` arrow nudge. The message is not signed with the current GM's name: it dates from 2019 (see `content-to-validate`).
+
+**Other scripts** (`src/scripts/`): `connection-steps` (pinned steps and the milestones), `reel-numbers` (GM's Corner days), `news-latest` (active category on the homepage), `nav-compact` (header shrinks on scroll), `phone-menu`, `hero-video` (pause button).
 
 **`src/utils/article-html.ts`** fills what EmVB's elements can't: article body, category links, search results, panel colours, post count. `src/layouts/Base.astro` calls it on theme templates only, not on EmVB pages: a loop on an EmVB page draws its own card instead of the `news-card` part, whose category link would read "Category".
 
@@ -110,7 +113,7 @@ EmVB breakpoints: tablet ≤ 1024px, mobile ≤ 767px. Opening and closing takes
 
 | Path | Holds |
 | --- | --- |
-| `design/` | The EmVB design as code, to rebuild a new site: `pages/home.mjs`, `pages/company-profile.mjs`, `pages/cotelco-hymn.mjs` (lyrics in `content/hymn.mjs`), `theme/`, `content/` (`towns.mjs`: map shapes), `links.mjs` |
+| `design/` | The EmVB design as code, to rebuild a new site: `pages/home.mjs`, `pages/company-profile.mjs`, `pages/cotelco-hymn.mjs` (lyrics in `content/hymn.mjs`), `pages/general-manager-corner.mjs`, `theme/`, `content/` (`towns.mjs`: map shapes), `links.mjs` |
 | `design/tools/franchise-map/` | Scripts that traced the franchise map from `media/system-map.jpg`: rerun them if COTELCO sends a better map |
 | `public/styles/site.css` | Styles EmVB has no setting for. Also loaded in the editor; start a selector with `main` to leave the editor out |
 | `src/scripts/`, `src/utils/`, `src/plugins/` | Behaviour, described above |

@@ -21,6 +21,7 @@ export const LINKS = {
 	advisories: "/category/power-advisories",
 	companyProfile: "/company-profile",
 	hymn: "/cotelco-hymn",
+	generalManagerCorner: "/general-manager-corner",
 	management: live("/about-us-2/management-staff/"),
 	board: live("/about-us-2/board-of-directors/"),
 	gallery: live("/photo-gallery/"),
