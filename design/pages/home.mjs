@@ -190,7 +190,7 @@ const stickyList = (label, links, rows) =>
 
 // ---------- Sections ----------
 
-const tile = (label, value, href, arrow = ARROW_RIGHT) =>
+export const tile = (label, value, href, arrow = ARROW_RIGHT) =>
 	el("flexbox", "tile_link", { href }, [
 		text(label, "text-style-label text-color-secondary"),
 		flex("tile_value", [text(value, "heading-style-03"), icon(arrow)]),

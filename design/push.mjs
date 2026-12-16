@@ -17,6 +17,8 @@ import { readFile } from "node:fs/promises";
 import { EmDashClient } from "emdash/client";
 import { NEWS_CATEGORIES, posts } from "./content/posts.mjs";
 import { bids } from "./content/notices.mjs";
+import { companyProfile } from "./pages/company-profile.mjs";
+import { cotelcoHymn } from "./pages/cotelco-hymn.mjs";
 import { home } from "./pages/home.mjs";
 import { FONTS, siteStyles } from "./site-styles.mjs";
 import { footer } from "./theme/footer.mjs";
@@ -79,6 +81,10 @@ async function pushMedia() {
 		"hero-farmland-poster.jpg",
 		"logo.png",
 		"placeholder.png",
+		"company-profile-team.jpg",
+		"system-map.jpg",
+		"cotelco-hymn-720.mp4",
+		"cotelco-hymn-poster.jpg",
 		...alts.keys(),
 		...posts.flatMap(({ content }) => [...content.matchAll(MEDIA_LINK)].map(([, name]) => name)),
 	];
@@ -137,6 +143,7 @@ async function pushStyles() {
 async function pushDesign() {
 	const ctx = {
 		url: (name) => mediaUrl(media.get(name)),
+		id: (name) => media.get(name).id,
 		image: (name, alt) => {
 			const { id, width, height } = media.get(name);
 			return { src: ctx.url(name), alt, mediaId: id, width, height };
@@ -157,8 +164,10 @@ async function pushDesign() {
 		const id = await upsert("emvb_theme_parts", { slug, data: { ...data, conditions } }, force);
 		partIds.set(slug, id);
 	}
-	const { slug, ...data } = home(ctx);
-	await upsert("emvb_pages", { slug, data }, force);
+	for (const build of [home, companyProfile, cotelcoHymn]) {
+		const { slug, ...data } = build(ctx);
+		await upsert("emvb_pages", { slug, data }, force);
+	}
 }
 
 // ---------- Helpers ----------

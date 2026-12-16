@@ -1,12 +1,13 @@
 /**
- * Homepage: steps to a new connection. Pins the cards and opens one at a time while the page
- * scrolls. Without this script, and in short windows, the cards are a plain list.
+ * Pins a section and opens one card at a time while the page scrolls: the homepage's steps to a
+ * new connection, and the company profile's milestones (`data-timeline`). Without this script, and
+ * in short windows, the cards are a plain list.
  */
-const root = document.querySelector<HTMLElement>(".emvb-k-steps-component");
-const pinned = root?.firstElementChild;
-const nav = pinned?.querySelector("nav");
+for (const root of document.querySelectorAll<HTMLElement>(".emvb-k-steps-component, [data-timeline]")) {
+	const pinned = root.firstElementChild;
+	const nav = pinned?.querySelector("nav");
+	if (!pinned || !nav) continue;
 
-if (root && pinned && nav) {
 	const links = [...nav.querySelectorAll("a")];
 	const cards = [...(nav.nextElementSibling?.children ?? [])];
 	// Lets CSS draw every line from 0 to 1, whatever its length. Dotted lines keep their dots.
@@ -22,8 +23,10 @@ if (root && pinned && nav) {
 
 	let open = -1;
 	const update = () => {
-		const at = Math.floor((-pinnedAt() / travel()) * cards.length);
-		const next = isPinned() ? Math.min(Math.max(at, 0), cards.length - 1) : -1;
+		const progress = Math.min(Math.max(-pinnedAt() / travel(), 0), 1);
+		// The timeline's ruler fills with this.
+		root.style.setProperty("--progress", String(progress));
+		const next = isPinned() ? Math.min(Math.floor(progress * cards.length), cards.length - 1) : -1;
 		if (next === open) return;
 		open = next;
 		cards.forEach((card, i) => card.classList.toggle("is-open", i === open));

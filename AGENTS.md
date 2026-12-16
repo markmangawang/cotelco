@@ -2,7 +2,7 @@
 
 New website for Cotabato Electric Cooperative, Inc. (COTELCO), replacing https://cotelco.com.ph. Built with EmDash (a CMS on Astro) and designed in the **EmVB** visual page builder (`@perkyzz/emvb`).
 
-Last updated: 15 December 2026. **Update this file whenever something described here changes.**
+Last updated: 16 December 2026. **Update this file whenever something described here changes.**
 
 ## Rules the user has set
 
@@ -11,7 +11,7 @@ Last updated: 15 December 2026. **Update this file whenever something described 
 3. **Follow IBM Carbon for everything except colours**: spacing, type, grid, motion, square corners, IBM Plex. Colours are COTELCO's.
 4. **Client-First class names** (`section_hero`, `button is-tertiary`). EmVB stores `_` as `-` and renders `emvb-k-section-hero`.
 5. **Phone numbers use dashes**: 0920-901-1161, (064) 521-1661, (064) 521-9240.
-6. **Don't invent facts.** Addresses, numbers and posts come from COTELCO. Name any other source, and say what is unconfirmed.
+6. **Don't invent facts.** Addresses, numbers and posts come from COTELCO. Name any other source, and say what is unconfirmed. When a page needs content COTELCO hasn't given, draft it, mark it `DRAFT` in `design/`, and add it to the memory checklist `content-to-validate` for the pre-launch audit. Never invent testimonials or quotes from real people.
 7. Blog posts use COTELCO's own images.
 8. Likes: plain text with small indicators, clear active states, smooth animations, sticky areas that are sticky in EmVB itself.
    Dislikes: pill/tag buttons in tables, underlines on hover for tags, thumbnails where they add nothing.
@@ -43,17 +43,19 @@ Last updated: 15 December 2026. **Update this file whenever something described 
 | `/category/[slug]`, `/tag/[slug]` | `news-archive`, 12 per page with page numbers |
 | `/category/power-advisories` | `advisory-archive`: a list by date, 20 per page |
 | `/search` | News search: `search-results` + `src/pages/search.astro` |
-| `/[slug]` | Pages. None yet |
+| `/company-profile` | EmVB page `company-profile` (`design/pages/company-profile.mjs`): COTELCO's profile, laid out after chesapeakeplywood.com/about. Drafted parts are listed in `content-to-validate` |
+| `/cotelco-hymn` | EmVB page `cotelco-hymn` (`design/pages/cotelco-hymn.mjs`): the hymn video full width with its own player and sing-along lyrics. In the About menu |
+| `/[slug]` | Other pages. None yet |
 | 404 | `not-found` |
 
-Not rebuilt yet, so they link to the old site (the `live()` links in `design/links.mjs`): company profile, management, board, gallery, power rates, bill guide, energy tips, FAQs, downloads, bids, feeder, contact, connection requirements. `/news-and-events` redirects to `/posts`.
+Not rebuilt yet, so they link to the old site (the `live()` links in `design/links.mjs`): management, board, gallery, power rates, bill guide, energy tips, FAQs, downloads, bids, feeder, contact, connection requirements. `/news-and-events` redirects to `/posts`.
 
 ## Content
 
 - `posts`: `title`, `featured_image`, `content`, `excerpt`, `featured` (switch). 8 posts: 4 news, 4 advisories.
 - Categories: `notices`, `community`, `power-advisories`.
 - `bids`: shown on the homepage. `pages`: empty.
-- `emvb_pages`, `emvb_theme_parts`: what EmVB saves. Homepage ID `01M9NWBT8KH3M50TG1KKBBVZ7E`.
+- `emvb_pages`, `emvb_theme_parts`: what EmVB saves. Homepage ID `01M9NWBT8KH3M50TG1KKBBVZ7E`, Company profile `01M9XFKB1GWMT4G02JK7F6E3W2`, COTELCO Hymn `01M9XSGX2GC3SHZ85DTYCWBM0K`.
 
 ## How the custom parts work
 
@@ -68,9 +70,26 @@ Not rebuilt yet, so they link to the old site (the `live()` links in `design/lin
 - Only the main office's address and numbers are COTELCO's. The others are from Google Maps, and Kidapawan from OpenStreetMap; they show just the hotline.
 - Unconfirmed: which of two pins in Antipas is the office. Carmen, Makilala, Tulunan and Arakan show the town, with a note.
 
-**Other scripts** (`src/scripts/`): `connection-steps` (pinned steps), `news-latest` (active category on the homepage), `nav-compact` (header shrinks on scroll), `phone-menu`, `hero-video` (pause button).
+**Company profile.** Code only where EmVB has no setting:
+- Principles: pointing at a row dims the others (`data-spark`, CSS in `site.css`, mouse only).
+- Milestones: pinned like the steps, using the same script (`data-timeline`). It sets `--progress`, which fills the yellow line under the years.
+- Franchise map: an SVG element built from `design/content/towns.mjs`: town outlines traced from COTELCO's map, the main power lines drawn by hand from it, decorative tower icons spaced along them (one `#tower` reused with `<use>`), and office marks. `town-map.ts` lights up a tile (`data-town="<slug>"`) together with its shape and name (`id="town-<slug>"`, `id="label-<slug>"`; EmVB adds a prefix).
+- "See the detailed system map" (`data-map-dialog`): `town-map.ts` opens COTELCO's original map in a dialog with a Close button. EmVB's Gallery lightbox opens only from a picture, and it shrinks the map to fit the screen.
+- The quote uses EmVB's own scroll motion. `site.css` slows it down (`data-reveal`).
 
-**`src/utils/article-html.ts`** fills what EmVB's elements can't: article body, category links, search results, panel colours, post count. `src/layouts/Base.astro` calls it.
+- Motion: rises and the hero intro are EmVB entrance and scroll settings. `site.css` adds the rest under `data-profile-motion`: news cards taking turns, hover zoom and arrow nudge, the milestone slide, and the map lines drawing in (one `--town-map` view timeline, so towers fade in after their lines).
+
+EmVB's element styles have low specificity (`:where`), so a `site.css` rule beats them. EmVB does not render custom attributes on a section container, and drops reserved names such as `data-page` (forms): put hooks on a div or grid with a name of your own. An entrance triggered on view is tied to scroll, so its `delay` does nothing: stagger it with `animation-range` in `site.css`. In an SVG element, `<use href="#id">` works (EmVB prefixes both), but `scale` on a `<use>` ignores `transform-origin`.
+- SEO: title, description and share image are set on the entry, not in `design/` (`PUT /content/emvb_pages/{id}` with `seo`). `[slug].astro` passes the share image to `Base.astro`, and adds the AboutPage/Organization JSON-LD from `src/utils/organization.ts` on `/company-profile`. The page name is the H1 (small label); the big statement is a paragraph.
+
+**COTELCO Hymn.** The video is COTELCO's "COTELCO Hymn 2018" from YouTube, kept in the media library as one 720p file plus a poster, because a YouTube embed always shows YouTube's logo. EmVB holds the Video element (720p) and one text per lyric line with its time in `data-time` (seconds, read from the captions burned into the video); retime a line there. Code (`hymn-player.ts`, `site.css`), as EmVB's Video element has only the browser's controls:
+- The box `data-hymn-player` holds the still in `data-poster`. The script hides the browser's controls and adds: play in the centre, volume, lyrics, share (the phone's share sheet, or copy link) and full screen. Controls hide after 2.5 s still while playing.
+- Lyrics mode covers the video in yellow; the line being sung (`src/utils/lyrics.ts`) turns dark and scrolls to the middle, and a click on a line jumps there. On phones the player grows to 70% of the screen in this mode.
+- Without JavaScript, and in the editor, the browser's controls stay and the lyrics show under the video. The H1 is hidden visually.
+
+**Other scripts** (`src/scripts/`): `connection-steps` (pinned steps and the milestones), `news-latest` (active category on the homepage), `nav-compact` (header shrinks on scroll), `phone-menu`, `hero-video` (pause button).
+
+**`src/utils/article-html.ts`** fills what EmVB's elements can't: article body, category links, search results, panel colours, post count. `src/layouts/Base.astro` calls it on theme templates only, not on EmVB pages: a loop on an EmVB page draws its own card instead of the `news-card` part, whose category link would read "Category".
 
 ## Design
 
@@ -91,7 +110,8 @@ EmVB breakpoints: tablet ≤ 1024px, mobile ≤ 767px. Opening and closing takes
 
 | Path | Holds |
 | --- | --- |
-| `design/` | The EmVB design as code, to rebuild a new site: `pages/home.mjs`, `theme/`, `content/`, `links.mjs` |
+| `design/` | The EmVB design as code, to rebuild a new site: `pages/home.mjs`, `pages/company-profile.mjs`, `pages/cotelco-hymn.mjs` (lyrics in `content/hymn.mjs`), `theme/`, `content/` (`towns.mjs`: map shapes), `links.mjs` |
+| `design/tools/franchise-map/` | Scripts that traced the franchise map from `media/system-map.jpg`: rerun them if COTELCO sends a better map |
 | `public/styles/site.css` | Styles EmVB has no setting for. Also loaded in the editor; start a selector with `main` to leave the editor out |
 | `src/scripts/`, `src/utils/`, `src/plugins/` | Behaviour, described above |
 | `src/layouts/Base.astro` | Layout: EmVB theme parts, scripts |
@@ -113,7 +133,7 @@ npm run design:push  # adds what is missing, changes nothing else
 
 ## Changing live content
 
-1. Back up: `sqlite3 data.db ".backup <file>"`.
+1. Back up: `sqlite3 data.db ".backup <file>"`, into `../cotelco-backups/` (outside the project), with a copy of `uploads/`.
 2. Edit the source in `design/`.
 3. With a temporary script in `design/`, use `EmDashClient` (`emdash/client`, `{ baseUrl, devBypass: true }`): `get(collection, id, { raw: true })`. Stop if there is an unpublished draft, or if the part you are changing differs from the old source: the user edited it.
 4. Change only that part, `update` with `_rev`, then `publish`. Delete the script.
@@ -121,7 +141,8 @@ npm run design:push  # adds what is missing, changes nothing else
 
 - `client.update` ignores `seo`: send `PUT /content/{collection}/{id}` with `client.request`.
 - To test with made-up posts, use a copy of the project with its own `node_modules`, never the live database.
-- Editor for a theme part: `/_emdash/admin/plugins/emvb/editor?entry=<id>&collection=emvb_theme_parts`.
+- Editor for a theme part: `/_emdash/admin/plugins/emvb/editor?entry=<id>&collection=emvb_theme_parts`; for a page, `collection=emvb_pages`.
+- A new page: build it in `design/pages/`, add it to `push.mjs`, then create it with a temporary script (upload missing media, `create`, `publish`). Check the layout first by loading EmVB's `Layout` schema (`src/core/schema/layout.ts`) through Vite's `ssrLoadModule`: it rejects unknown style keys such as `display`.
 
 ## Deployment (parked, to resume after development)
 

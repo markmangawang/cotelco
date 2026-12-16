@@ -44,6 +44,8 @@ type Props = {
 	translations?: { locale: string; href: string; current: boolean }[];
 	/** Theme parts the route already resolved (numbered archive pages). */
 	theme?: ResolvedThemeParts;
+	/** Structured data for the head, as JSON-LD text (see src/utils/organization.ts). */
+	jsonLd?: string;
 };
 
 const {
@@ -56,6 +58,7 @@ const {
 	isFront,
 	dir,
 	translations,
+	jsonLd,
 } = Astro.props;
 const [settingsResult, menuResult] = await Promise.all([
 	getSiteSettingsWithCacheHint(),
@@ -144,6 +147,7 @@ const pageCtx = createPublicPageContext({
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{fullTitle}</title>
 		<EmDashHead page={pageCtx} />
+		{jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
 		<link rel="stylesheet" href="/styles/site.css" />
 		{theme.css && <style set:html={theme.css} />}
 	</head>
@@ -218,6 +222,8 @@ const pageCtx = createPublicPageContext({
 		<script src="../scripts/connection-steps.ts"></script>
 		<script src="../scripts/load-more.ts"></script>
 		<script src="../scripts/office-maps.ts"></script>
+		<script src="../scripts/town-map.ts"></script>
+		<script src="../scripts/hymn-player.ts"></script>
 
 		<EmDashBodyEnd page={pageCtx} />
 	</body>

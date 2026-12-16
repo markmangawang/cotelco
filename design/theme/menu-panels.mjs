@@ -3,7 +3,7 @@
  * right. The desktop bar and the phone menu show the same parts, so each is edited once.
  */
 import {
-	ARROW_RIGHT, BILL, BOARD, COMMUNITY, COMPANY, DOWNLOAD, HELP, IDEA, IMAGE, NOTICE, PEOPLE, PLUG, POWER, RATES,
+	ARROW_RIGHT, BILL, BOARD, COMMUNITY, COMPANY, DOWNLOAD, HELP, IDEA, IMAGE, MUSIC, NOTICE, PEOPLE, PLUG, POWER, RATES,
 } from "../lib/icons.mjs";
 import { box, el, flex, fromPost, grid, icon, layout, link, text } from "../lib/nodes.mjs";
 import { NEWS_FILTER } from "../content/posts.mjs";
@@ -58,6 +58,7 @@ export const aboutPanel = () =>
 		row(COMPANY, "Company profile", "A non-stock, non-profit electric cooperative, founded in 1972", LINKS.companyProfile),
 		row(PEOPLE, "Management staff", "Our organization chart", LINKS.management),
 		row(BOARD, "Board of directors", "The directors of our 11 districts", LINKS.board),
+		row(MUSIC, "COTELCO Hymn", "Our cooperative’s song, with lyrics to sing along", LINKS.hymn),
 	], el("flexbox", "mega-menu_feature", { href: LINKS.gallery }, [
 		text("Photo gallery", "heading-style-03"),
 		text("The COTELCO team in action, social responsibility and AGMA 2018", "text-style-body-01"),

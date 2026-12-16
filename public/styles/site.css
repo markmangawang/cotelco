@@ -662,6 +662,301 @@ html {
 	}
 }
 
+/* Company profile, Principles: pointing at one row dims the others, as on chesapeakeplywood.com/about.
+   Only with a mouse: on touch screens every row stays readable. */
+main [data-spark] > * {
+	/* Room for the highlight, with the text still lined up with the heading above. */
+	margin-inline: calc(-1 * var(--emvb-s-spacing-05));
+	padding-inline: var(--emvb-s-spacing-05);
+	transition: opacity 240ms cubic-bezier(0.2, 0, 0.38, 0.9), background-color 240ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+@media (hover: hover) {
+	main [data-spark]:has(> :hover) > :not(:hover) {
+		opacity: 0.3;
+	}
+
+	main [data-spark] > :hover {
+		background-color: var(--emvb-c-surface-muted);
+	}
+}
+
+/* Company profile, Milestones: the years in a row on a line, each with a dot. connection-steps.ts
+   pins the section and sets --progress, so the line fills with yellow as the page scrolls. */
+main [data-timeline] nav {
+	position: relative;
+	display: flex;
+	flex-direction: row;
+}
+
+main [data-timeline] nav a {
+	position: relative;
+	z-index: 1;
+	flex: 1;
+	padding-top: var(--emvb-s-spacing-06);
+	transition: color 240ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+/* Grey, yellow once reached, with an ink ring on the current year. */
+main [data-timeline] nav a::before {
+	content: "";
+	position: absolute;
+	top: -0.4375rem;
+	left: 0;
+	width: 0.75rem;
+	height: 0.75rem;
+	background: var(--emvb-c-border);
+	transition: background-color 240ms cubic-bezier(0.2, 0, 0.38, 0.9), box-shadow 240ms cubic-bezier(0.2, 0, 0.38, 0.9), scale 240ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+main [data-timeline] nav::after {
+	content: "";
+	position: absolute;
+	top: -0.125rem;
+	left: 0;
+	width: calc(var(--progress, 0) * 100%);
+	height: 0.1875rem;
+	background: var(--emvb-c-brand-yellow);
+}
+
+main [data-timeline] nav a:is([aria-current], :has(~ [aria-current]))::before {
+	background: var(--emvb-c-brand-yellow);
+}
+
+main [data-timeline] nav a[aria-current]::before {
+	box-shadow: 0 0 0 2px var(--emvb-c-text-primary);
+}
+
+main [data-timeline] nav a[aria-current] {
+	color: var(--emvb-c-text-primary);
+}
+
+@media (min-height: 34rem) {
+	.emvb-root [data-timeline].is-pinned {
+		--pin-height: min(100svh - var(--nav-full-height, 5rem) - 3rem, 40rem);
+		/* Every milestone gets 60% of a window of scrolling. */
+		height: calc(var(--pin-height) + 4 * 60svh);
+	}
+
+	.emvb-root [data-timeline].is-pinned nav + * {
+		flex: 1;
+		min-height: 0;
+	}
+
+	.emvb-root [data-timeline].is-pinned nav + * > * {
+		grid-template-rows: none;
+		align-content: start;
+	}
+}
+
+/* Company profile, Franchise area: town-map.ts lights a tile and its town on the map together. */
+main [data-town-map] svg {
+	width: 100%;
+	max-width: 36rem;
+	height: auto;
+}
+
+main [data-town-map] :is(path, text) {
+	transition: fill 240ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+main [data-town-map] text {
+	pointer-events: none;
+}
+
+main [data-town-map] path.is-active {
+	fill: var(--emvb-c-brand-yellow);
+}
+
+main [data-town-map] text.is-active {
+	fill: var(--emvb-c-text-primary);
+	font-weight: 600;
+}
+
+main [data-town] {
+	transition: background-color 240ms cubic-bezier(0.2, 0, 0.38, 0.9), box-shadow 240ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+main [data-town].is-active {
+	background-color: var(--emvb-c-brand-yellow-light);
+	box-shadow: inset 3px 0 0 var(--emvb-c-brand-yellow);
+}
+
+@media (max-width: 767px) {
+	main [data-town-map] text {
+		font-size: 18px;
+	}
+}
+
+/* Company profile: the detailed system map in a dialog (town-map.ts builds it). Carbon's modal:
+   square, a title bar with a close button, the picture scrolling at full size underneath. */
+.map-dialog {
+	width: min(100vw - 2rem, 70rem);
+	max-height: calc(100dvh - 2rem);
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: var(--emvb-c-surface, #fff);
+	color: var(--emvb-c-text-primary, #15130e);
+	font-family: var(--emvb-f-body, "IBM Plex Sans", sans-serif);
+}
+
+.map-dialog[open] {
+	display: flex;
+	flex-direction: column;
+	animation: map-dialog-in 240ms cubic-bezier(0, 0, 0.38, 0.9);
+}
+
+.map-dialog::backdrop {
+	background: rgb(21 19 14 / 0.6);
+}
+
+.map-dialog_header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-left: 1rem;
+	border-bottom: 1px solid var(--emvb-c-border, #e0dacb);
+}
+
+.map-dialog_header h2 {
+	margin: 0;
+	font-size: var(--emvb-fs-heading-03, 1.25rem);
+	font-weight: 400;
+	line-height: 1.4;
+}
+
+.map-dialog_close {
+	display: grid;
+	place-items: center;
+	width: 3rem;
+	height: 3rem;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+	transition: background-color 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.map-dialog_close:hover {
+	background: var(--emvb-c-surface-muted, #f2eee4);
+}
+
+.map-dialog_close:focus-visible {
+	outline: 2px solid var(--emvb-c-text-primary, #15130e);
+	outline-offset: -2px;
+}
+
+.map-dialog_body {
+	overflow: auto;
+	background: var(--emvb-c-surface-muted, #f2eee4);
+}
+
+.map-dialog_body img {
+	display: block;
+	width: 100%;
+	max-width: 1080px;
+	height: auto;
+	margin-inline: auto;
+}
+
+@keyframes map-dialog-in {
+	from {
+		opacity: 0;
+		translate: 0 1.5rem;
+	}
+}
+
+/* Company profile: motion EmVB has no setting for. Scoped with `data-profile-motion`. */
+/* News cards and tiles side by side take turns rising, instead of rising together. */
+main [data-profile-motion] .emvb-k-news-list > :nth-child(2) .emvb-k-news-card {
+	animation-range: entry 8% cover 48%;
+}
+
+main [data-profile-motion] .emvb-k-news-list > :nth-child(3) .emvb-k-news-card {
+	animation-range: entry 16% cover 56%;
+}
+
+/* News photos come a little closer on hover; tile arrows lean the way they go. */
+main [data-profile-motion] .emvb-k-news-card-image {
+	transition: scale 700ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+main [data-profile-motion] .emvb-k-news-card:hover .emvb-k-news-card-image {
+	scale: 1.05;
+}
+
+main [data-profile-motion] .emvb-k-tile-link svg {
+	transition: translate 240ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+main [data-profile-motion] .emvb-k-tile-link:hover svg {
+	translate: 0.25rem 0;
+}
+
+/* Milestones: the next one slides up as it fades in; the current year's dot grows. */
+@media (min-height: 34rem) {
+	.emvb-root [data-timeline].is-pinned nav + * > * {
+		translate: 0 1.5rem;
+		transition: opacity 240ms cubic-bezier(0.2, 0, 0.38, 0.9), translate 400ms cubic-bezier(0, 0, 0.38, 0.9);
+	}
+
+	.emvb-root [data-timeline].is-pinned nav + * > .is-open {
+		translate: 0 0;
+	}
+}
+
+main [data-timeline] nav a[aria-current]::before {
+	scale: 1.3;
+}
+
+/* Map: as it scrolls into view the power lines draw themselves, then the towers appear. One
+   timeline for the whole map, so no tower shows before its line. */
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) {
+		main [data-town-map] svg {
+			view-timeline: --town-map block;
+		}
+
+		main [data-town-map] [pathLength] {
+			stroke-dasharray: 1;
+			animation: map-line-draw linear both;
+			animation-timeline: --town-map;
+			animation-range: entry 15% cover 40%;
+		}
+
+		main [data-town-map] use {
+			animation: map-tower-in linear both;
+			animation-timeline: --town-map;
+			animation-range: cover 35% cover 48%;
+		}
+	}
+}
+
+@keyframes map-line-draw {
+	from {
+		stroke-dashoffset: 1;
+	}
+
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+@keyframes map-tower-in {
+	from {
+		opacity: 0;
+	}
+}
+
+/* Company profile, the quote: EmVB's scroll motion runs over a line's own height, too quick to see.
+   This spreads it until the line is 40% of the way up the window. */
+main [data-reveal] {
+	animation-range: entry 0% cover 40%;
+}
+
 /* Carbon data table, size lg. */
 .emvb-root .emvb-data-table :is(th, td) {
 	min-width: 0;
@@ -1504,6 +1799,311 @@ main [data-load-more] {
 		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M13 7 12.3 6.3 8.5 10.1 8.5 1 7.5 1 7.5 10.1 3.7 6.3 3 7 8 12z'/%3E%3Cpath d='M13,12v2H3v-2H2v2c0,0.6,0.4,1,1,1h10c0.6,0,1-0.4,1-1v-2H13z'/%3E%3C/svg%3E");
 }
 
+/* ---------- COTELCO Hymn player (src/scripts/hymn-player.ts) ----------
+   EmVB's Video element has the browser's controls only; the script adds these. `.is-ready` means
+   the script ran: before that, the browser's controls stay and the lyrics sit under the video. */
+main [data-hymn-player] {
+	--hymn-ease: 240ms cubic-bezier(0.2, 0, 0.38, 0.9);
+	overflow: hidden;
+	color: var(--emvb-c-text-inverse);
+}
+
+/* The page shows the video alone; the heading is for screen readers and search engines. */
+main [data-hymn-player] > h1 {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+main [data-hymn-player] video {
+	display: block;
+	background: #000;
+	transition: opacity var(--hymn-ease);
+}
+
+main [data-hymn-player].is-idle {
+	cursor: none;
+}
+
+/* Play in the centre: Carbon's large icon button, in COTELCO yellow. */
+main [data-hymn-player] .hymn-play {
+	position: absolute;
+	inset: 50% auto auto 50%;
+	display: grid;
+	place-items: center;
+	width: 5rem;
+	height: 5rem;
+	padding: 0;
+	border: 0;
+	background: var(--emvb-c-brand-yellow);
+	color: var(--emvb-c-text-primary);
+	cursor: pointer;
+	translate: -50% -50%;
+	transition: opacity var(--hymn-ease), scale var(--hymn-ease), background-color var(--hymn-ease);
+}
+
+main [data-hymn-player] .hymn-play svg {
+	width: 2rem;
+	height: 2rem;
+}
+
+main [data-hymn-player] .hymn-play:hover {
+	background: #fff;
+	scale: 1.06;
+}
+
+/* While playing, the centre button steps aside; it comes back for the keyboard. */
+main [data-hymn-player].is-playing .hymn-play:not(:focus-visible) {
+	opacity: 0;
+	scale: 0.9;
+	pointer-events: none;
+}
+
+/* The bar along the bottom: volume on the left, the rest on the right. */
+main [data-hymn-player] .hymn-bar {
+	position: absolute;
+	inset: auto 0 0;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--emvb-s-spacing-05);
+	padding: var(--emvb-s-spacing-09) var(--emvb-s-spacing-05) var(--emvb-s-spacing-04);
+	background: linear-gradient(transparent, rgb(0 0 0 / 0.6));
+	transition: opacity var(--hymn-ease), color var(--hymn-ease);
+}
+
+main [data-hymn-player].is-idle .hymn-bar {
+	opacity: 0;
+}
+
+main [data-hymn-player] .hymn-volume,
+main [data-hymn-player] .hymn-actions {
+	display: flex;
+	align-items: center;
+	gap: var(--emvb-s-spacing-02);
+}
+
+main [data-hymn-player] .hymn-button {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 3rem;
+	height: 3rem;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+	transition: background-color var(--hymn-ease);
+}
+
+main [data-hymn-player] .hymn-button svg {
+	width: 1.25rem;
+	height: 1.25rem;
+}
+
+main [data-hymn-player] .hymn-button:hover {
+	background: rgb(255 255 255 / 0.16);
+}
+
+main [data-hymn-player] :is(.hymn-play, .hymn-button, input):focus-visible {
+	outline: 2px solid var(--emvb-c-brand-yellow);
+	outline-offset: -2px;
+}
+
+main [data-hymn-player] .hymn-play:focus-visible {
+	outline-color: #fff;
+	outline-offset: 2px;
+}
+
+/* Carbon's icon-button tooltip: the button's name, above it. */
+main [data-hymn-player] .hymn-button::after {
+	content: attr(aria-label);
+	position: absolute;
+	bottom: calc(100% + var(--emvb-s-spacing-03));
+	left: 50%;
+	padding: var(--emvb-s-spacing-02) var(--emvb-s-spacing-04);
+	background: var(--emvb-c-surface);
+	color: var(--emvb-c-text-primary);
+	font-size: 0.75rem;
+	line-height: 1.33;
+	white-space: nowrap;
+	opacity: 0;
+	pointer-events: none;
+	translate: -50% 0.25rem;
+	transition: opacity var(--hymn-ease), translate var(--hymn-ease);
+}
+
+main [data-hymn-player] .hymn-actions > :last-child::after {
+	left: auto;
+	right: 0;
+	translate: 0 0.25rem;
+}
+
+main [data-hymn-player] .hymn-button:is(:hover, :focus-visible)::after {
+	opacity: 1;
+	translate: -50% 0;
+}
+
+main [data-hymn-player] .hymn-actions > :last-child:is(:hover, :focus-visible)::after {
+	translate: 0 0;
+}
+
+main [data-hymn-player] .hymn-button[aria-expanded="true"]::after {
+	opacity: 0;
+}
+
+/* Lyrics on: a yellow bar under the button, as on the site's other active states. */
+main [data-hymn-player] .hymn-button[aria-pressed="true"]::before {
+	content: "";
+	position: absolute;
+	inset: auto var(--emvb-s-spacing-04) var(--emvb-s-spacing-02);
+	height: 2px;
+	background: var(--emvb-c-brand-yellow);
+}
+
+main [data-hymn-player] .hymn-volume input {
+	width: 6rem;
+	accent-color: var(--emvb-c-brand-yellow);
+	cursor: pointer;
+}
+
+/* "Link copied", for a moment at the top. */
+main [data-hymn-player] .hymn-status {
+	position: absolute;
+	inset: var(--emvb-s-spacing-05) auto auto 50%;
+	margin: 0;
+	padding: var(--emvb-s-spacing-03) var(--emvb-s-spacing-05);
+	background: var(--emvb-c-surface);
+	color: var(--emvb-c-text-primary);
+	font-size: 0.875rem;
+	translate: -50% 0;
+	transition: opacity var(--hymn-ease), translate var(--hymn-ease);
+}
+
+main [data-hymn-player] .hymn-status:empty {
+	opacity: 0;
+	translate: -50% -0.5rem;
+}
+
+/* Lyrics mode, after Spotify's: the lyrics cover the video, the line being sung is dark, the
+   others dimmed, and it scrolls to the middle. The sound keeps playing. */
+main [data-hymn-player].is-ready [data-hymn-lyrics] {
+	position: absolute;
+	inset: 0;
+	display: block;
+	overflow-y: auto;
+	scrollbar-width: none;
+	padding-block: 0;
+	visibility: hidden;
+	opacity: 0;
+	transition: opacity var(--hymn-ease), visibility 0s linear 240ms;
+}
+
+main [data-hymn-player].is-ready [data-hymn-lyrics]::before,
+main [data-hymn-player].is-ready [data-hymn-lyrics]::after {
+	content: "";
+	display: block;
+	height: 45%;
+}
+
+main [data-hymn-player].is-lyrics [data-hymn-lyrics] {
+	visibility: visible;
+	opacity: 1;
+	transition: opacity var(--hymn-ease);
+}
+
+main [data-hymn-player].is-lyrics video {
+	opacity: 0;
+}
+
+main [data-hymn-player] [data-hymn-lyrics] > * {
+	max-width: 56rem;
+	margin: 0 auto var(--emvb-s-spacing-05);
+}
+
+main [data-hymn-player] [data-hymn-lyrics] > [data-verse-end] {
+	margin-bottom: var(--emvb-s-spacing-09);
+}
+
+main [data-hymn-player].is-ready [data-hymn-lyrics] > [data-time] {
+	color: var(--emvb-c-brand-yellow-dark);
+	cursor: pointer;
+	transition: color var(--hymn-ease);
+}
+
+main [data-hymn-player].is-ready [data-hymn-lyrics] > .is-past {
+	color: var(--emvb-c-text-secondary);
+}
+
+main [data-hymn-player].is-ready [data-hymn-lyrics] > :is(.is-active, [data-time]:hover) {
+	color: var(--emvb-c-text-primary);
+}
+
+/* On the yellow, the controls turn dark. */
+main [data-hymn-player].is-lyrics .hymn-bar {
+	background: linear-gradient(transparent, var(--emvb-c-brand-yellow) 60%);
+	color: var(--emvb-c-text-primary);
+}
+
+main [data-hymn-player].is-lyrics .hymn-button:hover {
+	background: rgb(21 19 14 / 0.1);
+}
+
+main [data-hymn-player].is-lyrics .hymn-button[aria-pressed="true"]::before {
+	background: var(--emvb-c-text-primary);
+}
+
+main [data-hymn-player].is-lyrics .hymn-play {
+	background: var(--emvb-c-text-primary);
+	color: var(--emvb-c-brand-yellow);
+}
+
+main [data-hymn-player].is-lyrics :is(.hymn-button, input):focus-visible {
+	outline-color: var(--emvb-c-text-primary);
+}
+
+/* Full screen: the video fills the screen, letterboxed. */
+main [data-hymn-player]:fullscreen {
+	display: grid;
+	align-items: center;
+	background: #000;
+}
+
+main [data-hymn-player]:fullscreen video {
+	max-height: 100vh;
+	height: 100%;
+}
+
+@media (max-width: 767px) {
+	main [data-hymn-player] .hymn-play {
+		width: 4rem;
+		height: 4rem;
+	}
+
+	main [data-hymn-player] .hymn-button {
+		width: 2.5rem;
+		height: 2.5rem;
+	}
+
+	/* A 16:9 video leaves room for two lines on a phone: the lyrics take most of the screen. */
+	main [data-hymn-player].is-lyrics {
+		min-height: 70svh;
+	}
+
+	/* Phones set the volume with their own buttons. */
+	main [data-hymn-player] .hymn-volume input {
+		display: none;
+	}
+
+	main [data-hymn-player] [data-hymn-lyrics] > [data-time] {
+		font-size: 1.5rem;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.emvb-root {
 		--ease: 0s;
@@ -1520,7 +2120,19 @@ main [data-load-more] {
 	.emvb-popup ::details-content,
 	.emvb-k-steps-component *,
 	.emvb-k-offices-table *,
-	.emvb-k-offices-table ::before {
+	.emvb-k-offices-table ::before,
+	main [data-spark] *,
+	main [data-timeline] *,
+	main [data-timeline] ::before,
+	main [data-town-map] *,
+	main [data-town],
+	.map-dialog,
+	.map-dialog *,
+	main [data-profile-motion] *,
+	main [data-hymn-player],
+	main [data-hymn-player] *,
+	main [data-hymn-player] ::before,
+	main [data-hymn-player] ::after {
 		transition: none !important;
 		animation: none !important;
 	}
