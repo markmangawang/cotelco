@@ -6,15 +6,17 @@
  * cotelco.com.ph/about-us-2/board-of-directors/ (portraits cropped square, 2022 and Aug 2024).
  * Lines marked DRAFT were written for this page: see the memory note `content-to-validate`.
  *
- * Code, as EmVB has no setting for it: the rows and the map lighting up together
- * (src/scripts/town-map.ts), the cards taking turns and the portrait's zoom (site.css).
+ * Code, as EmVB has no setting for it: the linemen's moving print dots (src/scripts/halftone.ts), the rows
+ * and the map lighting up together (src/scripts/town-map.ts), the cards taking turns and the
+ * portrait's zoom (site.css).
  */
 import { MAP_BOX, TOWN_SHAPES } from "../content/towns.mjs";
+import { ARROW_DOWN, PAUSE } from "../lib/icons.mjs";
 import { LINKS } from "../links.mjs";
-import { box, color, el, flex, grid, heading, layout, px, rem, section, sp, text } from "../lib/nodes.mjs";
+import { box, button, color, el, flex, grid, heading, layout, px, rem, section, sp, text } from "../lib/nodes.mjs";
 import { TOWNS } from "./company-profile.mjs";
 import { tile } from "./home.mjs";
-import { principles } from "./management-staff.mjs";
+import { aboutManager, personDetails, principles } from "./management-staff.mjs";
 
 const fs = (id) => ({ var: id, from: "fontSize" });
 const full = { value: 100, unit: "%" };
@@ -42,7 +44,9 @@ const DISTRICTS = [
 const NO_PHOTO = "board-no-photo.webp";
 /** gm-portrait.jpg without the strip along its bottom edge. */
 const GM_PHOTO = "board-de-guzman.webp";
-export const BOARD_PHOTOS = [...DISTRICTS.flatMap((district) => district[5] ?? []), NO_PHOTO, GM_PHOTO];
+/** Cut out of gallery-team-1.webp, turned upright and grey. */
+const CREW = "board-linemen-pole.webp";
+export const BOARD_PHOTOS = [...DISTRICTS.flatMap((district) => district[5] ?? []), NO_PHOTO, GM_PHOTO, CREW];
 
 const OFFICERS = ["President", "Vice President", "Secretary", "Treasurer"]
 	.map((position) => DISTRICTS.find((district) => district[4] === position));
@@ -55,24 +59,40 @@ const DUTIES = [
 	["Works with management", "The General Manager sits on the board as ex-officio member. The management staff carries out the board’s policies and runs the cooperative day to day."],
 ];
 
+/** DRAFT: what each position usually does on a cooperative's board. */
+const ROLES = {
+	President: "The President leads the board and presides over its meetings.",
+	"Vice President": "The Vice President takes the President’s place when the President is away.",
+	Secretary: "The Secretary keeps the minutes and records of the board.",
+	Treasurer: "The Treasurer watches over the cooperative’s funds on behalf of the board.",
+	Member: "As members of the policy-making body, directors bring the concerns of their district to the board and vote on the cooperative’s policies.",
+};
+
 // ---------- Cards ----------
 
 /** Styled by the `staff_card` classes, which the management staff's cards share. */
-const card = (name, position, area, href, image, { media, motion = rise } = {}) =>
-	el("flexbox", "staff_card", { href }, [
+const card = (name, position, area, about, image, { media } = {}) =>
+	flex("staff_card", [
 		box("staff_card-media", [el("image", "staff_card-image", image)], media),
 		flex("staff_card-content", [
 			heading(3, name, "heading-style-03"),
 			text(position, "text-style-body-01"),
 			text(area, "text-style-body-01 text-color-secondary"),
+			personDetails(about),
 		]),
-	], { editorLabel: `Card: ${name}`, style: { motion } });
+	], { editorLabel: `Card: ${name}`, style: { motion: rise } });
 
-/** Leads to the director's district on the map. */
-const directorCard = (ctx, motion) => ([number, area, , name, position, photo], i) =>
-	card(name, position, `District ${number}, ${area}`, `#district-${number.toLowerCase()}`,
-		photo ? ctx.image(photo, `${name}, ${position} of COTELCO’s Board of Directors`) : ctx.image(NO_PHOTO, `Photo of ${name} to come`),
-		{ motion: motion?.(i) });
+/** DRAFT, both lines: the first repeats COTELCO's list, the second is the usual work of the position. */
+const aboutDirector = ([number, area, , name, position]) => [
+	text(`${name} represents the member-consumers of District ${number}, ${area}, on COTELCO’s Board of Directors.`, "text-style-body-01"),
+	text(ROLES[position], "text-style-body-01"),
+];
+
+const directorCard = (ctx) => (director) => {
+	const [number, area, , name, position, photo] = director;
+	return card(name, position, `District ${number}, ${area}`, aboutDirector(director),
+		photo ? ctx.image(photo, `${name}, ${position} of COTELCO’s Board of Directors`) : ctx.image(NO_PHOTO, `Photo of ${name} to come`));
+};
 
 const cards = (children) =>
 	grid("", { columns: 4, columnsTablet: 3, columnsMobile: 1 }, children, {
@@ -82,36 +102,87 @@ const cards = (children) =>
 
 // ---------- Sections ----------
 
-const hero = (ctx) =>
-	section("header", [
+/** Any cut-out with a see-through background works here: src/scripts/halftone.ts prints it in dots. */
+const crew = (ctx) =>
+	box("", [
+		el("image", "", ctx.image(CREW, "Two COTELCO linemen in hard hats work on either side of a steel pole, among the power lines"), undefined, {
+			style: { width: full, height: "auto" },
+		}),
+		// Wired up by src/scripts/halftone.ts. The square shows the icon; its label is cut off, for screen readers only.
+		button("Pause animation", undefined, "button is-secondary", { iconSvg: PAUSE, iconPosition: "before" }, {
+			attributes: [{ name: "data-halftone-toggle", value: "" }],
+			style: {
+				position: "absolute",
+				right: sp("06"),
+				bottom: sp("06"),
+				zIndex: 1,
+				width: px(48),
+				height: px(48),
+				paddingTop: px(0),
+				paddingBottom: px(0),
+				paddingLeft: px(14),
+				paddingRight: px(0),
+				justifyContent: "flex-start",
+				overflow: "hidden",
+			},
+			devices: { mobile: { right: sp("05"), bottom: sp("05") } },
+		}),
+	], {
+		editorLabel: "Picture: linemen",
+		attributes: [{ name: "data-halftone", value: "" }],
+		style: { position: "absolute", right: px(0), bottom: px(0), width: { value: 58, unit: "vw" }, maxWidth: rem(54) },
+		devices: { tablet: { position: "relative", width: full, maxWidth: full, marginTop: sp("07") } },
+	});
+
+/** Laid out after greptile.com: the words on the left, the picture standing on the section's edge. */
+const hero = (ctx) => {
+	const words = section("header", [
 		flex("", [
 			flex("", [
 				heading(1, "Board of directors", "text-style-label", { style: { motion: intro() } }),
 				// DRAFT
 				text("Eleven districts, one board.", "", {
-					style: { fontSize: fs("fluid-display-01"), fontWeight: 300, lineHeight: 1.15, motion: intro(120) },
+					style: { fontSize: fs("fluid-display-01"), fontWeight: 300, lineHeight: 1.15, maxWidth: { value: 13, unit: "ch" }, motion: intro(120) },
 				}),
+			], { style: column("06") }),
+			flex("", [
 				// DRAFT
 				text("Each district of our franchise area has a director on the board, so every member-consumer has a voice in the cooperative.", "text-style-lead", {
-					style: { maxWidth: rem(44), motion: intro(300) },
+					style: { maxWidth: { value: 34, unit: "vw" } },
+					devices: { tablet: { maxWidth: rem(38) } },
 				}),
-			], { style: column("06", { alignItems: "center", textAlign: "center" }) }),
-			flex("", [
-				heading(2, "Officers", "", { style: { ...statement, motion: intro(450) } }),
-				cards(OFFICERS.map(directorCard(ctx, (i) => intro(500 + i * 100)))),
-			], { style: column("07", { width: full }) }),
-		], { style: column("10", { alignItems: "center", width: full }) }),
+				flex("button-group", [
+					button("Find your district", "#find-your-district", "button is-secondary", { iconSvg: ARROW_DOWN }),
+				]),
+			], { style: column("06", { motion: intro(300) }) }),
+		], {
+			style: column("08", { justifyContent: "space-between", minHeight: rem(35) }),
+			devices: { tablet: { minHeight: px(0) } },
+		}),
 	], {
+		padding: "padding-section-medium",
 		extra: {
 			style: {
+				position: "relative",
+				overflow: "hidden",
 				gradient: {
 					type: "linear",
 					angle: 180,
-					stops: [["brand-yellow", 0], ["brand-yellow", 12], ["brand-yellow-light", 60], ["surface", 100]].map(([id, at]) => ({ color: color(id), at })),
+					stops: [["brand-yellow", 0], ["brand-yellow", 40], ["brand-yellow-light", 100]].map(([id, at]) => ({ color: color(id), at })),
 				},
 			},
 		},
 	});
+	return { ...words, children: [...words.children, crew(ctx)] };
+};
+
+const officers = (ctx) =>
+	section("officers", [
+		flex("", [
+			heading(2, "Officers", "", { style: { ...statement, motion: rise } }),
+			cards(OFFICERS.map(directorCard(ctx))),
+		], { style: column("07") }),
+	], { padding: "padding-section-medium", extra: { style: { backgroundColor: color("surface") } } });
 
 const members = (ctx) =>
 	section("members", [
@@ -119,7 +190,7 @@ const members = (ctx) =>
 			heading(2, "Members", "", { style: { ...statement, motion: rise } }),
 			cards([
 				...MEMBERS.map(directorCard(ctx)),
-				card("Joel V. de Guzman Jr.", "Ex-officio member", "General Manager", LINKS.generalManagerCorner,
+				card("Joel V. de Guzman Jr.", "Ex-officio member", "General Manager", aboutManager(),
 					ctx.image(GM_PHOTO, "Joel V. de Guzman Jr., General Manager of COTELCO"),
 					{ media: { attributes: [{ name: "data-gm-portrait", value: "" }], style: { backgroundColor: color("surface-muted") } } }),
 			]),
@@ -166,7 +237,7 @@ const districts = () =>
 				devices: { tablet: { position: "static" } },
 			}),
 		]),
-	]);
+	], { extra: { htmlId: "find-your-district" } });
 
 const duties = () =>
 	section("duties", [
@@ -190,5 +261,5 @@ const more = () =>
 export const boardOfDirectors = (ctx) => ({
 	title: "Board of Directors",
 	slug: "board-of-directors",
-	layout: layout("board", [hero(ctx), members(ctx), districts(), duties(), more()]),
+	layout: layout("board", [hero(ctx), officers(ctx), members(ctx), districts(), duties(), more()]),
 });

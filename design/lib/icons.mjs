@@ -5,6 +5,9 @@ const svg = (paths) =>
 export const ARROW_RIGHT = svg('<path d="M9.3 3.7 13.1 7.5 1 7.5 1 8.5 13.1 8.5 9.3 12.3 10 13 15 8 10 3z"/>');
 export const ARROW_DOWN = svg('<path d="M12.3 9.3 8.5 13.1 8.5 1 7.5 1 7.5 13.1 3.7 9.3 3 10 8 15 13 10z"/>');
 
+/** Carbon's pause--filled, on its 32px grid. src/scripts/halftone.ts swaps it for play. */
+export const PAUSE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor"><path d="M12,6H10A2,2,0,0,0,8,8V24a2,2,0,0,0,2,2h2a2,2,0,0,0,2-2V8a2,2,0,0,0-2-2ZM22,6H20a2,2,0,0,0-2,2V24a2,2,0,0,0,2,2h2a2,2,0,0,0,2-2V8a2,2,0,0,0-2-2Z"/></svg>';
+
 /** A colour square. An icon, as the editor writes "Drop elements here" in an empty box. */
 export const SQUARE = svg('<path d="M0 0H16V16H0z"/>');
 

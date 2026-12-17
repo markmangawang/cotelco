@@ -764,16 +764,11 @@ main [data-town-map] svg {
 	height: auto;
 }
 
-/* Board of directors: the whole map stays in view beside the list, and a district opened from its
-   director's card stops mid-screen. */
+/* Board of directors: the whole map stays in view beside the list. */
 @media (min-width: 1025px) {
 	main .emvb-k-section-districts [data-town-map] svg {
 		max-height: calc(100vh - 9rem);
 	}
-}
-
-main [data-town][id] {
-	scroll-margin-top: 35vh;
 }
 
 main [data-town-map] :is(path, text) {
@@ -880,6 +875,107 @@ main [data-town].is-active {
 	max-width: 1080px;
 	height: auto;
 	margin-inline: auto;
+}
+
+html:has(.map-dialog[open]) {
+	overflow: hidden;
+}
+
+/* Board of directors and Management staff: a card opens a dialog about the person
+   (src/scripts/person-cards.ts). The description stays on the card without JavaScript. */
+@media (scripting: enabled) {
+	main [data-person-details] {
+		display: none;
+	}
+}
+
+main .emvb-k-staff-card:has(.person-opener) {
+	position: relative;
+}
+
+.person-opener {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.person-opener::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.person-opener:focus-visible {
+	outline: none;
+}
+
+.person-opener:focus-visible::after {
+	outline: 2px solid var(--emvb-c-text-primary, #15130e);
+	outline-offset: 2px;
+}
+
+.person-dialog {
+	width: min(100vw - 2rem, 54rem);
+}
+
+.person-dialog .map-dialog_body {
+	display: grid;
+	grid-template-columns: 2fr 3fr;
+	background: var(--emvb-c-surface, #fff);
+}
+
+.person-dialog_media {
+	aspect-ratio: 1;
+	overflow: hidden;
+}
+
+.person-dialog_media img {
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	object-position: bottom;
+}
+
+.person-dialog_content {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 1rem;
+	padding: 1.5rem 2rem 2rem;
+	line-height: 1.5;
+}
+
+.person-dialog_content p {
+	margin: 0;
+}
+
+.person-dialog_role {
+	color: var(--emvb-c-text-secondary, #5c574c);
+}
+
+/* Position and area sit together, like on the card. */
+.person-dialog_role + .person-dialog_role {
+	margin-top: -0.75rem;
+}
+
+.person-dialog_content a {
+	color: var(--emvb-c-brand-yellow-dark, #7a5900);
+}
+
+@media (max-width: 767px) {
+	.person-dialog .map-dialog_body {
+		grid-template-columns: 1fr;
+	}
+
+	.person-dialog_content {
+		padding: 1rem 1rem 1.5rem;
+	}
 }
 
 @keyframes map-dialog-in {
@@ -1255,6 +1351,25 @@ html:has(.emvb-lightbox[open]) {
 /* GM's Corner: the portrait's white backdrop takes the sand of its box. */
 main [data-gm-portrait] img {
 	mix-blend-mode: multiply;
+}
+
+/* Board of directors: the linemen in print dots (src/scripts/halftone.ts). The canvas lies over the
+   picture, 40px larger on every side for the glow. */
+main [data-halftone] canvas {
+	position: absolute;
+	inset: -40px;
+	width: calc(100% + 80px);
+	height: calc(100% + 80px);
+	pointer-events: none;
+}
+
+main [data-halftone].is-halftone img {
+	opacity: 0;
+}
+
+/* Nothing moves without JavaScript or WebGL, so there is nothing to pause. */
+main [data-halftone]:not(.is-halftone) [data-halftone-toggle] {
+	display: none;
 }
 
 /* GM's Corner: the earthquake days roll like slot machine reels (src/scripts/reel-numbers.ts).

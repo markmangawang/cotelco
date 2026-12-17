@@ -95,17 +95,20 @@ EmVB's element styles have low specificity (`:where`), so a `site.css` rule beat
 
 **Management staff.** EmVB, with code only where it has no setting:
 - Map of offices (`data-staff-map`): the franchise map from `towns.mjs`, tilted, with a tag per office. `site.css` drops the tags in, runs the current along the lines, and enlarges the map on phones. Offices and town shapes carry the same doubts as on the company profile.
-- The seven cards share the classes `staff_card`, `staff_card-media`, `staff_card-image` and `staff_card-content`; only the panel colour is set per card. They show a pointer but don't link anywhere.
+- The seven cards share the classes `staff_card`, `staff_card-media`, `staff_card-image` and `staff_card-content`; only the panel colour is set per card.
 - Cards and departments (`data-staff-grid`): `site.css` staggers them and zooms the portrait on hover.
 - The hymn video uses `hymn-player.ts` without lyrics.
 - Portraits: `design/media/staff-placeholder-1..6.webp` are from remote.com and gitignored (`push.mjs` falls back to `placeholder.png`). To replace one, change the Image in its card in EmVB: a square (or wider) cut-out with a see-through background, so the card's colour shows.
 
 **Board of directors.** Names, positions, districts and portraits are COTELCO's. EmVB, with code only where it has no setting:
-- Cards share the `staff_card` classes with the management staff, so both pages keep the same size: square portrait, four in a row (three on tablets). A director's card links to their row in "Find your district" (`#district-ix`).
+- The hero follows greptile.com: words on the left, COTELCO's linemen on the right as moving print dots. In EmVB it is a normal Image (`board-linemen-pole.webp`, cut out of `gallery-team-1.webp`, which COTELCO's site shows sideways) in the box "Picture: linemen" (`data-halftone`); `src/scripts/halftone.ts` draws the dots, the glow and the passing yellow with WebGL. Any cut-out with a see-through background can replace it. Without WebGL the grey picture shows.
+- Cards share the `staff_card` classes with the management staff, so both pages keep the same size: square portrait, four in a row (three on tablets).
 - District list and map: `town-map.ts`, as on the company profile. A row's `data-town` can hold two towns (`antipas arakan`). Kidapawan City holds districts VIII and X, and lights up whole for both.
 - `site.css` keeps the map within the window on desktop and staggers the cards four by four (`data-staff-grid="4"`).
 - When a director changes: edit the card **and** the district row in EmVB.
 - Portraits are square crops (`design/media/board-*.webp`). Two directors have COTELCO's grey silhouette (`board-no-photo.webp`).
+
+**Person pop-up** (both pages above). A card opens a dialog with the portrait, name, position and description (`person-cards.ts`, on `dialog.ts`, which the system map's dialog also uses). To change a description, edit the box "Description (shown in the pop-up)" inside the card in EmVB: it shows there, and `site.css` hides it on the page. The descriptions are DRAFT.
 
 **Photo gallery.** The About menu's box shows one photo per album, cropped small (`menu-gallery-1..3.webp`, part `menu-about`). In EmVB: one Gallery element per album (`data-photo-puzzle` on the box around it). Code, as EmVB's galleries are only squares or columns:
 - `photo-puzzle.ts` gives each photo a shape from `src/utils/puzzle.ts` by its place in the album, so any number of photos ends on a straight edge. The editor and browsers without JavaScript show plain columns.

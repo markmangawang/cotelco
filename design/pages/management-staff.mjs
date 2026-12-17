@@ -162,11 +162,36 @@ const values = () =>
 		], { style: column("12", { alignItems: "stretch" }) }),
 	]);
 
+/** The description in the dialog a card opens (src/scripts/person-cards.ts). site.css hides it on the card. */
+export const personDetails = (children) =>
+	flex("", children, {
+		editorLabel: "Description (shown in the pop-up)",
+		attributes: [{ name: "data-person-details", value: "" }],
+		style: column("04", { paddingTop: sp("04") }),
+	});
+
+/** DRAFT. Used on both pages. */
+export const aboutManager = () => [
+	text(`${GM.name} heads the management staff and runs the cooperative day to day.`, "text-style-body-01"),
+	text("The General Manager also sits on the Board of Directors as ex-officio member.", "text-style-body-01"),
+	link("Read the GM’s Corner", LINKS.generalManagerCorner, "text-style-link"),
+];
+
+/** DRAFT: the department's line from further down the page. */
+const aboutStaff = (i) => {
+	const [name, title] = MANAGERS[i];
+	const [, department, work] = DEPARTMENTS[i];
+	return [
+		text(`${name} is ${title.startsWith("Acting") ? "the acting head" : "the head"} of ${department}.`, "text-style-body-01"),
+		text(work.replace(/^(\w+)/, (verb) => `The department ${verb.toLowerCase()}`), "text-style-body-01"),
+	];
+};
+
 /**
  * One card, styled by the `staff_card` classes (site-styles.mjs): change a class and all seven
  * follow. Only the panel's colour is the card's own. Any cut-out, square or wider, fills the panel.
  */
-const staffCard = (name, title, image, shade, { media } = {}) =>
+const staffCard = (name, title, about, image, shade, { media } = {}) =>
 	flex("staff_card", [
 		box("staff_card-media", [el("image", "staff_card-image", image)], {
 			...media,
@@ -175,18 +200,19 @@ const staffCard = (name, title, image, shade, { media } = {}) =>
 		flex("staff_card-content", [
 			heading(3, name, "heading-style-03"),
 			text(title, "text-style-body-01 text-color-secondary"),
+			personDetails(about),
 		]),
 	], { editorLabel: `Card: ${name}`, style: { motion: rise } });
 
 /** COTELCO's own photo, its white turned sand. */
 const gmCard = (ctx) =>
-	staffCard(GM.name, GM.title, ctx.image("board-de-guzman.webp", `${GM.name}, General Manager of COTELCO`), "surface-muted", {
+	staffCard(GM.name, GM.title, aboutManager(), ctx.image("board-de-guzman.webp", `${GM.name}, General Manager of COTELCO`), "surface-muted", {
 		media: { attributes: [{ name: "data-gm-portrait", value: "" }] },
 	});
 
 const managerCard = (ctx) => ([name, title, shade], i) =>
 	// DRAFT: a stand-in from remote.com until COTELCO sends this manager's photo.
-	staffCard(name, title, ctx.image(STAFF_PHOTOS[i], `Stand-in picture: photo of ${name} to come`), shade);
+	staffCard(name, title, aboutStaff(i), ctx.image(STAFF_PHOTOS[i], `Stand-in picture: photo of ${name} to come`), shade);
 
 const team = (ctx) =>
 	section("team", [
