@@ -2,7 +2,7 @@
 
 New website for Cotabato Electric Cooperative, Inc. (COTELCO), replacing https://cotelco.com.ph. Built with EmDash (a CMS on Astro) and designed in the **EmVB** visual page builder (`@perkyzz/emvb`).
 
-Last updated: 16 December 2026. **Update this file whenever something described here changes.**
+Last updated: 17 December 2026. **Update this file whenever something described here changes.**
 
 ## Rules the user has set
 
@@ -147,13 +147,13 @@ npm run design:push  # adds what is missing, changes nothing else
 - Editor for a theme part: `/_emdash/admin/plugins/emvb/editor?entry=<id>&collection=emvb_theme_parts`; for a page, `collection=emvb_pages`.
 - A new page: build it in `design/pages/`, add it to `push.mjs`, then create it with a temporary script (upload missing media, `create`, `publish`). Check the layout first by loading EmVB's `Layout` schema (`src/core/schema/layout.ts`) through Vite's `ssrLoadModule`: it rejects unknown style keys such as `display`.
 
-## Deployment (parked, to resume after development)
+## Deployment (live on Railway since 17 Dec 2026)
 
-- Hosting options checked (Dec 2026, from docs and search, not live-tested): **Railway** is the current choice (deployed from GitHub); Render (free plan has no disk; paid about $7+ a month plus $0.25/GB); Cloudflare (Workers, D1 and R2 need a different adapter and a migration); Vercel, Netlify and DeployHQ are not suitable. Re-check prices before deciding.
-- GitHub carries code only. `data.db` and `uploads/` are gitignored, so a deploy starts empty. Copy them onto a persistent volume; never commit them.
-- Before Railway works: point `database` and `storage` in `astro.config.mjs` at a persistent folder (e.g. `./persist/`) and add it to `.gitignore`; set `EMDASH_SITE_URL` (after generating the domain, no trailing slash); set `EMDASH_ENCRYPTION_KEY` from `npx emdash secrets generate`.
-- Railway volume: Hobby 5 GB, Pro 1 TB, $0.15/GB/month. Mount path must match the app's working folder (check the deploy logs). Copy files with `railway volume files upload`. Stop the service first, and copy a `sqlite3 ".backup"` file, never the live `data.db`.
-- Full notes: memory file `railway-deploy-notes`.
+- Live at https://cotelco-production.up.railway.app, deployed from GitHub `main`. **The live database is the source of truth**: edits made on the live site are not in the local `data.db`.
+- Setup, variables, copying data, redeploying, and getting back into the admin (sign-in on the live site, passkeys tied to an address): skill `emdash-railway-setup` (`.agents/skills/emdash-railway-setup/SKILL.md`).
+- The persistent volume is `/app/persist` (`EMDASH_DATA_DIR`). `persist/` is gitignored; never commit `data.db` or `uploads/`.
+- `EMDASH_SITE_URL` must include `https://`. Never print or record `EMDASH_ENCRYPTION_KEY`.
+- Hosting choices and prices (Dec 2026): see memory note `railway-deploy-notes`. Re-check prices before any change.
 
 ## Open items
 
@@ -173,4 +173,4 @@ npm run design:push  # adds what is missing, changes nothing else
 - Taxonomy names in queries must match the seed's `"name"` exactly (`"category"`, not `"categories"`).
 - `src/live.config.ts` is boilerplate: don't change it. `emdash-env.d.ts` is generated.
 - Check EmDash APIs in the docs (MCP server `https://docs.emdashcms.com/mcp`, tool `search_docs`) instead of relying on memory.
-- Skills in `.agents/skills/`: **building-emdash-site** (start here), **creating-plugins**, **emdash-cli**.
+- Skills in `.agents/skills/`: **building-emdash-site** (start here), **creating-plugins**, **emdash-cli**, **emdash-railway-setup** (Railway deploy, variables, data copy, admin sign-in recovery).
