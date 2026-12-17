@@ -135,7 +135,7 @@ const hero = () =>
 	], { extra: { style: fade(["brand-yellow", 0], ["brand-yellow", 12], ["brand-yellow-light", 55], ["background", 100]) } });
 
 /** Title on the left, staying in view; the rows beside it, a line between them. */
-const principles = (title, lead, rows) =>
+export const principles = (title, lead, rows) =>
 	grid("layout_grid", { columns: 2, columnsTablet: 1 }, [
 		flex("", [heading(2, title, "", { style: { fontSize: fs("fluid-heading-05"), fontWeight: 300, lineHeight: 1.18 } }), text(lead, "text-style-lead text-color-secondary")], {
 			style: column("05", { position: "sticky", top: px(112), alignSelf: "flex-start", minWidth: px(0), motion: rise }),
@@ -164,11 +164,11 @@ const values = () =>
 
 /**
  * One card, styled by the `staff_card` classes (site-styles.mjs): change a class and all seven
- * follow. Only the panel's colour is the card's own. Any 3:2 cut-out fills the panel.
+ * follow. Only the panel's colour is the card's own. Any cut-out, square or wider, fills the panel.
  */
-const staffCard = (name, title, image, shade, { media, picture } = {}) =>
+const staffCard = (name, title, image, shade, { media } = {}) =>
 	flex("staff_card", [
-		box("staff_card-media", [el("image", "staff_card-image", image, undefined, picture)], {
+		box("staff_card-media", [el("image", "staff_card-image", image)], {
 			...media,
 			style: { backgroundColor: color(shade) },
 		}),
@@ -180,10 +180,8 @@ const staffCard = (name, title, image, shade, { media, picture } = {}) =>
 
 /** COTELCO's own photo, its white turned sand. */
 const gmCard = (ctx) =>
-	staffCard(GM.name, GM.title, ctx.image("gm-portrait.jpg", `${GM.name}, General Manager of COTELCO`), "surface-muted", {
+	staffCard(GM.name, GM.title, ctx.image("board-de-guzman.webp", `${GM.name}, General Manager of COTELCO`), "surface-muted", {
 		media: { attributes: [{ name: "data-gm-portrait", value: "" }] },
-		// A square photo: cropped at the bottom, not the top.
-		picture: { style: { objectPosition: "top" } },
 	});
 
 const managerCard = (ctx) => ([name, title, shade], i) =>
@@ -198,8 +196,8 @@ const team = (ctx) =>
 				// DRAFT
 				text("The managers accountable for keeping the power on, the books in order and our offices open to you.", "text-style-lead"),
 			], { style: column("05", { motion: rise }) }),
-			grid("", { columns: 3, columnsTablet: 2, columnsMobile: 1 }, [gmCard(ctx), ...MANAGERS.map(managerCard(ctx))], {
-				attributes: [{ name: "data-staff-grid", value: "" }],
+			grid("", { columns: 4, columnsTablet: 3, columnsMobile: 1 }, [gmCard(ctx), ...MANAGERS.map(managerCard(ctx))], {
+				attributes: [{ name: "data-staff-grid", value: "4" }],
 				style: { width: full, gap: sp("06"), alignItems: "stretch" },
 			}),
 		], { style: column("09") }),

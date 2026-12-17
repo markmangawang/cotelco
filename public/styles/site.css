@@ -749,11 +749,23 @@ main [data-timeline] nav a[aria-current] {
 	}
 }
 
-/* Company profile, Franchise area: town-map.ts lights a tile and its town on the map together. */
+/* Company profile, Franchise area, and Board of directors, Find your district: town-map.ts lights a tile and its town on the map together. */
 main [data-town-map] svg {
 	width: 100%;
 	max-width: 36rem;
 	height: auto;
+}
+
+/* Board of directors: the whole map stays in view beside the list, and a district opened from its
+   director's card stops mid-screen. */
+@media (min-width: 1025px) {
+	main .emvb-k-section-districts [data-town-map] svg {
+		max-height: calc(100vh - 9rem);
+	}
+}
+
+main [data-town][id] {
+	scroll-margin-top: 35vh;
 }
 
 main [data-town-map] :is(path, text) {
@@ -1033,12 +1045,25 @@ main [data-staff-map] [id$="-current"] path {
 /* Management staff, cards and departments: each row's items take turns rising; a portrait comes a
    little closer when its card is pointed at. */
 @media (min-width: 1025px) {
-	main [data-staff-grid] > :nth-child(3n + 2) {
+	main [data-staff-grid=""] > :nth-child(3n + 2) {
 		animation-range: entry 8% cover 34%;
 	}
 
-	main [data-staff-grid] > :nth-child(3n) {
+	main [data-staff-grid=""] > :nth-child(3n) {
 		animation-range: entry 16% cover 42%;
+	}
+
+	/* People cards: four in a row. */
+	main [data-staff-grid="4"] > :nth-child(4n + 2) {
+		animation-range: entry 6% cover 32%;
+	}
+
+	main [data-staff-grid="4"] > :nth-child(4n + 3) {
+		animation-range: entry 12% cover 38%;
+	}
+
+	main [data-staff-grid="4"] > :nth-child(4n) {
+		animation-range: entry 18% cover 44%;
 	}
 }
 

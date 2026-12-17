@@ -1,8 +1,9 @@
 /**
- * Company profile, Franchise area.
+ * Company profile, Franchise area, and Board of directors, Find your district.
  * - Pointing at a town's tile lights up its shape and name on the map, and the other way round.
- *   Tiles carry `data-town="<slug>"`; EmVB prefixes the map's ids with the element's own, so a shape is found
+ *   Tiles carry `data-town="<slug>"`, or several slugs for a district of two towns; EmVB prefixes the map's ids with the element's own, so a shape is found
  *   by the end of its id. site.css draws `.is-active`.
+ * - A link to a tile (`#district-ix`, from a director's card) lights it up too.
  * - Each power line gets pathLength="1", so site.css can draw it in.
  * - The link marked `data-map-dialog` opens the detailed system map in a dialog (Carbon's modal)
  *   instead of a new page. Without this script it opens the picture.
@@ -11,17 +12,29 @@ const map = document.querySelector("[data-town-map] svg");
 // Lets site.css draw each power line from 0 to 1 as it scrolls into view, whatever its length.
 for (const line of map?.querySelectorAll('[id$="-power-lines"] path') ?? []) line.setAttribute("pathLength", "1");
 
+let unlink: (() => void) | undefined;
 for (const tile of map ? document.querySelectorAll<HTMLElement>("[data-town]") : []) {
-	const shape = map?.querySelector(`[id$="-town-${tile.dataset.town}"]`);
-	const label = map?.querySelector(`[id$="-label-${tile.dataset.town}"]`);
-	if (!shape) continue;
+	const find = (part: string) =>
+		(tile.dataset.town ?? "").split(" ").flatMap((slug) => map?.querySelector(`[id$="-${part}-${slug}"]`) ?? []);
+	const shapes = find("town");
+	const parts = [tile, ...shapes, ...find("label")];
 	const light = (on: boolean) => () => {
-		for (const item of [tile, shape, label]) item?.classList.toggle("is-active", on);
+		// A district lit by a link goes dark once anything is pointed at.
+		unlink?.();
+		unlink = undefined;
+		for (const item of parts) item.classList.toggle("is-active", on);
 	};
-	for (const target of [tile, shape]) {
+	for (const target of [tile, ...shapes]) {
 		target.addEventListener("pointerenter", light(true));
 		target.addEventListener("pointerleave", light(false));
 	}
+	const showLinked = () => {
+		if (!tile.id || location.hash !== `#${tile.id}`) return;
+		light(true)();
+		unlink = () => parts.forEach((item) => item.classList.remove("is-active"));
+	};
+	addEventListener("hashchange", showLinked);
+	showLinked();
 }
 
 const opener = document.querySelector<HTMLAnchorElement>("a[data-map-dialog]");

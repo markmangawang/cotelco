@@ -18,6 +18,7 @@ import { readFile } from "node:fs/promises";
 import { EmDashClient } from "emdash/client";
 import { NEWS_CATEGORIES, posts } from "./content/posts.mjs";
 import { bids } from "./content/notices.mjs";
+import { BOARD_PHOTOS, boardOfDirectors } from "./pages/board-of-directors.mjs";
 import { companyProfile } from "./pages/company-profile.mjs";
 import { cotelcoHymn } from "./pages/cotelco-hymn.mjs";
 import { generalManagerCorner } from "./pages/general-manager-corner.mjs";
@@ -90,6 +91,7 @@ async function pushMedia() {
 		"cotelco-hymn-poster.jpg",
 		"gm-portrait.jpg",
 		...STAFF_PHOTOS,
+		...BOARD_PHOTOS,
 		...alts.keys(),
 		...posts.flatMap(({ content }) => [...content.matchAll(MEDIA_LINK)].map(([, name]) => name)),
 	];
@@ -175,7 +177,7 @@ async function pushDesign() {
 		const id = await upsert("emvb_theme_parts", { slug, data: { ...data, conditions } }, force);
 		partIds.set(slug, id);
 	}
-	for (const build of [home, companyProfile, cotelcoHymn, generalManagerCorner, managementStaff]) {
+	for (const build of [home, companyProfile, cotelcoHymn, generalManagerCorner, managementStaff, boardOfDirectors]) {
 		const { slug, ...data } = build(ctx);
 		await upsert("emvb_pages", { slug, data }, force);
 	}

@@ -23,7 +23,7 @@ export const LINKS = {
 	hymn: "/cotelco-hymn",
 	generalManagerCorner: "/general-manager-corner",
 	management: "/management-staff",
-	board: live("/about-us-2/board-of-directors/"),
+	board: "/board-of-directors",
 	gallery: live("/photo-gallery/"),
 	newConnection: live("/consumer-care/new-electric-service-application/"),
 	powerRates: live("/power-rates/"),

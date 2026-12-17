@@ -366,7 +366,7 @@ const components = [
 	cls("news_card-excerpt", { ...TYPE.body02, color: c("text-secondary") }),
 	cls("news_card-meta", row("04", { marginTop: "auto", paddingTop: sp("05") })),
 
-	// Management staff cards: portrait panel (its colour is set on each card), name and title.
+	// Management staff and directors: portrait panel, name and title. A card with a link is an <a>.
 	cls("staff_card", {
 		...stack("05", { alignItems: "flex-start" }),
 		...pad("05"),
@@ -375,12 +375,16 @@ const components = [
 		borderWidth: px(1),
 		borderStyle: "solid",
 		borderColor: c("border"),
+		color: c("text-primary"),
+		textDecoration: "none",
 		cursor: "pointer",
 		...ease,
 	}, { states: { hover: { borderColor: c("text-primary") } } }),
-	cls("staff_card-media", { width: pct(100), aspectRatio: "3/2", overflow: "hidden" }),
+	cls("staff_card-media", { width: pct(100), aspectRatio: "1/1", overflow: "hidden" }),
 	cls("staff_card-image", { width: pct(100), height: pct(100), objectFit: "cover", objectPosition: "bottom" }),
 	cls("staff_card-content", stack("02", { alignItems: "flex-start" })),
+	// Board of directors: a district and its director. town-map.ts lights it up with the map.
+	cls("district_item", row("05", { ...line("Top"), ...pad("05"), justifyContent: "space-between" })),
 
 	// Page header: breadcrumb, title, description, category pills and search box.
 	cls("page-header_component", { backgroundColor: c("surface-muted") }),
