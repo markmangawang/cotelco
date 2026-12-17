@@ -366,6 +366,22 @@ const components = [
 	cls("news_card-excerpt", { ...TYPE.body02, color: c("text-secondary") }),
 	cls("news_card-meta", row("04", { marginTop: "auto", paddingTop: sp("05") })),
 
+	// Management staff cards: portrait panel (its colour is set on each card), name and title.
+	cls("staff_card", {
+		...stack("05", { alignItems: "flex-start" }),
+		...pad("05"),
+		paddingBottom: sp("06"),
+		backgroundColor: c("surface"),
+		borderWidth: px(1),
+		borderStyle: "solid",
+		borderColor: c("border"),
+		cursor: "pointer",
+		...ease,
+	}, { states: { hover: { borderColor: c("text-primary") } } }),
+	cls("staff_card-media", { width: pct(100), aspectRatio: "3/2", overflow: "hidden" }),
+	cls("staff_card-image", { width: pct(100), height: pct(100), objectFit: "cover", objectPosition: "bottom" }),
+	cls("staff_card-content", stack("02", { alignItems: "flex-start" })),
+
 	// Page header: breadcrumb, title, description, category pills and search box.
 	cls("page-header_component", { backgroundColor: c("surface-muted") }),
 	cls("page-header_content", stack("05", { alignItems: "flex-start", paddingTop: sp("06"), paddingBottom: sp("09") })),

@@ -957,6 +957,100 @@ main [data-reveal] {
 	animation-range: entry 0% cover 40%;
 }
 
+/* Management staff, the map of offices: tags drop onto their towns one after another, then current
+   runs along the power lines. EmVB strips classes and data attributes from an SVG and prefixes its
+   ids, so the parts are found by the end of their id. */
+main [data-staff-map] svg {
+	display: block;
+	width: 100%;
+	max-width: 60rem;
+	height: auto;
+	margin-inline: auto;
+	overflow: visible;
+}
+
+/* Phones: the map is larger than the screen, its empty west running off the left edge, so the tags
+   can be read. */
+@media (max-width: 767px) {
+	main .emvb-k-section-header:has([data-staff-map]) {
+		overflow-x: clip;
+	}
+
+	main [data-staff-map] svg {
+		width: 165%;
+		max-width: none;
+		margin-left: -49%;
+	}
+
+	main [data-staff-map] text:first-of-type {
+		font-size: 18px;
+	}
+
+	main [data-staff-map] text:last-of-type {
+		font-size: 14px;
+	}
+}
+
+main [data-staff-map] [id*="-pin-"] {
+	animation: staff-pin-in 560ms cubic-bezier(0, 0, 0.3, 1) both;
+	animation-delay: 900ms;
+}
+
+main [data-staff-map] [id*="-pin-"]:nth-last-child(4) {
+	animation-delay: 1050ms;
+}
+
+main [data-staff-map] [id*="-pin-"]:nth-last-child(3) {
+	animation-delay: 1200ms;
+}
+
+main [data-staff-map] [id*="-pin-"]:nth-last-child(2) {
+	animation-delay: 1350ms;
+}
+
+main [data-staff-map] [id*="-pin-"]:last-child {
+	animation-delay: 1500ms;
+}
+
+main [data-staff-map] [id$="-current"] path {
+	stroke-dasharray: 14 130;
+	animation: staff-current 3.6s linear infinite;
+}
+
+@keyframes staff-pin-in {
+	from {
+		opacity: 0;
+		translate: 0 -2.5rem;
+	}
+}
+
+@keyframes staff-current {
+	to {
+		stroke-dashoffset: -144;
+	}
+}
+
+/* Management staff, cards and departments: each row's items take turns rising; a portrait comes a
+   little closer when its card is pointed at. */
+@media (min-width: 1025px) {
+	main [data-staff-grid] > :nth-child(3n + 2) {
+		animation-range: entry 8% cover 34%;
+	}
+
+	main [data-staff-grid] > :nth-child(3n) {
+		animation-range: entry 16% cover 42%;
+	}
+}
+
+main [data-staff-grid] img {
+	transform-origin: 50% 100%;
+	transition: scale 700ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+main [data-staff-grid] > :hover img {
+	scale: 1.06;
+}
+
 /* GM's Corner: the portrait's white backdrop takes the sand of its box. */
 main [data-gm-portrait] img {
 	mix-blend-mode: multiply;
@@ -2181,6 +2275,8 @@ main [data-hymn-player]:fullscreen video {
 	.map-dialog,
 	.map-dialog *,
 	main [data-profile-motion] *,
+	main [data-staff-map] *,
+	main [data-staff-grid] *,
 	main [data-hymn-player],
 	main [data-hymn-player] *,
 	main [data-hymn-player] ::before,

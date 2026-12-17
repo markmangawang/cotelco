@@ -46,17 +46,18 @@ Last updated: 17 December 2026. **Update this file whenever something described 
 | `/company-profile` | EmVB page `company-profile` (`design/pages/company-profile.mjs`): COTELCO's profile, laid out after chesapeakeplywood.com/about. Drafted parts are listed in `content-to-validate` |
 | `/cotelco-hymn` | EmVB page `cotelco-hymn` (`design/pages/cotelco-hymn.mjs`): the hymn video full width with its own player and sing-along lyrics. In the About menu |
 | `/general-manager-corner` | EmVB page `general-manager-corner` (`design/pages/general-manager-corner.mjs`): the GM's portrait beside COTELCO's 2019 message, its closing line as a quote band, links to the rest of About. In the About menu. `/gms-corner` 301-redirects here (EmDash made it on the slug change) |
+| `/management-staff` | EmVB page `management-staff` (`design/pages/management-staff.mjs`): the General Manager and six managers, laid out after remote.com/about. In the About menu. **Local only so far; the six managers' portraits are stand-ins that must not go live** |
 | `/[slug]` | Other pages. None yet |
 | 404 | `not-found` |
 
-Not rebuilt yet, so they link to the old site (the `live()` links in `design/links.mjs`): management, board, gallery, power rates, bill guide, energy tips, FAQs, downloads, bids, feeder, contact, connection requirements. `/news-and-events` redirects to `/posts`.
+Not rebuilt yet, so they link to the old site (the `live()` links in `design/links.mjs`): board, gallery, power rates, bill guide, energy tips, FAQs, downloads, bids, feeder, contact, connection requirements. `/news-and-events` redirects to `/posts`.
 
 ## Content
 
 - `posts`: `title`, `featured_image`, `content`, `excerpt`, `featured` (switch). 8 posts: 4 news, 4 advisories.
 - Categories: `notices`, `community`, `power-advisories`.
 - `bids`: shown on the homepage. `pages`: empty.
-- `emvb_pages`, `emvb_theme_parts`: what EmVB saves. Homepage ID `01M9NWBT8KH3M50TG1KKBBVZ7E`, Company profile `01M9XFKB1GWMT4G02JK7F6E3W2`, COTELCO Hymn `01M9XSGX2GC3SHZ85DTYCWBM0K`, GM's Corner `01M9YX0H3YTFQVK067Q4RV7K86`.
+- `emvb_pages`, `emvb_theme_parts`: what EmVB saves. Homepage ID `01M9NWBT8KH3M50TG1KKBBVZ7E`, Company profile `01M9XFKB1GWMT4G02JK7F6E3W2`, COTELCO Hymn `01M9XSGX2GC3SHZ85DTYCWBM0K`, GM's Corner `01M9YX0H3YTFQVK067Q4RV7K86`, Management staff `01MA21M8ZT2PDTF341D31HD9QC`.
 
 ## How the custom parts work
 
@@ -90,13 +91,20 @@ EmVB's element styles have low specificity (`:where`), so a `site.css` rule beat
 
 **GM's Corner.** EmVB, with code only where it has no setting: the portrait's white backdrop is blended into the sand box behind it (`data-gm-portrait`, `mix-blend-mode: multiply` in `site.css`), and the earthquake days roll into place like slot machine reels as they scroll in (`data-reel`, `src/scripts/reel-numbers.ts` and `site.css`; plain numbers without JavaScript or with reduced motion). The quote reuses the company profile's `data-reveal`, and the tiles its `data-profile-motion` arrow nudge. The message is not signed with the current GM's name: it dates from 2019 (see `content-to-validate`).
 
+**Management staff.** EmVB, with code only where it has no setting:
+- Map of offices (`data-staff-map`): the franchise map from `towns.mjs`, tilted, with a tag per office. `site.css` drops the tags in, runs the current along the lines, and enlarges the map on phones. Offices and town shapes carry the same doubts as on the company profile.
+- The seven cards share the classes `staff_card`, `staff_card-media`, `staff_card-image` and `staff_card-content`; only the panel colour is set per card. They show a pointer but don't link anywhere.
+- Cards and departments (`data-staff-grid`): `site.css` staggers them and zooms the portrait on hover.
+- The hymn video uses `hymn-player.ts` without lyrics.
+- Portraits: `design/media/staff-placeholder-1..6.webp` are from remote.com and gitignored (`push.mjs` falls back to `placeholder.png`). To replace one, change the Image in its card in EmVB: a 3:2 cut-out with a see-through background, so the card's colour shows.
+
 **Other scripts** (`src/scripts/`): `connection-steps` (pinned steps and the milestones), `reel-numbers` (GM's Corner days), `news-latest` (active category on the homepage), `nav-compact` (header shrinks on scroll), `phone-menu`, `hero-video` (pause button).
 
 **`src/utils/article-html.ts`** fills what EmVB's elements can't: article body, category links, search results, panel colours, post count. `src/layouts/Base.astro` calls it on theme templates only, not on EmVB pages: a loop on an EmVB page draws its own card instead of the `news-card` part, whose category link would read "Category".
 
 ## Design
 
-Variables and classes: `design/site-styles.mjs`. EmVB allows 100 classes and 91 are used, so one-off styles go on the element.
+Variables and classes: `design/site-styles.mjs`. EmVB allows 100 classes and 95 are used, so one-off styles go on the element. Anything repeated on a page (cards) gets a class.
 
 | Colour | Value | Use |
 | --- | --- | --- |
@@ -113,7 +121,7 @@ EmVB breakpoints: tablet ≤ 1024px, mobile ≤ 767px. Opening and closing takes
 
 | Path | Holds |
 | --- | --- |
-| `design/` | The EmVB design as code, to rebuild a new site: `pages/home.mjs`, `pages/company-profile.mjs`, `pages/cotelco-hymn.mjs` (lyrics in `content/hymn.mjs`), `pages/general-manager-corner.mjs`, `theme/`, `content/` (`towns.mjs`: map shapes), `links.mjs` |
+| `design/` | The EmVB design as code, to rebuild a new site: `pages/home.mjs`, `pages/company-profile.mjs`, `pages/cotelco-hymn.mjs` (lyrics in `content/hymn.mjs`), `pages/general-manager-corner.mjs`, `pages/management-staff.mjs`, `theme/`, `content/` (`towns.mjs`: map shapes), `links.mjs` |
 | `design/tools/franchise-map/` | Scripts that traced the franchise map from `media/system-map.jpg`: rerun them if COTELCO sends a better map |
 | `public/styles/site.css` | Styles EmVB has no setting for. Also loaded in the editor; start a selector with `main` to leave the editor out |
 | `src/scripts/`, `src/utils/`, `src/plugins/` | Behaviour, described above |
@@ -162,7 +170,7 @@ npm run design:push  # adds what is missing, changes nothing else
 - The old site's "Know your bill" PDF shows a customer's details.
 - The breadcrumb on `/posts` ends in "Home /".
 - Not tested: Safari, Firefox, real phones, scheduled posts against the limit of five.
-- Waiting for COTELCO: office addresses and direct numbers.
+- Waiting for COTELCO: office addresses and direct numbers, and the raw photos of the six managers.
 
 ## EmDash rules
 

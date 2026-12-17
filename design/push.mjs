@@ -13,6 +13,7 @@
  * EMDASH_TOKEN  API token. Without it the script uses the dev server's sign-in, which only exists
  *               under `astro dev` and creates a "Dev Admin" account.
  */
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { EmDashClient } from "emdash/client";
 import { NEWS_CATEGORIES, posts } from "./content/posts.mjs";
@@ -21,6 +22,7 @@ import { companyProfile } from "./pages/company-profile.mjs";
 import { cotelcoHymn } from "./pages/cotelco-hymn.mjs";
 import { generalManagerCorner } from "./pages/general-manager-corner.mjs";
 import { home } from "./pages/home.mjs";
+import { STAFF_PHOTOS, managementStaff } from "./pages/management-staff.mjs";
 import { FONTS, siteStyles } from "./site-styles.mjs";
 import { footer } from "./theme/footer.mjs";
 import { header, mobileMenu } from "./theme/header.mjs";
@@ -87,12 +89,19 @@ async function pushMedia() {
 		"cotelco-hymn-720.mp4",
 		"cotelco-hymn-poster.jpg",
 		"gm-portrait.jpg",
+		...STAFF_PHOTOS,
 		...alts.keys(),
 		...posts.flatMap(({ content }) => [...content.matchAll(MEDIA_LINK)].map(([, name]) => name)),
 	];
 	for (const name of names) {
 		if (items.has(name)) continue;
-		const file = await readFile(new URL(`./media/${name}`, import.meta.url));
+		const path = new URL(`./media/${name}`, import.meta.url);
+		// The staff stand-ins are not in git: a fresh copy shows placeholder.png instead.
+		if (STAFF_PHOTOS.includes(name) && !existsSync(path)) {
+			items.set(name, items.get("placeholder.png"));
+			continue;
+		}
+		const file = await readFile(path);
 		items.set(name, await client.mediaUpload(file, name, { alt: alts.get(name) }));
 		log("uploaded", name);
 	}
@@ -166,7 +175,7 @@ async function pushDesign() {
 		const id = await upsert("emvb_theme_parts", { slug, data: { ...data, conditions } }, force);
 		partIds.set(slug, id);
 	}
-	for (const build of [home, companyProfile, cotelcoHymn, generalManagerCorner]) {
+	for (const build of [home, companyProfile, cotelcoHymn, generalManagerCorner, managementStaff]) {
 		const { slug, ...data } = build(ctx);
 		await upsert("emvb_pages", { slug, data }, force);
 	}

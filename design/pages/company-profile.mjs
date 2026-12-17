@@ -57,7 +57,7 @@ const STORY = [
 	"A non-stock and non-profit electric distribution utility, COTELCO serves the mission of providing an efficient, reliable, affordable and adequate supply of electricity to its member-consumers on an area coverage basis.",
 ];
 
-const VALUES = [
+export const VALUES = [
 	["Member-consumer focus", "Our focus is on complete member-consumer satisfaction. COTELCO aims at delivering services of exceptional quality, cost-effectively and in the least time."],
 	["Teamwork", "The most important relationship to develop is between the cooperative and organizations that are as committed to quality service as we are."],
 	["Honesty and integrity", "A member-consumer friendly environment with strong ethics and values. We act righteously, morally and legally, and uphold the simple truth that honesty is the best policy."],
@@ -72,7 +72,7 @@ const MILESTONES = [
 ];
 
 /** Town | its shape in towns.mjs | office there, if any. Alphabetical, so a town is easy to find. */
-const TOWNS = [
+export const TOWNS = [
 	["Antipas", "antipas", "Outlying office"],
 	["Arakan", "arakan"],
 	["Banisilan", "banisilan"],
