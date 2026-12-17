@@ -36,6 +36,14 @@ Variables set through the CLI stay staged until the next deploy.
 5. Upload with the volume flag, which is required when not interactive: `railway volume files -v cotelco-volume upload <local> /<dest>`.
 6. Restart with `railway redeploy -y`, then check the public pages with curl (expect 200) and `/_emdash/admin` (expect a redirect to login).
 
+### Overwriting a live database that already has content (done 18 Dec 2026)
+
+1. Download `data.db`, `data.db-wal`, `data.db-shm` and `uploads/` from the volume into `../cotelco-backups/`, and compare with local: stop if live has edits that local lacks.
+2. Build the new file from a local `.backup`, never from `data.db` itself. Keep the live `users` and `credentials` rows (passkeys are tied to the address). Replace the six `staff-placeholder-*` portraits with `board-no-photo.webp` everywhere, remove their `media` rows, and don't upload the files. `vacuum`, then check integrity.
+3. Upload missing pictures to `/uploads/<name>` one by one, and the database as `/incoming.db`. Compare sizes and `sha256sum` through `railway ssh`.
+4. In one `railway ssh` command, rename `data.db`, `-wal` and `-shm` to `before-<date>.db…`, then `incoming.db` to `data.db`. Never leave an old `-wal` beside a new database: it corrupts it.
+5. `railway redeploy -y`, then section 6.
+
 ## 4. Redeploy and logs
 
 - A push to `main` deploys. To restart without changes: `railway redeploy -y`.

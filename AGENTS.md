@@ -46,9 +46,9 @@ Last updated: 17 December 2026. **Update this file whenever something described 
 | `/company-profile` | EmVB page `company-profile` (`design/pages/company-profile.mjs`): COTELCO's profile, laid out after chesapeakeplywood.com/about. Drafted parts are listed in `content-to-validate` |
 | `/cotelco-hymn` | EmVB page `cotelco-hymn` (`design/pages/cotelco-hymn.mjs`): the hymn video full width with its own player and sing-along lyrics. In the About menu |
 | `/general-manager-corner` | EmVB page `general-manager-corner` (`design/pages/general-manager-corner.mjs`): the GM's portrait beside COTELCO's 2019 message, its closing line as a quote band, links to the rest of About. In the About menu. `/gms-corner` 301-redirects here (EmDash made it on the slug change) |
-| `/management-staff` | EmVB page `management-staff` (`design/pages/management-staff.mjs`): the General Manager and six managers, laid out after remote.com/about. In the About menu. **Local only so far; the six managers' portraits are stand-ins that must not go live** |
-| `/board-of-directors` | EmVB page `board-of-directors` (`design/pages/board-of-directors.mjs`): officers, members and a district map. In the About menu. Local only so far |
-| `/photo-gallery` | EmVB page `photo-gallery` (`design/pages/photo-gallery.mjs`): three albums, one under the other. In the About menu. Local only so far |
+| `/management-staff` | EmVB page `management-staff` (`design/pages/management-staff.mjs`): the General Manager and six managers, laid out after remote.com/about. In the About menu. **The six managers' portraits are stand-ins locally, which must not go live; the live site shows a grey silhouette** |
+| `/board-of-directors` | EmVB page `board-of-directors` (`design/pages/board-of-directors.mjs`): officers, members and a district map. In the About menu |
+| `/photo-gallery` | EmVB page `photo-gallery` (`design/pages/photo-gallery.mjs`): three albums, one under the other. In the About menu |
 | `/[slug]` | Other pages. None yet |
 | 404 | `not-found` |
 
@@ -175,7 +175,7 @@ npm run design:push  # adds what is missing, changes nothing else
 
 ## Deployment (live on Railway since 17 Dec 2026)
 
-- Live at https://cotelco-production.up.railway.app, deployed from GitHub `main`. **The live database is the source of truth**: edits made on the live site are not in the local `data.db`.
+- Live at https://cotelco-production.up.railway.app, deployed from GitHub `main`. **The live database is the source of truth**: edits made on the live site are not in the local `data.db`. It was overwritten with the local content on 18 Dec 2026, keeping the live sign-ins.
 - Setup, variables, copying data, redeploying, and getting back into the admin (sign-in on the live site, passkeys tied to an address): skill `emdash-railway-setup` (`.agents/skills/emdash-railway-setup/SKILL.md`).
 - The persistent volume is `/app/persist` (`EMDASH_DATA_DIR`). `persist/` is gitignored; never commit `data.db` or `uploads/`.
 - `EMDASH_SITE_URL` must include `https://`. Never print or record `EMDASH_ENCRYPTION_KEY`.
