@@ -6,6 +6,9 @@ import { defineConfig } from "astro/config";
 import emdash, { local } from "emdash/astro";
 import { sqlite } from "emdash/db";
 
+// Where the live database and uploads are kept. Railway sets this to its volume; locally it is the project folder.
+const DATA = process.env.EMDASH_DATA_DIR ?? ".";
+
 export default defineConfig({
 	output: "server",
 	adapter: node({
@@ -23,9 +26,9 @@ export default defineConfig({
 	integrations: [
 		react(),
 		emdash({
-			database: sqlite({ url: "file:./data.db" }),
+			database: sqlite({ url: `file:${DATA}/data.db` }),
 			storage: local({
-				directory: "./uploads",
+				directory: `${DATA}/uploads`,
 				baseUrl: "/_emdash/api/media/file",
 			}),
 			plugins: [

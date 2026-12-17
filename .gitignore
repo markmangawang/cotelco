@@ -10,3 +10,6 @@ data.db-*
 .env
 .env.*
 !.env.example
+
+# Railway volume, when EMDASH_DATA_DIR points here
+persist
