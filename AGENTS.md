@@ -48,17 +48,18 @@ Last updated: 17 December 2026. **Update this file whenever something described 
 | `/general-manager-corner` | EmVB page `general-manager-corner` (`design/pages/general-manager-corner.mjs`): the GM's portrait beside COTELCO's 2019 message, its closing line as a quote band, links to the rest of About. In the About menu. `/gms-corner` 301-redirects here (EmDash made it on the slug change) |
 | `/management-staff` | EmVB page `management-staff` (`design/pages/management-staff.mjs`): the General Manager and six managers, laid out after remote.com/about. In the About menu. **Local only so far; the six managers' portraits are stand-ins that must not go live** |
 | `/board-of-directors` | EmVB page `board-of-directors` (`design/pages/board-of-directors.mjs`): officers, members and a district map. In the About menu. Local only so far |
+| `/photo-gallery` | EmVB page `photo-gallery` (`design/pages/photo-gallery.mjs`): three albums, one under the other. In the About menu. Local only so far |
 | `/[slug]` | Other pages. None yet |
 | 404 | `not-found` |
 
-Not rebuilt yet, so they link to the old site (the `live()` links in `design/links.mjs`): gallery, power rates, bill guide, energy tips, FAQs, downloads, bids, feeder, contact, connection requirements. `/news-and-events` redirects to `/posts`.
+Not rebuilt yet, so they link to the old site (the `live()` links in `design/links.mjs`): power rates, bill guide, energy tips, FAQs, downloads, bids, feeder, contact, connection requirements. `/news-and-events` redirects to `/posts`.
 
 ## Content
 
 - `posts`: `title`, `featured_image`, `content`, `excerpt`, `featured` (switch). 8 posts: 4 news, 4 advisories.
 - Categories: `notices`, `community`, `power-advisories`.
 - `bids`: shown on the homepage. `pages`: empty.
-- `emvb_pages`, `emvb_theme_parts`: what EmVB saves. Homepage ID `01M9NWBT8KH3M50TG1KKBBVZ7E`, Company profile `01M9XFKB1GWMT4G02JK7F6E3W2`, COTELCO Hymn `01M9XSGX2GC3SHZ85DTYCWBM0K`, GM's Corner `01M9YX0H3YTFQVK067Q4RV7K86`, Management staff `01MA21M8ZT2PDTF341D31HD9QC`, Board of directors `01MA23FEXTKGC2SBKGTCBNFHFD`.
+- `emvb_pages`, `emvb_theme_parts`: what EmVB saves. Homepage ID `01M9NWBT8KH3M50TG1KKBBVZ7E`, Company profile `01M9XFKB1GWMT4G02JK7F6E3W2`, COTELCO Hymn `01M9XSGX2GC3SHZ85DTYCWBM0K`, GM's Corner `01M9YX0H3YTFQVK067Q4RV7K86`, Management staff `01MA21M8ZT2PDTF341D31HD9QC`, Board of directors `01MA23FEXTKGC2SBKGTCBNFHFD`, Photo gallery `01MA29B909Y3HQCQCM3CEACEP1`.
 
 ## How the custom parts work
 
@@ -106,6 +107,12 @@ EmVB's element styles have low specificity (`:where`), so a `site.css` rule beat
 - When a director changes: edit the card **and** the district row in EmVB.
 - Portraits are square crops (`design/media/board-*.webp`). Two directors have COTELCO's grey silhouette (`board-no-photo.webp`).
 
+**Photo gallery.** The About menu's box shows one photo per album, cropped small (`menu-gallery-1..3.webp`, part `menu-about`). In EmVB: one Gallery element per album (`data-photo-puzzle` on the box around it). Code, as EmVB's galleries are only squares or columns:
+- `photo-puzzle.ts` gives each photo a shape from `src/utils/puzzle.ts` by its place in the album, so any number of photos ends on a straight edge. The editor and browsers without JavaScript show plain columns.
+- To add a photo: add a Gallery image to the album; its Caption is the title shown on hover. To give a photo another shape, move it. If the crop cuts someone off, set Object position. A gallery holds 60 photos at most: start a new album after that.
+- A new album: copy an album box and give it its own HTML ID.
+- `site.css`: titles on hover (always shown on touch screens) and the full-screen viewer, whose own EmVB styles don't reach it. All photos are on the page; the browser downloads each as it nears the screen.
+
 **Other scripts** (`src/scripts/`): `connection-steps` (pinned steps and the milestones), `reel-numbers` (GM's Corner days), `news-latest` (active category on the homepage), `nav-compact` (header shrinks on scroll), `phone-menu`, `hero-video` (pause button).
 
 **`src/utils/article-html.ts`** fills what EmVB's elements can't: article body, category links, search results, panel colours, post count. `src/layouts/Base.astro` calls it on theme templates only, not on EmVB pages: a loop on an EmVB page draws its own card instead of the `news-card` part, whose category link would read "Category".
@@ -129,7 +136,7 @@ EmVB breakpoints: tablet ≤ 1024px, mobile ≤ 767px. Opening and closing takes
 
 | Path | Holds |
 | --- | --- |
-| `design/` | The EmVB design as code, to rebuild a new site: `pages/home.mjs`, `pages/company-profile.mjs`, `pages/cotelco-hymn.mjs` (lyrics in `content/hymn.mjs`), `pages/general-manager-corner.mjs`, `pages/management-staff.mjs`, `pages/board-of-directors.mjs`, `theme/`, `content/` (`towns.mjs`: map shapes), `links.mjs` |
+| `design/` | The EmVB design as code, to rebuild a new site: `pages/home.mjs`, `pages/company-profile.mjs`, `pages/cotelco-hymn.mjs` (lyrics in `content/hymn.mjs`), `pages/general-manager-corner.mjs`, `pages/management-staff.mjs`, `pages/board-of-directors.mjs`, `pages/photo-gallery.mjs` (photos and titles in `content/gallery.mjs`), `theme/`, `content/` (`towns.mjs`: map shapes), `links.mjs` |
 | `design/tools/franchise-map/` | Scripts that traced the franchise map from `media/system-map.jpg`: rerun them if COTELCO sends a better map |
 | `public/styles/site.css` | Styles EmVB has no setting for. Also loaded in the editor; start a selector with `main` to leave the editor out |
 | `src/scripts/`, `src/utils/`, `src/plugins/` | Behaviour, described above |

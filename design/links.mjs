@@ -24,7 +24,7 @@ export const LINKS = {
 	generalManagerCorner: "/general-manager-corner",
 	management: "/management-staff",
 	board: "/board-of-directors",
-	gallery: live("/photo-gallery/"),
+	gallery: "/photo-gallery",
 	newConnection: live("/consumer-care/new-electric-service-application/"),
 	powerRates: live("/power-rates/"),
 	knowYourBill: live("/consumer-care/know-your-bill/"),

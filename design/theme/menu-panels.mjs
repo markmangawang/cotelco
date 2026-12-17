@@ -3,7 +3,7 @@
  * right. The desktop bar and the phone menu show the same parts, so each is edited once.
  */
 import {
-	ARROW_RIGHT, BILL, BOARD, COMMUNITY, COMPANY, DOWNLOAD, HELP, IDEA, IMAGE, MUSIC, NOTICE, PEOPLE, PLUG, POWER, RATES, SPEAKER,
+	ARROW_RIGHT, BILL, BOARD, COMMUNITY, COMPANY, DOWNLOAD, HELP, IDEA, MUSIC, NOTICE, PEOPLE, PLUG, POWER, RATES, SPEAKER,
 } from "../lib/icons.mjs";
 import { box, el, flex, fromPost, grid, icon, layout, link, text } from "../lib/nodes.mjs";
 import { NEWS_FILTER } from "../content/posts.mjs";
@@ -53,7 +53,10 @@ const group = (label, items) =>
 		grid("mega-menu_items", { columns: 3, columnsTablet: 1 }, items),
 	]);
 
-export const aboutPanel = () =>
+/** One photo from each album on /photo-gallery, cropped to read at thumbnail size. */
+export const MENU_PHOTOS = [1, 2, 3].map((n) => `menu-gallery-${n}.webp`);
+
+export const aboutPanel = (ctx) =>
 	panel("menu-about", "Menu panel: About", [
 		row(COMPANY, "Company profile", "A non-stock, non-profit electric cooperative, founded in 1972", LINKS.companyProfile),
 		row(PEOPLE, "Management staff", "Our organization chart", LINKS.management),
@@ -64,12 +67,8 @@ export const aboutPanel = () =>
 		text("Photo gallery", "heading-style-03"),
 		text("The COTELCO team in action, social responsibility and AGMA 2018", "text-style-body-01"),
 		text("See the photos", "mega-menu_item-title", { style: { textDecoration: "underline" } }),
-		// Stand-ins for three photos.
-		grid("mega-menu_frames", { columns: 3, columnsTablet: 3, columnsMobile: 3 }, [
-			flex("mega-menu_frame", [largeIcon(IMAGE, 24)], colors("surface-inverse", "brand-yellow")),
-			flex("mega-menu_frame", [largeIcon(IMAGE, 24)], colors("surface", "text-primary")),
-			flex("mega-menu_frame", [largeIcon(IMAGE, 24)], colors("brand-yellow-light", "text-primary")),
-		]),
+		grid("mega-menu_frames", { columns: 3, columnsTablet: 3, columnsMobile: 3 },
+			MENU_PHOTOS.map((name) => el("image", "mega-menu_frame", { ...ctx.image(name, ""), decorative: true }))),
 	], colors("brand-yellow", "text-primary")));
 
 const download = (title, detail, href, markup) =>

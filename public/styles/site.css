@@ -122,6 +122,15 @@ html {
 	flex-wrap: nowrap;
 }
 
+/* The hotline stays on one line, whatever the width: the logo gives up room instead. */
+.emvb-root .emvb-k-nav-hotline {
+	flex-shrink: 0;
+}
+
+.emvb-root .emvb-k-nav-hotline-number {
+	white-space: nowrap;
+}
+
 /* Small laptops: logo, menu and hotline only fit on one line when each gives up some room. */
 @media (min-width: 1025px) and (max-width: 1279.98px) {
 	.emvb-root .emvb-k-nav-brand {
@@ -137,7 +146,6 @@ html {
 	}
 
 	.emvb-root .emvb-k-nav-hotline {
-		flex-shrink: 0;
 		margin-inline-end: 0;
 	}
 }
@@ -154,9 +162,9 @@ html {
 		min-height: 64px;
 	}
 
-	/* 13.5rem: the hotline, the menu button and the gaps. */
+	/* 14rem: the hotline, the menu button and the gaps. */
 	.emvb-root .emvb-k-nav-logo {
-		width: min(160px, 100vw - 13.5rem);
+		width: min(160px, 100vw - 14rem);
 	}
 }
 
@@ -166,7 +174,7 @@ html {
 
 /* Width, not max-width: EmVB sets a fixed width, and only that can shrink smoothly. */
 .is-nav-compact .emvb-root .emvb-k-nav-logo {
-	width: min(120px, 100vw - 13.5rem);
+	width: min(120px, 100vw - 14rem);
 }
 
 .is-nav-compact .emvb-root .emvb-k-nav-hotline {
@@ -1074,6 +1082,174 @@ main [data-staff-grid] img {
 
 main [data-staff-grid] > :hover img {
 	scale: 1.06;
+}
+
+/* Photo gallery: the albums as a puzzle. photo-puzzle.ts gives each photo its `data-shape`; without
+   it they stay in EmVB's columns. Cells are 4:3, four across, two on phones. */
+main [data-photo-puzzle] {
+	--across: 4;
+	--gap: 0.5rem;
+
+	container-type: inline-size;
+}
+
+@media (max-width: 767px) {
+	main [data-photo-puzzle] {
+		--across: 2;
+	}
+}
+
+main [data-photo-puzzle] .is-puzzle {
+	display: grid;
+	grid-template-columns: repeat(var(--across), minmax(0, 1fr));
+	grid-auto-rows: calc((100cqi - (var(--across) - 1) * var(--gap)) / var(--across) * 0.75);
+	grid-auto-flow: dense;
+	gap: var(--gap);
+}
+
+main [data-photo-puzzle] .is-puzzle > * {
+	margin: 0;
+}
+
+main [data-photo-puzzle] :is([data-shape="large"], [data-shape="wide"]) {
+	grid-column: span 2;
+}
+
+main [data-photo-puzzle] :is([data-shape="large"], [data-shape="tall"], [data-shape="full"]) {
+	grid-row: span 2;
+}
+
+main [data-photo-puzzle] [data-shape="full"] {
+	grid-column: 1 / -1;
+}
+
+main [data-photo-puzzle] .emvb-gallery-image {
+	position: relative;
+	overflow: hidden;
+	background: var(--emvb-c-surface-muted);
+}
+
+main [data-photo-puzzle] .is-puzzle :is(figure, button, img) {
+	height: 100%;
+}
+
+main [data-photo-puzzle] img {
+	object-fit: cover;
+	transition: scale 700ms cubic-bezier(0.2, 0, 0.38, 0.9), opacity 400ms cubic-bezier(0, 0, 0.38, 0.9);
+}
+
+main [data-photo-puzzle] .is-loading img {
+	opacity: 0;
+	scale: 1.06;
+}
+
+/* The title rises over the photo on hover or focus. A touch screen has no hover: it always shows. */
+main [data-photo-puzzle] figcaption {
+	position: absolute;
+	inset: auto 0 0;
+	margin: 0;
+	padding: 3rem 1rem 0.75rem;
+	background: linear-gradient(transparent, rgb(21 19 14 / 0.8));
+	color: #fff;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	pointer-events: none;
+	transition: opacity 240ms cubic-bezier(0.2, 0, 0.38, 0.9), translate 240ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+@media (hover: hover) {
+	main [data-photo-puzzle] .emvb-gallery-image:not(:hover, :focus-within) figcaption {
+		opacity: 0;
+		translate: 0 0.5rem;
+	}
+
+	main [data-photo-puzzle] .emvb-gallery-image:hover img {
+		scale: 1.04;
+	}
+}
+
+/* The focus ring sits inside the photo, which would otherwise cover it. */
+main [data-photo-puzzle] .emvb-gallery-open:focus-visible::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	outline: 3px solid var(--emvb-c-brand-yellow);
+	outline-offset: -3px;
+}
+
+/* EmVB's photo viewer, filling the screen. EmVB's own styles for it stop at `.emvb-root`, and the
+   viewer opens outside it. */
+.emvb-lightbox[open] {
+	box-sizing: border-box;
+	width: 100vw;
+	max-width: none;
+	height: 100dvh;
+	max-height: none;
+	padding: 0;
+	border: 0;
+	background: #15130e;
+	color: #fff;
+	font-family: var(--emvb-f-body, "IBM Plex Sans", sans-serif);
+	animation: map-dialog-in 240ms cubic-bezier(0, 0, 0.38, 0.9);
+}
+
+html:has(.emvb-lightbox[open]) {
+	overflow: hidden;
+}
+
+.emvb-lightbox-figure {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	height: 100%;
+	margin: 0;
+}
+
+/* Never larger than the file, so a small photo stays sharp. 3.5rem: the bar. */
+.emvb-lightbox-figure > img {
+	max-width: 100%;
+	max-height: calc(100dvh - 3.5rem);
+	margin-block: auto;
+}
+
+.emvb-lightbox-bar {
+	display: flex;
+	align-items: center;
+	width: 100%;
+}
+
+.emvb-lightbox-caption {
+	flex: 1;
+	padding: 0 1rem;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	text-align: center;
+}
+
+.emvb-lightbox-bar button {
+	flex: none;
+	width: 3.5rem;
+	height: 3.5rem;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: 1.75rem;
+	line-height: 1;
+	cursor: pointer;
+	transition: background-color 110ms cubic-bezier(0.2, 0, 0.38, 0.9), color 110ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.emvb-lightbox-bar button:hover {
+	background: #febe00;
+	color: #15130e;
+}
+
+.emvb-lightbox-bar button:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: -2px;
 }
 
 /* GM's Corner: the portrait's white backdrop takes the sand of its box. */
@@ -2302,6 +2478,9 @@ main [data-hymn-player]:fullscreen video {
 	main [data-profile-motion] *,
 	main [data-staff-map] *,
 	main [data-staff-grid] *,
+	main [data-photo-puzzle] *,
+	.emvb-lightbox,
+	.emvb-lightbox *,
 	main [data-hymn-player],
 	main [data-hymn-player] *,
 	main [data-hymn-player] ::before,

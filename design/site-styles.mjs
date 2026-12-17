@@ -254,7 +254,7 @@ const components = [
 	cls("mega-menu_item-content", stack("01", { alignItems: "flex-start" })),
 	cls("mega-menu_feature", { ...stack("05"), ...pad("06"), textDecoration: "none" }, { devices: { tablet: pad("05") } }),
 	cls("mega-menu_frames", { gap: sp("03"), marginTop: "auto" }),
-	cls("mega-menu_frame", { ...row("01", { justifyContent: "center" }), ...padY("06") }),
+	cls("mega-menu_frame", { width: pct(100), height: "auto", aspectRatio: "4/3", objectFit: "cover" }),
 	cls("mega-menu_download", {
 		...row("05", { justifyContent: "space-between", flexWrap: "nowrap" }), ...pad("05"),
 		backgroundColor: c("surface"), color: c("text-primary"), textDecoration: "none", ...ease,
