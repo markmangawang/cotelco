@@ -210,7 +210,7 @@ html {
 	position: absolute;
 	inset: auto 0 0;
 	height: 3px;
-	background: var(--emvb-c-brand-yellow);
+	background: var(--emvb-c-text-primary);
 	transform: scaleX(0);
 	transform-origin: right;
 	transition: transform 240ms cubic-bezier(0.2, 0, 0.38, 0.9);
@@ -219,6 +219,11 @@ html {
 .emvb-k-nav-menu > ul > li:is(:hover, :has([open], [aria-current="page"])) > .emvb-menu-item__bar :is(.emvb-menu-item__link, .emvb-menu-item__toggle--label)::after {
 	transform: none;
 	transform-origin: left;
+}
+
+/* Hover is black; the open or current item is yellow, also while it is hovered. */
+.emvb-k-nav-menu > ul > li:has([open], [aria-current="page"]) > .emvb-menu-item__bar :is(.emvb-menu-item__link, .emvb-menu-item__toggle--label)::after {
+	background: var(--emvb-c-brand-yellow);
 }
 
 /* Menu panels (design/theme/menu-panels.mjs). The items fill the bar's height, so the pointer
