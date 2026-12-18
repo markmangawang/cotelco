@@ -1372,6 +1372,38 @@ main [data-halftone].is-halftone img {
 	opacity: 0;
 }
 
+/* Board of directors hero: the picture drifts against the scroll (view timeline, no JavaScript).
+   It drifts down only, so the bottom edge never shows a gap. */
+@keyframes board-hero-parallax {
+	from { transform: translate3d(0, 0, 0); }
+	to { transform: translate3d(0, 24px, 0); }
+}
+
+/* One screen: the hero fills the viewport below the 80px header. On shorter screens the top of the
+   picture fades out, so the words read over plain yellow where the people's heads would be. */
+@media (min-width: 1025px) {
+	main section:has(> [data-hero-parallax]) {
+		min-height: calc(100vh - 80px);
+	}
+}
+
+@media (min-width: 1025px) and (max-height: 820px) {
+	main [data-hero-parallax] {
+		mask-image: linear-gradient(to bottom, transparent 0, #000 45%);
+	}
+}
+
+main [data-hero-parallax] {
+	animation: board-hero-parallax linear both;
+	animation-timeline: view();
+}
+
+@media (prefers-reduced-motion: reduce) {
+	main [data-hero-parallax] {
+		animation: none;
+	}
+}
+
 /* Nothing moves without JavaScript or WebGL, so there is nothing to pause. */
 main [data-halftone]:not(.is-halftone) [data-halftone-toggle] {
 	display: none;
@@ -2608,4 +2640,24 @@ main [data-hymn-player]:fullscreen video {
 		transition: none !important;
 		animation: none !important;
 	}
+}
+
+/* Board of directors hero: a perspective grid under the people, so they stand on a floor. */
+main [data-hero-parallax]::before {
+	z-index: 1;
+	mix-blend-mode: multiply;
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 70%;
+	background-image:
+		linear-gradient(rgb(21 19 14 / 0.45) 1.5px, transparent 1.5px),
+		linear-gradient(90deg, rgb(21 19 14 / 0.45) 1.5px, transparent 1.5px);
+	background-size: 72px 72px;
+	transform: perspective(600px) rotateX(58deg);
+	transform-origin: bottom;
+	mask-image: linear-gradient(to top, #000 55%, transparent);
+	pointer-events: none;
 }

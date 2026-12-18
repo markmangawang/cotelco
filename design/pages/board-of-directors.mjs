@@ -44,8 +44,8 @@ const DISTRICTS = [
 const NO_PHOTO = "board-no-photo.webp";
 /** gm-portrait.jpg without the strip along its bottom edge. */
 const GM_PHOTO = "board-de-guzman.webp";
-/** Cut out of gallery-team-1.webp, turned upright and grey. */
-const CREW = "board-linemen-pole.webp";
+/** The AGMA group photo, cut out of its room, with its white turned grey. */
+const CREW = "board-group-hero.webp";
 export const BOARD_PHOTOS = [...DISTRICTS.flatMap((district) => district[5] ?? []), NO_PHOTO, GM_PHOTO, CREW];
 
 const OFFICERS = ["President", "Vice President", "Secretary", "Treasurer"]
@@ -105,7 +105,7 @@ const cards = (children) =>
 /** Any cut-out with a see-through background works here: src/scripts/halftone.ts prints it in dots. */
 const crew = (ctx) =>
 	box("", [
-		el("image", "", ctx.image(CREW, "Two COTELCO linemen in hard hats work on either side of a steel pole, among the power lines"), undefined, {
+		el("image", "", ctx.image(CREW, "COTELCO’s management and board members in pink shirts and medals, standing together"), undefined, {
 			style: { width: full, height: "auto" },
 		}),
 		// Wired up by src/scripts/halftone.ts. The square shows the icon; its label is cut off, for screen readers only.
@@ -129,12 +129,14 @@ const crew = (ctx) =>
 		}),
 	], {
 		editorLabel: "Picture: linemen",
-		attributes: [{ name: "data-halftone", value: "" }],
-		style: { position: "absolute", right: px(0), bottom: px(0), width: { value: 58, unit: "vw" }, maxWidth: rem(54) },
-		devices: { tablet: { position: "relative", width: full, maxWidth: full, marginTop: sp("07") } },
+		attributes: [{ name: "data-halftone", value: "" }, { name: "data-hero-parallax", value: "" }],
+		// Bottom-anchored behind the words. Drifts down only (site.css), so the bottom edge never shows a gap.
+		style: { position: "absolute", left: px(0), right: px(0), bottom: px(0), zIndex: 0 },
+		// On tablets and phones the picture stacks under the words instead, so nothing overlaps.
+		devices: { tablet: { position: "relative", marginTop: sp("07") } },
 	});
 
-/** Laid out after greptile.com: the words on the left, the picture standing on the section's edge. */
+/** Laid out after greptile.com: the picture full width behind the words, drifting slower than the page (site.css). */
 const hero = (ctx) => {
 	const words = section("header", [
 		flex("", [
@@ -156,8 +158,8 @@ const hero = (ctx) => {
 				]),
 			], { style: column("06", { motion: intro(300) }) }),
 		], {
-			style: column("08", { justifyContent: "space-between", minHeight: rem(35) }),
-			devices: { tablet: { minHeight: px(0) } },
+			style: { position: "relative", zIndex: 1, flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between", gap: sp("08"), width: full },
+			devices: { tablet: { flexDirection: "column", alignItems: "flex-start" } },
 		}),
 	], {
 		padding: "padding-section-medium",
@@ -165,12 +167,15 @@ const hero = (ctx) => {
 			style: {
 				position: "relative",
 				overflow: "hidden",
+				// Tall enough that the picture starts below the words at any width (its height is 52vw).
+				minHeight: { value: 100, unit: "vh" },
 				gradient: {
 					type: "linear",
 					angle: 180,
 					stops: [["brand-yellow", 0], ["brand-yellow", 40], ["brand-yellow-light", 100]].map(([id, at]) => ({ color: color(id), at })),
 				},
 			},
+			devices: { tablet: { minHeight: px(0) } },
 		},
 	});
 	return { ...words, children: [...words.children, crew(ctx)] };
