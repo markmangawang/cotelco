@@ -28,10 +28,9 @@ const entry = (emvb?.entry ?? page) as typeof page;
 if (!entry) {
 	return Astro.rewrite("/404");
 }
-const { siteTitle, siteLogo } = resolveStarterSiteIdentity(await getSiteSettings());
+const { siteLogo } = resolveStarterSiteIdentity(await getSiteSettings());
 
 const seo = getSeoMeta(entry, {
-	siteTitle,
 	siteUrl: Astro.url.origin,
 	path: Astro.url.pathname.replace(/\/$/, ""),
 });

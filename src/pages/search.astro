@@ -34,7 +34,7 @@ const results = items.flatMap((item) => {
 const more = nextCursor && `${firstPage}&${new URLSearchParams({ cursor: nextCursor })}`;
 ---
 
-<Base title={query ? `Search news: ${query}` : "Search news"}>
+<Base title={query ? `COTELCO | SEARCH - ${query}` : "COTELCO | SEARCH - News"}>
 	<h1>Search news</h1>
 	<Fragment slot="results">
 		{

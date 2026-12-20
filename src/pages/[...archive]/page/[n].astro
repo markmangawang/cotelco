@@ -3,7 +3,7 @@
  * Numbered pages of the news archives: /posts/page/2, /category/notices/page/2, /tag/x/page/2.
  * EmVB's Archive theme part decides what a page holds; without one these are 404s.
  */
-import { archivePageTitle, resolveThemeParts, themeContextFrom } from "@perkyzz/emvb/astro";
+import { resolveThemeParts, themeContextFrom } from "@perkyzz/emvb/astro";
 import Base from "../../../layouts/Base.astro";
 
 const context = themeContextFrom(Astro.url);
@@ -15,7 +15,6 @@ if (theme.canonicalPath && theme.canonicalPath !== Astro.url.pathname) {
 }
 if (!theme.content || theme.notFound) return Astro.rewrite("/404");
 
-const title = archivePageTitle(theme.archiveTitle ?? "News & Events", context.page, theme.archiveTitleText);
 ---
 
-<Base title={title} theme={theme} />
+<Base title={`COTELCO | NEWS & EVENTS - Page ${context.page}`} theme={theme} />

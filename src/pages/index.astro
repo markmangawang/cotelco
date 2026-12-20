@@ -21,7 +21,7 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
 // Filled in under Page settings > SEO in EmVB. EmVB types its entry data as unknown.
 const entry = home?.entry as Parameters<typeof getSeoMeta>[0] & { data: { id: string } } | undefined;
-const seo = entry && getSeoMeta(entry, { siteTitle, siteUrl: Astro.url.origin, path: "/" });
+const seo = entry && getSeoMeta(entry, { siteUrl: Astro.url.origin, path: "/" });
 ---
 
 <Base

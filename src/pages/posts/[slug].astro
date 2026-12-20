@@ -7,7 +7,6 @@ import {
 } from "emdash";
 import { Image, PortableText, WidgetArea } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
-import { resolveStarterSiteIdentity } from "../../utils/site-identity";
 
 const slug = decodeSlug(Astro.params.slug);
 
@@ -22,11 +21,10 @@ if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 if (!post) {
 	return Astro.rewrite("/404");
 }
-const { siteTitle } = resolveStarterSiteIdentity(await getSiteSettings());
 
 // SEO meta from content fields
 const seo = getSeoMeta(post, {
-	siteTitle,
+	defaultTitle: `COTELCO | NEWS - ${post.data.title}`,
 	siteUrl: Astro.url.origin,
 	path: Astro.url.pathname.replace(/\/$/, ""),
 });

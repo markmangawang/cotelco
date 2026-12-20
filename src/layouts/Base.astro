@@ -118,8 +118,10 @@ if (Astro.cache?.enabled && !personalized) {
 const { siteTitle, siteTagline, siteLogo } = resolveStarterSiteIdentity(
 	settingsResult.data,
 );
+// Titles already in the form "COTELCO | PAGE - detail" are used as they are.
 const titleIncludesSiteName =
 	title === siteTitle ||
+	title.startsWith(`${siteTitle} | `) ||
 	title.endsWith(` | ${siteTitle}`) ||
 	title.endsWith(` — ${siteTitle}`);
 const fullTitle = titleIncludesSiteName ? title : `${title} — ${siteTitle}`;
