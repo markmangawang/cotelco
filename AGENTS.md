@@ -203,7 +203,8 @@ npm run design:push  # adds what is missing, changes nothing else
 
 ## Deployment (live on Railway since 17 Dec 2026)
 
-- Live at https://cotelco-production.up.railway.app, deployed from GitHub `main`. **The live database is the source of truth**: edits made on the live site are not in the local `data.db`. It was overwritten with the local content on 18 Dec 2026, keeping the live sign-ins.
+- Live at https://cotelco-production.up.railway.app, deployed from GitHub `main`. **The live database is the source of truth**: edits made on the live site are not in the local `data.db`. It was last overwritten with the local content on 27 Dec 2026, keeping the live sign-ins and settings.
+- **A push to `main` deploys only the code.** New pages, EmVB changes and pictures also need the content copied (skill `emdash-railway-setup`, section 3). Do both together: new styles on old content look broken.
 - Setup, variables, copying data, redeploying, and getting back into the admin (sign-in on the live site, passkeys tied to an address): skill `emdash-railway-setup` (`.agents/skills/emdash-railway-setup/SKILL.md`).
 - The persistent volume is `/app/persist` (`EMDASH_DATA_DIR`). `persist/` is gitignored; never commit `data.db` or `uploads/`.
 - `EMDASH_SITE_URL` must include `https://`. Never print or record `EMDASH_ENCRYPTION_KEY`.

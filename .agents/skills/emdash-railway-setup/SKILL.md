@@ -11,7 +11,7 @@ Mark does logins, secrets and payments himself. Ask before creating keys, pressi
 
 ## 1. Project setup (already done)
 
-- Railway project `steadfast-enchantment`, environment `production`, service `cotelco`, region Southeast Asia (Railway's "asia-southeast1"), 1 replica. Builder: Railpack, Node 26.14.0.
+- Railway project `COTELCO` (first named `steadfast-enchantment`), environment `production`, service `cotelco`, region Southeast Asia (Railway's "asia-southeast1"), 1 replica. Builder: Railpack, Node 26.
 - Source: GitHub `markmangawang/cotelco`, branch `main`. Pushes deploy automatically.
 - Start command: `node ./dist/server/entry.mjs`. The app folder inside the container is `/app`.
 - Volume `cotelco-volume`, mounted at `/app/persist`. It holds `data.db` and `uploads/`.
@@ -31,17 +31,17 @@ Variables set through the CLI stay staged until the next deploy.
 
 1. On the Mac, back up the local database into `../cotelco-backups/`: `sqlite3 data.db ".backup <file>"`, plus a copy of `uploads/`. Never copy the live `data.db`, `-wal` or `-shm` files.
 2. Install and log in to the CLI: `brew install railway`, then `railway login` (Mark does this).
-3. Link: `railway link -p <project-id> -e production -s cotelco`.
+3. Link: `railway link -p <project-id> -e production -s cotelco`, or pass `-p`, `-e` and `-s` to each command.
 4. SSH key for file transfer: `ssh-keygen -t ed25519 -f ~/.ssh/cotelco_railway_ed25519`, then `railway ssh keys add -k <pub-file> -n cotelco-copy`.
 5. Upload with the volume flag, which is required when not interactive: `railway volume files -v cotelco-volume upload <local> /<dest>`.
 6. Restart with `railway redeploy -y`, then check the public pages with curl (expect 200) and `/_emdash/admin` (expect a redirect to login).
 
-### Overwriting a live database that already has content (done 18 Dec 2026)
+### Overwriting a live database that already has content (done 18 and 27 Dec 2026)
 
-1. Download `data.db`, `data.db-wal`, `data.db-shm` and `uploads/` from the volume into `../cotelco-backups/`, and compare with local: stop if live has edits that local lacks.
-2. Build the new file from a local `.backup`, never from `data.db` itself. Keep the live `users` and `credentials` rows (passkeys are tied to the address). Replace the six `staff-placeholder-*` portraits with `board-no-photo.webp` everywhere, remove their `media` rows, and don't upload the files. `vacuum`, then check integrity.
-3. Upload missing pictures to `/uploads/<name>` one by one, and the database as `/incoming.db`. Compare sizes and `sha256sum` through `railway ssh`.
-4. In one `railway ssh` command, rename `data.db`, `-wal` and `-shm` to `before-<date>.db…`, then `incoming.db` to `data.db`. Never leave an old `-wal` beside a new database: it corrupts it.
+1. Take a snapshot inside the container (Node's `node:sqlite`, read-only: `VACUUM INTO '/tmp/live-snapshot.db'`) and download it into `../cotelco-backups/` through `railway ssh` as base64: copying the three files while the site runs can give a broken copy. Compare it with local, table by table, and list `uploads/`: stop if live has edits that local lacks.
+2. Build the new file from a local `.backup`, never from `data.db` itself. Keep the live `users`, `credentials` (passkeys are tied to the address) and `options` rows. Replace the six `staff-placeholder-*` portraits with `board-no-photo.webp` everywhere, remove their `media` rows, and don't upload the files. The editor's undo history of the staff page (`_plugin_storage`, `undo`) names them too: take live's row. `vacuum`, then check integrity. Rehearse: run a production build of the commit with this database on another local port, and check every page, picture and link.
+3. Upload the missing pictures as one tar, unpacked into `uploads/` without overwriting, and the database as `/incoming.db`. Compare sizes and `sha256sum` through `railway ssh`.
+4. In one `railway ssh` command, check that live is still as in the snapshot, then rename `data.db`, `-wal` and `-shm` to `before-<date>.db…`, then `incoming.db` to `data.db`. Never leave an old `-wal` beside a new database: it corrupts it.
 5. `railway redeploy -y`, then section 6.
 
 ## 4. Redeploy and logs
@@ -59,10 +59,10 @@ What works: create a one-time sign-in token inside the **live** container, then 
    ```bash
    for p in /proc/[0-9]*; do if tr '\0' ' ' < $p/cmdline 2>/dev/null | grep -q entry.mjs; then echo "$p -> $(readlink $p/exe)"; fi; done
    ```
-   At the time of writing it was `/mise/installs/node/26.14.0/bin/node`. Use the path you see.
+   On 27 Dec 2026 it was `/mise/installs/node/lts/bin/node`. Use the path you see.
 2. Run the sign-in command with that path. It inserts a token for the admin user into `/app/persist/data.db` and prints a link valid for 5 minutes. The user ID is Mark's row in the `users` table, found with `sqlite3`, not from chat:
    ```bash
-   cd /app && /mise/installs/node/26.14.0/bin/node --input-type=module -e 'import { DatabaseSync } from "node:sqlite"; const { generateTokenWithHash } = await import("@emdash-cms/auth"); const db = new DatabaseSync("/app/persist/data.db"); const { token, hash } = generateTokenWithHash(); db.prepare("insert into auth_tokens (hash, user_id, email, type, expires_at) values (?, ?, null, ?, ?)").run(hash, "USER_ID", "magic_link", new Date(Date.now() + 5*60*1000).toISOString()); db.close(); const url = new URL("/_emdash/api/auth/magic-link/verify", "https://cotelco-production.up.railway.app"); url.searchParams.set("token", token); url.searchParams.set("redirect", "/_emdash/admin/settings/security?addPasskey=1"); console.log(url.toString());'
+   cd /app && /mise/installs/node/lts/bin/node --input-type=module -e 'import { DatabaseSync } from "node:sqlite"; const { generateTokenWithHash } = await import("@emdash-cms/auth"); const db = new DatabaseSync("/app/persist/data.db"); const { token, hash } = generateTokenWithHash(); db.prepare("insert into auth_tokens (hash, user_id, email, type, expires_at) values (?, ?, null, ?, ?)").run(hash, "USER_ID", "magic_link", new Date(Date.now() + 5*60*1000).toISOString()); db.close(); const url = new URL("/_emdash/api/auth/magic-link/verify", "https://cotelco-production.up.railway.app"); url.searchParams.set("token", token); url.searchParams.set("redirect", "/_emdash/admin/settings/security?addPasskey=1"); console.log(url.toString());'
    ```
    Replace `USER_ID` with Mark's user ID. The link is printed to the console and the logs: Mark copies it, and it must never be pasted into chat.
 3. Open it once, within 5 minutes, and press Continue once. You land on Security settings. Add a passkey there.
