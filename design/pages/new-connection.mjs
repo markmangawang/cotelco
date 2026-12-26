@@ -57,7 +57,7 @@ export const newConnection = (ctx) => ({
 				["From your electrician", bullets(["Certificate of Completion for the electrical works", "Electrician Association Clearance"])],
 				["From COTELCO", bullets(["Checklist of requirements", "Certificate of attendance at the seminar", "Final Inspection Report", "Area Clearance"])],
 			]),
-		]),
+		], { htmlId: "papers" }),
 		part("What it costs", [
 			"COTELCO’s fees as published in January 2020: ask for the current ones before you pay.",
 			"Your electrician, materials and permits are separate.",

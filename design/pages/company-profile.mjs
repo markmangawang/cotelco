@@ -188,7 +188,7 @@ const principles = () =>
 			spark("Mission", "To consistently deliver an exemplary performance in providing adequate, competitive and reliable electric service towards consumer satisfaction."),
 			spark("Core values", "Upholding the value of truthfulness in everything we do and being open to scrutiny.", VALUES.map(valueItem)),
 		], { attributes: [{ name: "data-spark", value: "" }] }),
-	], { extra: band("surface") });
+	], { extra: { htmlId: "principles", ...band("surface") } });
 
 const yearLink = ([year]) =>
 	link(year, `#milestone-${year.toLowerCase()}`, "", {
@@ -229,7 +229,7 @@ const milestones = () =>
 				box("", MILESTONES.map(milestonePanel), { editorLabel: "Milestones", style: { minWidth: px(0) } }),
 			], { editorLabel: "Pinned area", style: column("07", { alignItems: "stretch" }) }),
 		], { editorLabel: "Timeline", attributes: [{ name: "data-timeline", value: "" }] }),
-	]);
+	], { extra: { htmlId: "milestones" } });
 
 /**
  * The news card is drawn here rather than taken from the Loop item part: that part's category link
@@ -327,7 +327,7 @@ const area = (ctx) =>
 				grid("tile_grid", { columns: 3, columnsTablet: 3, columnsMobile: 2 }, TOWNS.map(town), {
 					style: { width: { value: 100, unit: "%" }, borderWidth: px(1), borderStyle: "solid", borderColor: color("border"), motion: rise },
 				}),
-				button("Find a payment office", LINKS.payBill, "button is-tertiary"),
+				button("Find a payment office", LINKS.offices, "button is-tertiary"),
 			], { style: column("07", { ...sticky, minWidth: px(0) }), devices: { tablet: { position: "static" } } }),
 			flex("", [
 				el("svg", "", { markup: MAP_MARKUP, title: "Map of COTELCO’s franchise area: the twelve towns of the Province of Cotabato it serves", size: 600 }, undefined, {
@@ -421,8 +421,8 @@ const contact = () =>
 				], { style: { gap: sp("06"), width: { value: 100, unit: "%" }, motion: rise } }),
 				grid("tile_grid", { columns: 3, columnsTablet: 1 }, [
 					{ ...tile("New connection", "Apply for a connection", LINKS.newConnection), ...onSand },
-					{ ...tile("Pay your bill", "Find a payment office", LINKS.payBill), ...onSand },
-					{ ...tile("Questions", "Contact us", LINKS.contact), ...onSand },
+					{ ...tile("Pay your bill", "Find a payment office", LINKS.offices), ...onSand },
+					{ ...tile("No power?", "Report an interruption", LINKS.interruptions), ...onSand },
 				], { ...hook, style: { width: { value: 100, unit: "%" }, motion: rise } }),
 			], { style: column("09") }),
 		]),

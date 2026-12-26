@@ -260,7 +260,7 @@ const connection = (ctx) =>
 				heading(2, "Apply for a new connection"),
 				text("Mga hakbangin tungo sa pagpapakabit ng kuryente", "text-color-secondary"),
 			]),
-			button("Papers, fees and standards", LINKS.newConnection, "button is-tertiary"),
+			button("Papers, fees and standards", LINKS.connectionPapers, "button is-tertiary"),
 		], {
 			editorLabel: "Connection steps: heading",
 			style: {
@@ -291,7 +291,7 @@ const rates = (ctx) =>
 		flex("section-header_component", [
 			heading(2, "At a glance"),
 			text(`What homes pay for electricity in ${RATES.month}.`),
-			button("See every charge", LINKS.powerRates, "button is-secondary"),
+			button("See every charge", LINKS.charges, "button is-secondary"),
 		]),
 		grid("tile_grid", { columns: 4, columnsTablet: 2, columnsMobile: 1 }, [
 			stat("Rate for homes", peso(RATES.total), "per kilowatt-hour, from COTELCO’s rate schedule."),
