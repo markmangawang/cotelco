@@ -113,6 +113,13 @@ export const split = (title, aside, children) =>
 		box("column-span-3", children),
 	]);
 
+/** A link as a tile: a small label, and what it opens. */
+export const tile = (label, value, href, arrow = ARROW_RIGHT) =>
+	el("flexbox", "tile_link", { href }, [
+		text(label, "text-style-label text-color-secondary"),
+		flex("tile_value", [text(value, "heading-style-03"), icon(arrow)]),
+	]);
+
 /** Numbers every node (`home-001`), so a rebuild gives the same ids, and wraps the document. */
 export function layout(prefix, children, rootExtra = {}) {
 	let count = 0;

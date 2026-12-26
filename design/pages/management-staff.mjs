@@ -15,9 +15,8 @@
 import { POWER_LINES, TOWN_SHAPES } from "../content/towns.mjs";
 import { LINKS } from "../links.mjs";
 import { BILL, COMMUNITY, COMPANY, NOTICE, POWER, RATES, SQUARE } from "../lib/icons.mjs";
-import { box, color, el, flex, grid, heading, layout, line, link, px, rem, section, sp, text } from "../lib/nodes.mjs";
+import { box, color, el, flex, grid, heading, layout, line, link, px, rem, section, sp, text, tile } from "../lib/nodes.mjs";
 import { TOWNS, VALUES } from "./company-profile.mjs";
-import { tile } from "./home.mjs";
 
 const fs = (id) => ({ var: id, from: "fontSize" });
 const full = { value: 100, unit: "%" };

@@ -13,9 +13,8 @@
 import { MAP_BOX, TOWN_SHAPES } from "../content/towns.mjs";
 import { ARROW_DOWN, PAUSE } from "../lib/icons.mjs";
 import { LINKS } from "../links.mjs";
-import { box, button, color, el, flex, grid, heading, layout, px, rem, section, sp, text } from "../lib/nodes.mjs";
+import { box, button, color, el, flex, grid, heading, layout, px, rem, section, sp, text, tile } from "../lib/nodes.mjs";
 import { TOWNS } from "./company-profile.mjs";
-import { tile } from "./home.mjs";
 import { aboutManager, personDetails, principles } from "./management-staff.mjs";
 
 const fs = (id) => ({ var: id, from: "fontSize" });

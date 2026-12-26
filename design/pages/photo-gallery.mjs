@@ -9,8 +9,7 @@
  */
 import { ALBUMS } from "../content/gallery.mjs";
 import { LINKS } from "../links.mjs";
-import { box, color, el, flex, grid, heading, layout, px, rem, section, sp, text } from "../lib/nodes.mjs";
-import { tile } from "./home.mjs";
+import { box, color, el, flex, grid, heading, layout, px, rem, section, sp, text, tile } from "../lib/nodes.mjs";
 
 const fs = (id) => ({ var: id, from: "fontSize" });
 const full = { value: 100, unit: "%" };

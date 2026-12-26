@@ -17,9 +17,8 @@ import { MAP_BOX, POWER_LINES, TOWN_SHAPES } from "../content/towns.mjs";
 import { CONTACT, LINKS } from "../links.mjs";
 import { SQUARE } from "../lib/icons.mjs";
 import {
-	box, button, color, el, flex, grid, heading, layout, line, link, px, rem, section, sp, split, text,
+	box, button, color, el, flex, grid, heading, layout, line, link, px, rem, section, sp, split, text, tile,
 } from "../lib/nodes.mjs";
-import { tile } from "./home.mjs";
 
 const fs = (id) => ({ var: id, from: "fontSize" });
 const column = (gap, extra = {}) => ({ flexDirection: "column", alignItems: "flex-start", gap: sp(gap), ...extra });

@@ -1,10 +1,10 @@
 import { NEWS_CATEGORIES } from "../content/posts.mjs";
 import { CONTACT, LINKS } from "../links.mjs";
-import { ARROW_DOWN, ARROW_RIGHT, CIRCLE_DASH, SQUARE } from "../lib/icons.mjs";
+import { ARROW_DOWN, CIRCLE_DASH, SQUARE } from "../lib/icons.mjs";
 import { LINE_ART } from "../lib/line-art.mjs";
 import {
-	art, box, button, color, el, flex, fromPost, grid, heading, icon, layout, line, link, px, rem, section, sp, split,
-	text,
+	art, box, button, color, el, flex, fromPost, grid, heading, layout, line, link, px, rem, section, sp, split, text,
+	tile,
 } from "../lib/nodes.mjs";
 
 /** Drawing | short name for the progress list | Filipino | English */
@@ -189,12 +189,6 @@ const stickyList = (label, links, rows) =>
 	});
 
 // ---------- Sections ----------
-
-export const tile = (label, value, href, arrow = ARROW_RIGHT) =>
-	el("flexbox", "tile_link", { href }, [
-		text(label, "text-style-label text-color-secondary"),
-		flex("tile_value", [text(value, "heading-style-03"), icon(arrow)]),
-	]);
 
 const hero = (ctx) =>
 	el(
