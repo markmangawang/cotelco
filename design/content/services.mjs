@@ -32,5 +32,11 @@ export const SERVICES = [
 		photo: "service-save.webp",
 		href: LINKS.energyTips,
 	},
+	{
+		label: "New connection",
+		title: "Apply for electricity",
+		photo: "service-connection.webp",
+		href: LINKS.newConnection,
+	},
 ];
 export const SERVICE_PHOTOS = SERVICES.map(({ photo }) => photo);

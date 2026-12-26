@@ -316,7 +316,7 @@ const connectionSteps = () => [
 		areaHeading("Apply for a new connection", "Mga hakbangin tungo sa pagpapakabit ng kuryente"),
 		button("See the full requirements", LINKS.newConnection, "button is-tertiary"),
 	], {
-		htmlId: "service-connection",
+		htmlId: "new-connection",
 		editorLabel: "Connection steps: heading",
 		style: {
 			flexDirection: "row",

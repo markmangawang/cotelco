@@ -26,6 +26,7 @@ import { energyTips } from "./pages/energy-tips.mjs";
 import { generalManagerCorner } from "./pages/general-manager-corner.mjs";
 import { home } from "./pages/home.mjs";
 import { STAFF_PHOTOS, managementStaff } from "./pages/management-staff.mjs";
+import { newConnection } from "./pages/new-connection.mjs";
 import { payYourBill } from "./pages/pay-your-bill.mjs";
 import { GALLERY_PHOTOS, photoGallery } from "./pages/photo-gallery.mjs";
 import { powerInterruptions } from "./pages/power-interruptions.mjs";
@@ -188,7 +189,7 @@ async function pushDesign() {
 	}
 	const pages = [
 		home, companyProfile, cotelcoHymn, generalManagerCorner, managementStaff, boardOfDirectors, photoGallery,
-		payYourBill, powerRates, powerInterruptions, energyTips,
+		payYourBill, powerRates, powerInterruptions, newConnection, energyTips,
 	];
 	for (const build of pages) {
 		const { slug, ...data } = build(ctx);

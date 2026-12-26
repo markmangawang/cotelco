@@ -1787,6 +1787,12 @@ main [data-reel].is-rolling .reel-strip {
 	}
 }
 
+/* Fees: the last row is the total. */
+.emvb-root [data-total-row] tr:last-child td {
+	color: var(--emvb-c-text-primary);
+	font-weight: 600;
+}
+
 .emvb-root .emvb-k-rates-table :is(th, td):last-child {
 	text-align: end;
 	font-variant-numeric: tabular-nums;
