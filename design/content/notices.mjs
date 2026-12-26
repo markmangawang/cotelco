@@ -5,14 +5,19 @@ const bid = (title, date, slug) => ({
 	data: { title, source_url: `https://cotelco.com.ph/bid/${slug}/` },
 });
 
-const award = (what, slugPart) =>
+const notice = (kind, short, date) => (what, slugPart) =>
 	bid(
-		`Notice of Award: supply and delivery of the 2027-2028 RPH ${what} requirements, Region 12`,
-		"2026-12-04",
-		`notice-of-award-noa-procurement-for-the-supply-and-delivery-of-the-2027-2028-rph-${slugPart}-requirements-region-12`,
+		`Notice ${kind}: supply and delivery of the 2027-2028 RPH ${what} requirements, Region 12`,
+		date,
+		`notice-${kind.toLowerCase().replaceAll(" ", "-")}-${short}-procurement-for-the-supply-and-delivery-of-the-2027-2028-rph-${slugPart}-requirements-region-12`,
 	);
+const proceed = notice("to Proceed", "ntp", "2026-12-21");
+const award = notice("of Award", "noa", "2026-12-04");
 
 export const bids = [
+	proceed("steel pole", "steel-pole"),
+	proceed("distribution transformer", "distribution-transformer"),
+	proceed("conductor", "conductor"),
 	award("steel pole", "steel-pole"),
 	award("distribution transformer", "distribution-transformer"),
 	award("conductor", "conductor"),

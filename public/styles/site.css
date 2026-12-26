@@ -1930,7 +1930,7 @@ main [data-reel].is-rolling .reel-strip {
 }
 
 /* Latest post of each category on the homepage. Its layout is in EmVB; this is what EmVB can't do:
-   the mark on the open row, the two-line titles, the row-wide link and the grain. */
+   the mark on the open row, the row-wide link and the grain. */
 .emvb-root .emvb-k-news-latest-component > nav a[aria-current] {
 	color: var(--emvb-c-text-primary);
 }
@@ -1941,13 +1941,6 @@ main [data-reel].is-rolling .reel-strip {
 
 .emvb-k-news-latest-component > nav a:not(:hover, [aria-current]) > :first-child {
 	opacity: 0.4;
-}
-
-.emvb-k-news-latest-component > nav a > :last-child > :last-child {
-	display: -webkit-box;
-	overflow: hidden;
-	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 2;
 }
 
 .emvb-k-news-latest-component .emvb-button::after {

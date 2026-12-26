@@ -14,6 +14,7 @@ export const NEWS_CATEGORIES = [
 	{
 		slug: "notices",
 		label: "Notices",
+		detail: "Public hearings and bid bulletins",
 		readLabel: "Read the notice",
 		allLabel: "All notices",
 		color: "brand-yellow",
@@ -26,6 +27,7 @@ export const NEWS_CATEGORIES = [
 	{
 		slug: "community",
 		label: "Community & safety",
+		detail: "Stories from our area and safety advice",
 		readLabel: "Read the story",
 		allLabel: "All community & safety stories",
 		color: "brand-yellow-dark",
@@ -38,6 +40,7 @@ export const NEWS_CATEGORIES = [
 	{
 		slug: "power-advisories",
 		label: "Power advisories",
+		detail: "Planned and unplanned interruptions",
 		readLabel: "Read the advisory",
 		allLabel: "All power advisories",
 		color: "border-inverse",

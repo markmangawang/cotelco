@@ -70,6 +70,7 @@ const listLink = (href, label, squareColor, detail) =>
 		}),
 	], {
 		style: {
+			alignItems: "flex-start",
 			gap: sp("04"),
 			paddingTop: sp("04"),
 			paddingBottom: sp("04"),
@@ -389,11 +390,8 @@ const latestPost = (category, children, extra) =>
 		permalink: "/posts/{slug}",
 	}, children, extra);
 
-const latestLink = ({ slug, label, color: squareColor }) =>
-	latestPost(slug, [
-		listLink(`#news-${slug}`, label, squareColor,
-			text("Post title", "text-style-label", { bind: { text: fromPost("title") } })),
-	]);
+const latestLink = ({ slug, label, detail, color: squareColor }) =>
+	listLink(`#news-${slug}`, label, squareColor, text(detail, "text-style-label"));
 
 const latestRow = ({ slug, label, readLabel, allLabel, gradient }, i) =>
 	latestPost(slug, [
@@ -433,7 +431,7 @@ const bids = (ctx) =>
 		split("Bids", [link("All bids", LINKS.bids, "text-style-link-inverse")], [
 			el("loop", "", {
 				collection: "bids",
-				limit: 6,
+				limit: 3,
 				partId: ctx.part("bid-row"),
 				display: "list",
 			}, [el("loop-empty", "", {}, [text("No open bids.")])]),
