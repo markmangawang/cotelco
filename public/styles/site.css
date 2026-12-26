@@ -1818,7 +1818,25 @@ main [data-reel].is-rolling .reel-strip {
 	font-weight: 600;
 }
 
-/* At a glance: the slider and number box that src/scripts/bill-estimate.ts adds (Carbon's slider). */
+/* At a glance: the labels, the slider, the figures and the notes get one row each across the three
+   boxes, so the figures share a line. `.emvb-section` is the theme part around the estimator. */
+@media (min-width: 1025px) {
+	.emvb-root .emvb-k-section-rates :is(.emvb-section, .emvb-k-rates-content) {
+		display: grid;
+		grid-row: span 4;
+		grid-template-rows: subgrid;
+	}
+
+	.emvb-root .emvb-k-section-rates .emvb-k-rates-figure {
+		grid-row: 3;
+	}
+
+	.emvb-root .emvb-k-section-rates .emvb-k-rates-figure + * {
+		grid-row: 4;
+	}
+}
+
+/* Bill estimator: the slider and number box that src/scripts/bill-estimate.ts adds (Carbon's slider). */
 .bill-slider {
 	display: flex;
 	align-items: center;

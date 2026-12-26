@@ -349,7 +349,10 @@ const rates = (ctx) =>
 				// The class goes back to one column on tablets, but this box still needs both.
 				devices: { tablet: { gridColumnSpan: 2 }, mobile: { gridColumnSpan: 1 } },
 			}),
-		], { style: { marginTop: sp("07") } }),
+		], {
+			// site.css gives the labels, the figures and the notes one line each across the boxes.
+			style: { marginTop: sp("07") },
+		}),
 	], { extra: { htmlId: "rates" } });
 
 /** One latest post per category: the list on the left and the rows on the right. */
