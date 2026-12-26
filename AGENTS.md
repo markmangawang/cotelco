@@ -2,7 +2,7 @@
 
 New website for Cotabato Electric Cooperative, Inc. (COTELCO), replacing https://cotelco.com.ph. Built with EmDash (a CMS on Astro) and designed in the **EmVB** visual page builder (`@perkyzz/emvb`).
 
-Last updated: 26 December 2026. **Update this file whenever something described here changes.**
+Last updated: 27 December 2026. **Update this file whenever something described here changes.**
 
 ## Rules the user has set
 
@@ -16,6 +16,7 @@ Last updated: 26 December 2026. **Update this file whenever something described 
 8. Likes: plain text with small indicators, clear active states, smooth animations, sticky areas that are sticky in EmVB itself.
    Dislikes: the same information twice on one page, pill/tag buttons in tables, underlines on hover for tags, thumbnails where they add nothing.
 9. Replies: plain language, short, with what wasn't checked.
+10. **No pointless round trips.** A link lands on the thing its label names (use `#section`), and a page holds what its own buttons promise, even when another page has it too. Repeating something on another page is fine when it saves that trip.
 
 ## What the user means
 
@@ -27,7 +28,7 @@ Last updated: 26 December 2026. **Update this file whenever something described 
 | At a glance, rates | Homepage section `#rates`: the month's rate, its change, and a bill estimator |
 | Know your bill | `/power-rates` (not on the homepage any more) |
 | Pay at an office | The offices table with maps on `/pay-your-bill` (not on the homepage any more) |
-| Apply for a new connection, stepper | Homepage section `#new-connection`: 11 pinned steps with photos in layers. Papers, fees and standards are on `/new-connection` |
+| Apply for a new connection, stepper | Homepage section `#new-connection`: 11 pinned steps with photos in layers. `/new-connection` lists the steps in short, with the papers, fees and standards |
 | News & Events (homepage) | Sticky category list on the left, latest post per category on the right |
 | News & Events page | `/posts`, theme part `news-landing` |
 | Browse all | The list under the featured posts on `/posts` |
@@ -40,10 +41,10 @@ Last updated: 26 December 2026. **Update this file whenever something described 
 | --- | --- |
 | `/` | EmVB page `home`: hero video (its pause button is hidden in EmVB), How can we help today? (Service information), the steps to a new connection, At a glance (rates), news, bids. Each service is named once here; its details are on its own page |
 | `/pay-your-bill` | The offices table with maps, before you pay, late bills |
-| `/power-rates` | Where ₱100 goes, why the rate changes, every charge of the month |
+| `/power-rates` | Where ₱100 goes, the bill estimator, why the rate changes, every charge of the month |
 | `/power-interruptions` | Who to call, before you call, causes, find your feeder |
-| `/new-connection` | Seminar, nine papers, fees, what inspectors check, homes far from a pole. The 11 steps stay on the homepage |
-| `/energy-tips` | The Department of Energy's tips, and what an appliance uses |
+| `/new-connection` | The 11 steps in short, seminar, nine papers, fees, what inspectors check, homes far from a pole |
+| `/energy-tips` | The Department of Energy's tips, what an appliance uses, the bill estimator |
 | `/posts` | Featured posts, then Browse all. `/posts/page/2` and on are the same list without JavaScript |
 | `/posts/[slug]` | Article (`news-article`): colour panel picked per post, share links, More news |
 | `/category/[slug]`, `/tag/[slug]` | `news-archive`, 12 per page with page numbers |
@@ -75,14 +76,15 @@ Not rebuilt yet, so they link to the old site (the `live()` links in `design/lin
 
 **Browse all.** Shows 8, and "Load more articles" adds 8 (`src/scripts/load-more.ts`). The count ("8/63") leaves out featured posts. "Posts per page" must stay **13** (8 + 5 featured) on the **first loop** of `news-landing`, because EmVB takes the page size from there. The number 8 is also in `load-more.ts`, `article-html.ts` and `site.css`.
 
-**New month's rates.** Typed in EmVB, in three places, from COTELCO's rate schedule (PDF) and rate change chart:
-1. Homepage, At a glance: the month, the two figures and their lines, the example bill, and the attributes of the box "Bill estimator": `data-rate` (the schedule's total with VAT, plus 12% of distribution, supply and metering, whose VAT that total leaves out), `data-monthly` (metering a month, with VAT), `data-change` (per kWh) and `data-previous` (the month before).
-2. `/power-rates`: the headline, the bars of ₱100 (Style > Background > Gradient), the two lines that name the month, the PDF link and the table.
-3. Theme part `menu-consumer-care`: the month and the link of "Power rate schedule".
+**New month's rates.** Typed in EmVB, in four places, from COTELCO's rate schedule (PDF) and rate change chart:
+1. Homepage, At a glance: the month, the two figures and their lines.
+2. Theme part `bill-estimator`: the month in its breakdown, and the attributes of its box: `data-rate` (the schedule's total with VAT), `data-vat` (12% of distribution, supply and metering per kWh, whose VAT that total leaves out), `data-monthly` (metering a month, with VAT), `data-change` (per kWh) and `data-previous` (the month before). The script works out every figure from these; the 200 kWh figures typed in the part show only without JavaScript.
+3. `/power-rates`: the headline, the bars of ₱100 (Style > Background > Gradient), the two lines that name the month, the PDF link and the table.
+4. Theme part `menu-consumer-care`: the month and the link of "Power rate schedule".
 
 `design/content/rates.mjs` has the figures and sums used for November 2026.
 
-**Bill estimator** (`#rates`). EmVB holds one example month (200 kWh), which is what shows without JavaScript. `bill-estimate.ts` turns it into a slider and a number box, as EmVB has neither outside its forms.
+**Bill estimator** (`/#rates`, `/power-rates#estimate`, `/energy-tips#estimate`). One theme part, `bill-estimator`, placed with EmVB's Theme section element: change it in Theme Builder and all three pages follow. It holds one example month (200 kWh), which is what shows without JavaScript. `bill-estimate.ts` turns it into a slider and a number box, as EmVB has neither outside its forms. The number is the total kWh of a month. The question mark opens the breakdown in a dialog (`dialog.ts`), line by line for the number set. Its words are in the box "Breakdown (shown in the pop-up)", which shows when you edit the part and is hidden on the pages (`site.css`). They are DRAFT. On the homepage `site.css` gives the labels, figures and notes of the three boxes one line each (subgrid, desktop only).
 
 **Find your feeder** (`/power-interruptions#feeder`). An EmVB Data table; `feeder-search.ts` adds the search box (`data-feeder-search`) and hides the rows that don't match.
 
@@ -130,7 +132,7 @@ EmVB's element styles have low specificity (`:where`), so a `site.css` rule beat
 - When a director changes: edit the card **and** the district row in EmVB.
 - Portraits are square crops (`design/media/board-*.webp`). Two directors have COTELCO's grey silhouette (`board-no-photo.webp`).
 
-**Person pop-up** (both pages above). A card opens a dialog with the portrait, name, position and description (`person-cards.ts`, on `dialog.ts`, which the system map's dialog also uses). To change a description, edit the box "Description (shown in the pop-up)" inside the card in EmVB: it shows there, and `site.css` hides it on the page. The descriptions are DRAFT.
+**Person pop-up** (both pages above). A card opens a dialog with the portrait, name, position and description (`person-cards.ts`, on `dialog.ts`, which the system map and the bill estimator also use). To change a description, edit the box "Description (shown in the pop-up)" inside the card in EmVB: it shows there, and `site.css` hides it on the page. The descriptions are DRAFT.
 
 **Photo gallery.** The About menu's box shows one photo per album, cropped small (`menu-gallery-1..3.webp`, part `menu-about`). In EmVB: one Gallery element per album (`data-photo-puzzle` on the box around it). Code, as EmVB's galleries are only squares or columns:
 - `photo-puzzle.ts` gives each photo a shape from `src/utils/puzzle.ts` by its place in the album, so any number of photos ends on a straight edge. The editor and browsers without JavaScript show plain columns.
@@ -166,7 +168,7 @@ EmVB breakpoints: tablet ≤ 1024px, mobile ≤ 767px. Opening and closing takes
 
 | Path | Holds |
 | --- | --- |
-| `design/` | The EmVB design as code, to rebuild a new site: `pages/home.mjs`, `pages/company-profile.mjs`, `pages/cotelco-hymn.mjs` (lyrics in `content/hymn.mjs`), `pages/general-manager-corner.mjs`, `pages/management-staff.mjs`, `pages/board-of-directors.mjs`, `pages/photo-gallery.mjs` (photos and titles in `content/gallery.mjs`), the five service pages, `theme/`, `content/` (`towns.mjs`: map shapes, `rates.mjs`, `services.mjs`, `feeders.mjs`), `links.mjs` |
+| `design/` | The EmVB design as code, to rebuild a new site: `pages/home.mjs`, `pages/company-profile.mjs`, `pages/cotelco-hymn.mjs` (lyrics in `content/hymn.mjs`), `pages/general-manager-corner.mjs`, `pages/management-staff.mjs`, `pages/board-of-directors.mjs`, `pages/photo-gallery.mjs` (photos and titles in `content/gallery.mjs`), the five service pages, `theme/`, `content/` (`towns.mjs`: map shapes, `connection-steps.mjs`, `rates.mjs`, `services.mjs`, `feeders.mjs`), `links.mjs` |
 | `design/tools/step-photos/` | Cuts a photo into the layers of a connection step (see "Connection step photos") |
 | `design/tools/franchise-map/` | Scripts that traced the franchise map from `media/system-map.jpg`: rerun them if COTELCO sends a better map |
 | `public/styles/site.css` | Styles EmVB has no setting for. Also loaded in the editor; start a selector with `main` to leave the editor out |
