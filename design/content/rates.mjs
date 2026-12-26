@@ -18,9 +18,9 @@ export const RATES = {
 	changes: [["Generation", 0.6789], ["Transmission", -0.2274], ["Distribution", 0], ["Taxes", 0.0437], ["Others", 0.0582]],
 };
 
-/** What a home pays per kWh with every VAT in it. Our own sum, not a COTELCO figure. */
-export const PER_KWH = RATES.total + RATES.own * 0.12;
-export const bill = (kwh) => kwh * PER_KWH + RATES.monthly;
+/** Per kWh, the 12% VAT on COTELCO's own charges, which the total leaves out. Our own sum. */
+export const OWN_VAT = Number((RATES.own * 0.12).toFixed(4));
+export const bill = (kwh) => kwh * (RATES.total + OWN_VAT) + RATES.monthly;
 
 export const peso = (value, digits = 2) =>
 	`₱${value.toLocaleString("en-PH", { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
@@ -63,7 +63,7 @@ export const SHARES = [
 	["Generation", "The electricity itself, which COTELCO buys from power plants.", 8.1212 + 0.0282 - 0.0445],
 	["COTELCO", "Poles, wires, meters, billing and service: what the cooperative keeps to serve you.", RATES.own + 5 / 200],
 	["Transmission", "Bringing the electricity over the national grid, and the reserve power that keeps the grid stable.", 0.8091 + 0.5443],
-	["VAT", "The 12% value-added tax, which goes to the government.", 0.8717 - 0.001 + 0.0971 + 0.0635 + RATES.own * 0.12 + 0.6 / 200],
+	["VAT", "The 12% value-added tax, which goes to the government.", 0.8717 - 0.001 + 0.0971 + 0.0635 + OWN_VAT + 0.6 / 200],
 	["System loss", "Electricity lost in the wires on the way, and to pilferage and meter errors.", 1.1997],
 	["Subsidies and universal charges", "Discounts for senior citizens and small users, power for remote places, and renewable energy.", 0.0026 + 0.01 + 0.2662 + 0.0634 + 0.0101 + 0.0025 + 0.0428 + 0.3359 + 0.0077],
 	["Reinvestment fund", "Money set aside for new lines and equipment.", 0.5067],

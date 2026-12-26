@@ -1839,6 +1839,7 @@ main [data-reel].is-rolling .reel-strip {
 /* Bill estimator: the slider and number box that src/scripts/bill-estimate.ts adds (Carbon's slider). */
 .bill-slider {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
 	gap: 1rem;
 	width: 100%;
@@ -1847,7 +1848,8 @@ main [data-reel].is-rolling .reel-strip {
 .bill-slider [type="range"] {
 	--fill: calc(var(--used, 0) * 100%);
 	appearance: none;
-	flex: 1;
+	/* Where it would get too short to drag, the number box moves under it. */
+	flex: 1 1 10rem;
 	min-width: 0;
 	height: 1.5rem;
 	margin: 0;
@@ -1907,6 +1909,41 @@ main [data-reel].is-rolling .reel-strip {
 .bill-slider input:focus-visible {
 	outline: 2px solid var(--focus);
 	outline-offset: 2px;
+}
+
+/* Its question mark shows only the icon: the words are the pop-up's title and the tooltip. */
+.emvb-root [data-estimate-help] {
+	font-size: 0;
+}
+
+.emvb-root [data-estimate-help] .emvb-button-icon {
+	width: 1.25rem;
+	height: 1.25rem;
+}
+
+/* On a page the breakdown shows only in the pop-up (`.emvb-section` is the theme part's box there).
+   Without JavaScript it stays in the box, with no question mark. */
+.emvb-section [data-estimate-breakdown]:not(dialog *) {
+	display: none;
+}
+
+@media (scripting: none) {
+	main .emvb-section [data-estimate-breakdown] {
+		display: flex;
+	}
+
+	main [data-estimate-help] {
+		display: none;
+	}
+}
+
+.bill-dialog {
+	width: min(100vw - 2rem, 36rem);
+}
+
+.bill-dialog .map-dialog_body {
+	padding: 1rem 1rem 1.5rem;
+	background: var(--emvb-c-surface);
 }
 
 /* ---------- News ---------- */

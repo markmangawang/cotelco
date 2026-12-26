@@ -1,17 +1,34 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { CHARGES, PER_KWH, RATES, SHARES, bill } from "../../design/content/rates.mjs";
+import { CHARGES, OWN_VAT, RATES, SHARES } from "../../design/content/rates.mjs";
+import { billEstimator } from "../../design/theme/bill-estimator.mjs";
 import { billFor, peso, signedPeso } from "./bill.ts";
 
-test("a bill is the use at the rate plus the monthly charge", () => {
-	assert.equal(peso(billFor(200, 14.7414, 5.6)), "₱2,954");
-	assert.equal(peso(billFor(0, 14.7414, 5.6)), "₱6");
+const rates = { rate: RATES.total, vat: OWN_VAT, monthly: RATES.monthly };
+
+test("a bill is the use at the rate, the VAT the rate leaves out and the monthly charge", () => {
+	const { atRate, ownVat, total } = billFor(200, rates);
+	assert.deepEqual([atRate, ownVat, total].map((value) => peso(value, 2)), ["₱2,909.62", "₱38.66", "₱2,953.88"]);
+	assert.equal(peso(total), "₱2,954");
+	assert.equal(peso(billFor(0, rates).total), "₱6");
 	assert.equal(signedPeso(200 * 0.5534), "+₱111");
 	assert.equal(signedPeso(-45), "−₱45");
 });
 
-test("the homepage's example is what the script works out", () => {
-	assert.equal(peso(bill(200)), peso(billFor(200, Number(PER_KWH.toFixed(4)), RATES.monthly)));
+test("the lines of a bill add up to its total, to the centavo", () => {
+	const centavos = (value: number) => Math.round(value * 100);
+	for (let kwh = 0; kwh <= 1000; kwh++) {
+		const { atRate, ownVat, total } = billFor(kwh, rates);
+		assert.equal(centavos(atRate) + centavos(ownVat) + centavos(rates.monthly), centavos(total), `${kwh} kWh`);
+	}
+});
+
+test("the example typed in EmVB is what the script works out", () => {
+	const part = JSON.stringify(billEstimator().layout);
+	const { atRate, ownVat, total } = billFor(200, rates);
+	for (const figure of [`≈ ${peso(total)}`, peso(atRate, 2), peso(ownVat, 2), peso(total, 2)]) {
+		assert.ok(part.includes(`"${figure}"`), figure);
+	}
 });
 
 test("COTELCO's charges add up to the totals on its schedule", () => {
