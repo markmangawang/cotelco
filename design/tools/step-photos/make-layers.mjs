@@ -8,8 +8,8 @@
  * It writes design/media/step-photo-<name>-1.webp (background) and -2.webp (subject). Then, in EmVB,
  * replace the Images in the step's box "Photo: …" with them, the background first.
  *
- * Choose a photo with one clear subject. The seminar, estimate, inspection, final papers and last
- * step also needed outlines drawn by hand, and the meter was placed on a wall: those are not here.
+ * Choose a photo with one clear subject. The seminar, electrician, estimate, inspection, final papers
+ * and last step also needed work by hand, and the meter was placed on a wall: those are not here.
  */
 import { execFileSync } from "node:child_process";
 import { mkdtempSync } from "node:fs";
