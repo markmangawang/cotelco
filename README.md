@@ -40,7 +40,7 @@ The look is built in the EmVB page builder. `design/` holds the same thing as co
 
 The design follows IBM's [Carbon Design System](https://carbondesignsystem.com): IBM Plex Sans, Carbon's type and spacing tokens, the 16-column grid's 4/12 split, square corners, and Carbon's header, button, tab, tile, table and list measurements. Only the colours are COTELCO's. EmVB prints plain HTML, so these are styles that copy Carbon's values, not Carbon's React components. EmVB's breakpoints are fixed, so layouts change at 768 and 1024 px instead of Carbon's 672 and 1056.
 
-Homepage pictures are placeholders (`placeholder.png`), apart from the logo and the hero video. Post pictures and PDFs come from cotelco.com.ph.
+Some homepage photos are stand-ins until COTELCO sends its own (see “Connection step photos” in `AGENTS.md`). Post pictures and PDFs come from cotelco.com.ph.
 
 Class names are typed Client-First (`hero_component`); EmVB prints them as `emvb-k-hero-component`.
 
