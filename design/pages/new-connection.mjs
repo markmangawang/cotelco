@@ -1,9 +1,11 @@
 /**
- * /new-connection: papers, fees and standards for a new connection, from COTELCO's page of January
- * 2020. The 11 steps are on the homepage. DRAFT: who issues each paper is our grouping.
+ * /new-connection: the 11 steps in short, then papers, fees and standards, from COTELCO's page of
+ * January 2020. DRAFT: who issues each paper is our grouping.
  */
+import { CONNECTION_STEPS } from "../content/connection-steps.mjs";
 import { CONTACT, LINKS } from "../links.mjs";
-import { box, button, el, facts, flex, grid, heading, layout, text } from "../lib/nodes.mjs";
+import { ARROW_DOWN } from "../lib/icons.mjs";
+import { button, el, facts, flex, grid, heading, layout, px, text } from "../lib/nodes.mjs";
 import { bullets, cells, column, otherServices, part, serviceHeader } from "../lib/service-page.mjs";
 
 const FEES = [
@@ -17,6 +19,11 @@ const FEES = [
 	"Total|₱617.00|₱1,653.00",
 ];
 
+const steps = CONNECTION_STEPS.map(([, , name, filipino], i) => [
+	String(i + 1),
+	flex("", [text(name, "heading-style-03"), text(filipino, "text-style-body-01 text-color-secondary")], { style: column("02") }),
+]);
+
 export const newConnection = (ctx) => ({
 	title: "New connection",
 	slug: "new-connection",
@@ -24,12 +31,18 @@ export const newConnection = (ctx) => ({
 		serviceHeader(ctx, LINKS.newConnection, {
 			name: "New connection",
 			statement: "What you need to get electricity.",
-			lead: "The papers, the fees and the wiring our inspectors look for.",
+			lead: "The 11 steps, the papers, the fees and the wiring standards.",
 			actions: [
-				button("See the 11 steps", LINKS.connectionSteps),
+				button("See the 11 steps", "#steps", "button", { iconSvg: ARROW_DOWN }),
 				button(`Ask us: ${CONTACT.mobile.label}`, CONTACT.mobile.href, "button is-tertiary"),
 			],
 		}),
+		part("The 11 steps", ["Mga hakbangin tungo sa pagpapakabit ng kuryente"], [
+			// One unbroken list on phones.
+			grid("layout_grid", { columns: 2, columnsMobile: 1 }, [facts(steps.slice(0, 6), "2rem"), facts(steps.slice(6), "2rem")], {
+				devices: { mobile: { gap: px(0) } },
+			}),
+		], { htmlId: "steps" }),
 		part("Start with the seminar", [], [
 			facts([
 				["What", "The Pre-membership Education Seminar (PMES). Everyone who applies attends it first."],

@@ -138,7 +138,7 @@ export const facts = (rows, track = "6rem", extra = {}) =>
 	box("", rows.map(([label, value]) =>
 		grid("", { columns: 2, columnTracks: [track, "1fr"] }, [
 			text(label, "text-style-label text-color-secondary"),
-			text(value, "text-style-body-01"),
+			typeof value === "string" ? text(value, "text-style-body-01") : value,
 		], { style: { ...line("Top"), alignItems: "baseline", gap: sp("05"), paddingTop: sp("04"), paddingBottom: sp("04") } })), extra);
 
 /** Numbers every node (`home-001`), so a rebuild gives the same ids, and wraps the document. */

@@ -18,7 +18,6 @@ export const LINKS = {
 	news: "/posts",
 	search: "/search",
 	services: "/#services",
-	connectionSteps: "/#new-connection",
 	payBill: "/pay-your-bill",
 	powerRates: "/power-rates",
 	interruptions: "/power-interruptions",
