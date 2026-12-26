@@ -1797,14 +1797,77 @@ main [data-reel].is-rolling .reel-strip {
 	font-weight: 600;
 }
 
-.emvb-root .emvb-k-rates-table :is(th, td):last-child {
-	text-align: end;
-	font-variant-numeric: tabular-nums;
+/* At a glance: the slider and number box that src/scripts/bill-estimate.ts adds (Carbon's slider). */
+.bill-slider {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	width: 100%;
 }
 
-.emvb-root .emvb-k-rates-table tr:last-child td {
+.bill-slider [type="range"] {
+	--fill: calc(var(--used, 0) * 100%);
+	appearance: none;
+	flex: 1;
+	min-width: 0;
+	height: 1.5rem;
+	margin: 0;
+	background: linear-gradient(to right, var(--emvb-c-text-primary) var(--fill), var(--emvb-c-border) var(--fill)) center / 100% 2px no-repeat;
+	cursor: pointer;
+}
+
+.bill-slider [type="range"]::-webkit-slider-thumb {
+	appearance: none;
+	width: 1.25rem;
+	height: 1.25rem;
+	border: 0;
+	border-radius: 50%;
+	background: var(--emvb-c-text-primary);
+	transition: scale var(--ease);
+}
+
+.bill-slider [type="range"]::-moz-range-thumb {
+	width: 1.25rem;
+	height: 1.25rem;
+	border: 0;
+	border-radius: 50%;
+	background: var(--emvb-c-text-primary);
+}
+
+.bill-slider [type="range"]:hover::-webkit-slider-thumb {
+	scale: 1.2;
+}
+
+.bill-slider label {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	color: var(--emvb-c-text-secondary);
+	font-size: 0.875rem;
+}
+
+/* Carbon's text input. 16px, so iPhones don't zoom in on it. */
+.bill-slider [type="number"] {
+	appearance: textfield;
+	width: 5rem;
+	height: 2.5rem;
+	padding-inline: 1rem;
+	border: 0;
+	border-block-end: 1px solid var(--emvb-c-text-secondary);
+	border-radius: 0;
+	background: var(--emvb-c-surface-muted);
 	color: var(--emvb-c-text-primary);
-	font-weight: 600;
+	font: inherit;
+	font-size: 1rem;
+}
+
+.bill-slider ::-webkit-inner-spin-button {
+	display: none;
+}
+
+.bill-slider input:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 2px;
 }
 
 /* ---------- News ---------- */

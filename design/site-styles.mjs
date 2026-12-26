@@ -344,7 +344,6 @@ const components = [
 	cls("section_rates", { backgroundColor: c("brand-yellow") }),
 	cls("rates_content", stack("06", { alignItems: "flex-start" })),
 	cls("rates_figure", { ...TYPE.fluidDisplay01, lineHeight: 1 }),
-	cls("rates_table", { width: pct(100) }),
 
 	// News cards (homepage, archive and related posts): Carbon tile with a 16:9 image.
 	cls("news_list", { gap: sp("07") }, { devices: { mobile: { gap: sp("05") } } }),
