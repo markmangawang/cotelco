@@ -1,7 +1,8 @@
 /**
  * Link targets used by the header, footer and homepage.
- * `live()` points at pages of the current website that are not rebuilt yet: when one is, replace
- * its `live()` call with the local path and run `npm run design:push -- --force`.
+ * `live()` points at pages of the current website that are not rebuilt yet. When one is, replace its
+ * `live()` call with the local path, and change the links in EmVB too ("Changing live content" in
+ * AGENTS.md).
  */
 const live = (path) => `https://cotelco.com.ph${path}`;
 
@@ -18,6 +19,7 @@ export const LINKS = {
 	search: "/search",
 	services: "/#services",
 	rates: "/#rates",
+	payBill: "/pay-your-bill",
 	advisories: "/category/power-advisories",
 	companyProfile: "/company-profile",
 	hymn: "/cotelco-hymn",

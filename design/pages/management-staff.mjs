@@ -58,7 +58,7 @@ const GUIDES = [
 /** Icon | department | what it does (DRAFT, all six) | link. */
 const DEPARTMENTS = [
 	[RATES, "Corporate Planning", "Sets the cooperative’s plans and follows their progress.", "See our milestones", LINKS.companyProfile],
-	[COMPANY, "Area Services", "Runs the area offices that serve member-consumers near home.", "Find an office", "/#service-pay"],
+	[COMPANY, "Area Services", "Runs the area offices that serve member-consumers near home.", "Find an office", LINKS.payBill],
 	[BILL, "Finance Services", "Looks after the cooperative’s funds, billing and collection.", "See the power rates", LINKS.rates],
 	[POWER, "Technical Services", "Builds, maintains and restores the power lines.", "Read power advisories", LINKS.advisories],
 	[COMMUNITY, "Institutional Services", "Works with member-consumers, staff and communities.", "Read community news", "/category/community"],

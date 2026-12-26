@@ -18,12 +18,14 @@ import { readFile } from "node:fs/promises";
 import { EmDashClient } from "emdash/client";
 import { NEWS_CATEGORIES, posts } from "./content/posts.mjs";
 import { bids } from "./content/notices.mjs";
+import { SERVICE_PHOTOS } from "./content/services.mjs";
 import { BOARD_PHOTOS, boardOfDirectors } from "./pages/board-of-directors.mjs";
 import { companyProfile } from "./pages/company-profile.mjs";
 import { cotelcoHymn } from "./pages/cotelco-hymn.mjs";
 import { generalManagerCorner } from "./pages/general-manager-corner.mjs";
 import { home } from "./pages/home.mjs";
 import { STAFF_PHOTOS, managementStaff } from "./pages/management-staff.mjs";
+import { payYourBill } from "./pages/pay-your-bill.mjs";
 import { GALLERY_PHOTOS, photoGallery } from "./pages/photo-gallery.mjs";
 import { FONTS, siteStyles } from "./site-styles.mjs";
 import { footer } from "./theme/footer.mjs";
@@ -91,6 +93,7 @@ async function pushMedia() {
 		"cotelco-hymn-720.mp4",
 		"cotelco-hymn-poster.jpg",
 		"gm-portrait.jpg",
+		...SERVICE_PHOTOS,
 		...STAFF_PHOTOS,
 		...BOARD_PHOTOS,
 		...GALLERY_PHOTOS,
@@ -180,7 +183,11 @@ async function pushDesign() {
 		const id = await upsert("emvb_theme_parts", { slug, data: { ...data, conditions } }, force);
 		partIds.set(slug, id);
 	}
-	for (const build of [home, companyProfile, cotelcoHymn, generalManagerCorner, managementStaff, boardOfDirectors, photoGallery]) {
+	const pages = [
+		home, companyProfile, cotelcoHymn, generalManagerCorner, managementStaff, boardOfDirectors, photoGallery,
+		payYourBill,
+	];
+	for (const build of pages) {
 		const { slug, ...data } = build(ctx);
 		await upsert("emvb_pages", { slug, data }, force);
 	}

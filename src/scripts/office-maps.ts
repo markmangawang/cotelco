@@ -1,5 +1,5 @@
 /**
- * Homepage, "Pay at an office": makes every office in the table a button that opens its panel
+ * Pay your bill, "Where to pay": makes every office in the table a button that opens its panel
  * (contact details and map) below the row. The area's own button opens its collection office. A
  * panel belongs to the office its `data-office` names. Without this script the panels are a list
  * under the table.

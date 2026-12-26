@@ -120,6 +120,27 @@ export const tile = (label, value, href, arrow = ARROW_RIGHT) =>
 		flex("tile_value", [text(value, "heading-style-03"), icon(arrow)]),
 	]);
 
+/** A large figure with its label and caption, on the condensed tile grid. */
+export const stat = (label, figure, caption) =>
+	flex("rates_content", [
+		text(label, "text-style-label text-color-secondary"),
+		text(figure, "rates_figure"),
+		text(caption, "text-color-secondary"),
+	], {
+		style: {
+			paddingTop: sp("07"), paddingBottom: sp("07"), paddingLeft: sp("06"), paddingRight: sp("06"),
+			backgroundColor: color("surface"),
+		},
+	});
+
+/** Rows of a label and what to know about it. */
+export const facts = (rows, track = "6rem", extra = {}) =>
+	box("", rows.map(([label, value]) =>
+		grid("", { columns: 2, columnTracks: [track, "1fr"] }, [
+			text(label, "text-style-label text-color-secondary"),
+			text(value, "text-style-body-01"),
+		], { style: { ...line("Top"), alignItems: "baseline", gap: sp("05"), paddingTop: sp("04"), paddingBottom: sp("04") } })), extra);
+
 /** Numbers every node (`home-001`), so a rebuild gives the same ids, and wraps the document. */
 export function layout(prefix, children, rootExtra = {}) {
 	let count = 0;

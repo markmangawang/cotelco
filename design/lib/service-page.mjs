@@ -1,0 +1,72 @@
+/** What the service pages share: a header with the photo of their homepage card, and links to the other services. */
+import { SERVICES } from "../content/services.mjs";
+import { box, color, el, flex, grid, heading, px, rem, section, sp, text, tile } from "./nodes.mjs";
+
+const intro = (delay = 0) => ({ entrance: { type: "fade-up", duration: 700, delay, trigger: "load" } });
+const rise = { entrance: { type: "fade-up", duration: 400, trigger: "view" } };
+export const column = (gap, extra = {}) => ({ flexDirection: "column", alignItems: "flex-start", gap: sp(gap), ...extra });
+
+export const serviceHeader = (ctx, href, { name, statement, lead, actions }) =>
+	section("header", [
+		grid("layout_grid", { columns: 4, columnsTablet: 3, columnsMobile: 1 }, [
+			flex("column-span-3", [
+				heading(1, name, "text-style-label text-color-secondary", { style: { motion: intro() } }),
+				text(statement, "", {
+					style: {
+						fontSize: { var: "fluid-display-01", from: "fontSize" },
+						fontWeight: 300,
+						lineHeight: 1.15,
+						maxWidth: rem(52),
+						motion: intro(120),
+					},
+				}),
+				text(lead, "text-style-lead text-color-secondary", { style: { motion: intro(240) } }),
+				flex("button-group", actions, { style: { marginTop: sp("05"), motion: intro(360) } }),
+			], { style: column("06"), devices: { tablet: { gridColumnSpan: 2 }, mobile: { gridColumnSpan: 1 } } }),
+			el("image", "", { ...ctx.image(SERVICES.find((service) => service.href === href).photo, ""), decorative: true }, undefined, {
+				editorLabel: "Photo",
+				style: { width: { value: 100, unit: "%" }, height: "auto", aspectRatio: "4/5", objectFit: "cover", motion: intro(240) },
+				devices: { mobile: { aspectRatio: "4/3" } },
+			}),
+		]),
+	], { padding: "padding-section-medium", extra: { style: { backgroundColor: color("surface-muted") } } });
+
+/** Heading and notes in the first four columns, content in the other twelve, with a line above. */
+export const part = (title, notes, content, extra = {}) =>
+	section("part", [
+		grid("layout_grid", { columns: 4, columnsTablet: 1 }, [
+			flex("section-header_component", [
+				heading(2, title),
+				...notes.map((note) => (typeof note === "string" ? text(note, "text-color-secondary", { style: { maxWidth: rem(36) } }) : note)),
+			], { style: { motion: rise } }),
+			box("column-span-3", content),
+		]),
+	], { padding: "padding-section-medium", extra });
+
+/** Titles with a few lines each, side by side on the condensed grid. */
+export const cells = (columns, items) =>
+	grid("tile_grid", { columns, columnsTablet: 2, columnsMobile: 1 }, items.map(([title, ...lines]) =>
+		flex("", [
+			heading(3, title, "heading-style-03"),
+			...lines.map((value) => (typeof value === "string" ? text(value, "text-style-body-01 text-color-secondary") : value)),
+		], {
+			style: column("04", {
+				paddingTop: sp("06"), paddingBottom: sp("07"), paddingLeft: sp("06"), paddingRight: sp("06"),
+				backgroundColor: color("surface"),
+			}),
+		})), { style: { borderWidth: px(1), borderStyle: "solid", borderColor: color("border") } });
+
+export const bullets = (items) =>
+	el("list", "text-style-body-01", { items }, undefined, { style: { color: color("text-secondary") } });
+
+export const otherServices = (href) =>
+	section("more", [
+		grid("layout_grid", { columns: 4, columnsTablet: 1 }, [
+			flex("section-header_component", [heading(2, "Other services")]),
+			grid("tile_grid column-span-3", { columns: 2, columnsMobile: 1 },
+				SERVICES.filter((service) => service.href !== href).map(({ label, title, href: to }) => ({
+					...tile(label, title, to),
+					states: { hover: { backgroundColor: color("brand-yellow-light") } },
+				})), { attributes: [{ name: "data-profile-motion", value: "" }], style: { motion: rise } }),
+		]),
+	], { padding: "padding-section-medium", extra: { style: { backgroundColor: color("surface-muted") } } });

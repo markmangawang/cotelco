@@ -35,7 +35,8 @@ html {
 	-webkit-font-smoothing: antialiased;
 }
 
-.emvb-root h1 {
+/* Also the large line under a small H1, on the service pages. */
+.emvb-root :is(h1, h1 + *) {
 	text-wrap: balance;
 }
 
