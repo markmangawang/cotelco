@@ -1,7 +1,7 @@
 /**
- * COTELCO's residential rates for the month, shown on the homepage (At a glance) and /power-rates.
- * From its rate schedule and rate change chart on cotelco.com.ph (posted 3 and 21 December 2026).
- * A new month is typed in EmVB, on both pages: this file only rebuilds the design.
+ * COTELCO's residential rates for the month: the homepage (At a glance), /power-rates, the bill
+ * estimator and the menu. From its rate schedule and rate change chart on cotelco.com.ph (posted 3
+ * and 21 December 2026). A new month is typed in EmVB: this file only rebuilds the design.
  */
 export const RATES = {
 	month: "November 2026",

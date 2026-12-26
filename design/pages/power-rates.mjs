@@ -1,12 +1,12 @@
 /**
- * /power-rates: where ₱100 goes, then every charge on COTELCO's schedule.
+ * /power-rates: where ₱100 goes, a bill estimate, then every charge on COTELCO's schedule.
  * The figures are in content/rates.mjs. DRAFT: what each charge pays for is in our words.
  */
 import { CHARGES, RATES, SHARES, bill, peso } from "../content/rates.mjs";
 import { LINKS } from "../links.mjs";
 import { ARROW_DOWN, DOWNLOAD } from "../lib/icons.mjs";
 import { box, button, color, el, flex, grid, heading, layout, line, link, px, sp, text } from "../lib/nodes.mjs";
-import { column, otherServices, part, serviceHeader } from "../lib/service-page.mjs";
+import { column, estimate, otherServices, part, serviceHeader } from "../lib/service-page.mjs";
 
 /**
  * One part of the bill, as a bar out of ₱100. To change a bar: select it, then Style > Background >
@@ -42,10 +42,11 @@ export const powerRates = (ctx) => ({
 			lead: `About ₱${Math.round(SHARES[1][2])} stays with COTELCO to deliver it to you. The rest is the national grid, taxes and subsidies.`,
 			actions: [
 				button("See every charge", "#charges", "button", { iconSvg: ARROW_DOWN }),
-				button("Estimate your bill", LINKS.rates, "button is-tertiary"),
+				button("Estimate your bill", "#estimate", "button is-tertiary", { iconSvg: ARROW_DOWN }),
 			],
 		}),
 		part("Where ₱100 goes", [`Worked out for a home that used 200 kWh in ${RATES.month}, a bill of about ${peso(bill(200), 0)}.`], SHARES.map(share)),
+		estimate(ctx, "Your own bill", []),
 		part("Why it changes", [], [
 			grid("layout_grid", { columns: 2, columnsMobile: 1 }, [
 				flex("", [

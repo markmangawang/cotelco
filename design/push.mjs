@@ -32,6 +32,7 @@ import { GALLERY_PHOTOS, photoGallery } from "./pages/photo-gallery.mjs";
 import { powerInterruptions } from "./pages/power-interruptions.mjs";
 import { powerRates } from "./pages/power-rates.mjs";
 import { FONTS, siteStyles } from "./site-styles.mjs";
+import { billEstimator } from "./theme/bill-estimator.mjs";
 import { footer } from "./theme/footer.mjs";
 import { header, mobileMenu } from "./theme/header.mjs";
 import { advisoryRow, bidRow, newsCard } from "./theme/loop-items.mjs";
@@ -163,7 +164,7 @@ async function pushStyles() {
 	log("saved", `site styles (revision ${revision})`);
 }
 
-/** Theme parts first: pages and templates point at the loop items by id. */
+/** Theme parts first: pages and templates point at them by id. */
 async function pushDesign() {
 	const ctx = {
 		url: (name) => mediaUrl(media.get(name)),
@@ -176,7 +177,7 @@ async function pushDesign() {
 	};
 	const partIds = new Map();
 	const parts = [
-		newsCard, advisoryRow, bidRow, aboutPanel, consumerCarePanel, newsPanel, header, mobileMenu,
+		newsCard, advisoryRow, bidRow, billEstimator, aboutPanel, consumerCarePanel, newsPanel, header, mobileMenu,
 		footer, newsLanding, newsArchive, advisoryArchive, searchResults, newsArticle, notFound,
 	];
 	for (const build of parts) {

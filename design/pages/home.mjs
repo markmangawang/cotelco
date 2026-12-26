@@ -1,5 +1,5 @@
 import { NEWS_CATEGORIES } from "../content/posts.mjs";
-import { PER_KWH, RATES, bill, peso, signed } from "../content/rates.mjs";
+import { RATES, peso, signed } from "../content/rates.mjs";
 import { SERVICES } from "../content/services.mjs";
 import { LINKS } from "../links.mjs";
 import { ARROW_DOWN, ARROW_RIGHT, CIRCLE_DASH, SQUARE } from "../lib/icons.mjs";
@@ -332,40 +332,8 @@ const connection = (ctx) =>
 		], { editorLabel: "Connection steps" }),
 	], { extra: { htmlId: "new-connection", style: { backgroundColor: color("surface-muted") } } });
 
-/**
- * src/scripts/bill-estimate.ts adds a slider and a number box, and works the figures out from the
- * attributes. Without it, the box shows a 200 kWh month.
- */
-const HOME_KWH = 200;
-const hook = (name, value = "") => ({ name, value: String(value) });
-const estimator = () =>
-	flex("rates_content column-span-2", [
-		flex("", [
-			text("Estimate your bill for a month", "text-style-label text-color-secondary"),
-			text(`${HOME_KWH} kWh`, "text-style-label", { attributes: [hook("data-estimate-use")] }),
-		], { style: { flexDirection: "row", justifyContent: "space-between", gap: sp("05"), width: { value: 100, unit: "%" } } }),
-		text(`≈ ${peso(bill(HOME_KWH), 0)}`, "rates_figure", { attributes: [hook("data-estimate-total")] }),
-		// Our own sum from COTELCO's rates, not a COTELCO figure.
-		flex("", [
-			text(`${signed(RATES.change * HOME_KWH, 0)} from ${RATES.previous}.`, "text-color-secondary", { attributes: [hook("data-estimate-change")] }),
-			text("An estimate for homes, with VAT. Discounts and other charges are not in it.", "text-color-secondary"),
-		], { style: { flexDirection: "row", flexWrap: "wrap", gap: sp("02") } }),
-	], {
-		editorLabel: "Bill estimator (rates are in its attributes)",
-		attributes: [
-			hook("data-bill-estimate", HOME_KWH),
-			hook("data-rate", PER_KWH.toFixed(4)),
-			hook("data-monthly", RATES.monthly),
-			hook("data-change", RATES.change),
-			hook("data-previous", RATES.previous),
-		],
-		style: { ...pad("07", "06"), backgroundColor: color("surface") },
-		// The class goes back to one column on tablets, but this box still needs both.
-		devices: { tablet: { gridColumnSpan: 2 }, mobile: { gridColumnSpan: 1 } },
-	});
-
 const [[, generation], [, transmission]] = RATES.changes;
-const rates = () =>
+const rates = (ctx) =>
 	section("rates", [
 		flex("section-header_component", [
 			heading(2, "At a glance"),
@@ -376,7 +344,11 @@ const rates = () =>
 			stat("Rate for homes", peso(RATES.total), "per kilowatt-hour, from COTELCO’s rate schedule."),
 			stat(`Change from ${RATES.previous}`, signed(RATES.change),
 				`per kilowatt-hour. Generation: ${signed(generation)}. Transmission: ${signed(transmission)}.`),
-			estimator(),
+			el("part-ref", "column-span-2", { partId: ctx.part("bill-estimator") }, [], {
+				editorLabel: "Bill estimator",
+				// The class goes back to one column on tablets, but this box still needs both.
+				devices: { tablet: { gridColumnSpan: 2 }, mobile: { gridColumnSpan: 1 } },
+			}),
 		], { style: { marginTop: sp("07") } }),
 	], { extra: { htmlId: "rates" } });
 
@@ -441,5 +413,5 @@ const bids = (ctx) =>
 export const home = (ctx) => ({
 	title: "Home",
 	slug: "home",
-	layout: layout("home", [hero(ctx), services(ctx), connection(ctx), rates(), news(), bids(ctx)]),
+	layout: layout("home", [hero(ctx), services(ctx), connection(ctx), rates(ctx), news(), bids(ctx)]),
 });

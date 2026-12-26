@@ -56,6 +56,15 @@ export const cells = (columns, items) =>
 			}),
 		})), { style: { borderWidth: px(1), borderStyle: "solid", borderColor: color("border") } });
 
+/** The bill estimator (theme part `bill-estimator`) in a section of its own. */
+export const estimate = (ctx, title, notes) =>
+	part(title, notes, [
+		el("part-ref", "", { partId: ctx.part("bill-estimator") }, [], {
+			editorLabel: "Bill estimator",
+			style: { borderWidth: px(1), borderStyle: "solid", borderColor: color("border") },
+		}),
+	], { htmlId: "estimate" });
+
 export const bullets = (items) =>
 	el("list", "text-style-body-01", { items }, undefined, { style: { color: color("text-secondary") } });
 

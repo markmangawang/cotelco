@@ -1,7 +1,7 @@
 /**
- * Homepage, At a glance: a slider and a number box that estimate a month's bill. The rates are
- * attributes of the box in EmVB (`data-rate` and `data-change` per kWh, `data-monthly` fixed).
- * Without this script the box shows one example month.
+ * The bill estimator (EmVB theme part `bill-estimator`): a slider and a number box that estimate a
+ * month's bill. The rates are attributes of its box (`data-rate` and `data-change` per kWh,
+ * `data-monthly` fixed). Without this script the box shows one example month.
  */
 import { billFor, signedPeso, peso } from "../utils/bill";
 

@@ -5,7 +5,7 @@
 import { LINKS } from "../links.mjs";
 import { DOWNLOAD } from "../lib/icons.mjs";
 import { button, grid, layout, px, stat } from "../lib/nodes.mjs";
-import { bullets, cells, otherServices, part, serviceHeader } from "../lib/service-page.mjs";
+import { bullets, cells, estimate, otherServices, part, serviceHeader } from "../lib/service-page.mjs";
 
 const TIPS = [
 	["Cooling", [
@@ -53,7 +53,6 @@ export const energyTips = (ctx) => ({
 		part("Around the house", [], [cells(3, TIPS.map(([title, tips]) => [title, bullets(tips)]))]),
 		part("What an appliance uses", [
 			"Multiply its watts by the hours you use it, then divide by 1,000. The watts are on its label.",
-			button("Estimate your bill", LINKS.rates, "button is-tertiary"),
 		], [
 			grid("tile_grid", { columns: 3, columnsTablet: 1 }, [
 				stat("An air conditioner", "769 W", "on for 4 hours a day."),
@@ -61,6 +60,7 @@ export const energyTips = (ctx) => ({
 				stat("In 30 days", "92 kWh", "3.076 × 30"),
 			], { style: { borderWidth: px(1), borderStyle: "solid", borderColor: { var: "border" } } }),
 		]),
+		estimate(ctx, "What it costs", ["For one appliance, or for everything in your home."]),
 		otherServices(LINKS.energyTips),
 	]),
 });
