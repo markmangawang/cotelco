@@ -3,25 +3,57 @@ import { PER_KWH, RATES, bill, peso, signed } from "../content/rates.mjs";
 import { SERVICES } from "../content/services.mjs";
 import { LINKS } from "../links.mjs";
 import { ARROW_DOWN, ARROW_RIGHT, CIRCLE_DASH, SQUARE } from "../lib/icons.mjs";
-import { LINE_ART } from "../lib/line-art.mjs";
 import {
-	art, box, button, color, el, flex, fromPost, grid, heading, icon, layout, line, link, px, rem, section, sp, split,
-	stat, text,
+	art, box, button, color, el, facts, flex, fromPost, grid, heading, icon, layout, line, link, px, rem, section, sp,
+	split, stat, text,
 } from "../lib/nodes.mjs";
 
-/** Drawing | short name for the progress list | Filipino | English */
+/**
+ * Photo and its number of layers (design/media/step-photo-<photo>-<n>.webp) | short name for the
+ * progress list | Filipino | English | facts from COTELCO's new connection page (January 2020).
+ */
 const CONNECTION_STEPS = [
-	["seminar", "Attend the seminar", "Pagdalo sa Pre-membership Education Seminar o PMES", "PMES attendance"],
-	["electrician", "Hire an electrician", "Pagkuha ng elektrisyan", "Hiring of electrician"],
-	["estimate", "Estimate the wiring", "Pagtantiya sa mga materyales para sa “house wiring”", "House wiring estimate by an accredited electrician"],
-	["materials", "Buy the materials", "Pagbili sa mga materyales", "Material purchase"],
-	["installation", "Install the wiring", "Paglagay ng mga nabiling materyales", "Installation"],
-	["documents", "Submit first papers", "Paunang pagpasa ng mga dokumentong kakailanganin sa pagsisiyasat ng COTELCO inspectors", "Submission of initial requirements for inspection"],
-	["inspection", "Have it inspected", "Pagsisiyasat ng mga COTELCO inspectors", "Inspection by COTELCO inspectors"],
-	["final", "Submit final papers", "Pinal na pagpasa ng mga dokumentong kakailanganin sakaling makapasa sa pagsisiyasat", "Final submission of documentary requirements"],
-	["payment", "Pay the fees", "Pagbayad", "Payment"],
-	["meter", "Get wire and meter", "Pagkuha ng service drop wire at kWh meter", "Withdrawal of service drop wire and kWh meter"],
-	["connected", "Get connected", "Pagpapailaw", "Connection and energization"],
+	["seminar", 3, "Attend the seminar", "Pagdalo sa Pre-membership Education Seminar o PMES", "PMES attendance", [
+		["When", "Wednesdays and Fridays, 9:00 to 11:00 am"],
+		["Where", "Manubuan, Matalam"],
+		["Bring", "A pen"],
+	]],
+	["electrician", 2, "Hire an electrician", "Pagkuha ng elektrisyan", "Hiring of electrician", [
+		["Choose", "An accredited electrician"],
+		["Paper", "Electrician Association Clearance"],
+	]],
+	["estimate", 2, "Estimate the wiring", "Pagtantiya sa mga materyales para sa “house wiring”", "House wiring estimate by an accredited electrician", [
+		["Over 80 m", "From our pole to your house, the meter needs its own steel pole"],
+		["Farthest", "1,000 m from our pole"],
+	]],
+	["materials", 2, "Buy the materials", "Pagbili sa mga materyales", "Material purchase", [
+		["Wire", "Size #8, color coded: the live wire is black"],
+		["Support", "An angle bar or flat bar"],
+	]],
+	["installation", 2, "Install the wiring", "Paglagay ng mga nabiling materyales", "Installation", [
+		["Entrance", "10 ft above the ground"],
+		["Meter", "6 ft above the ground"],
+	]],
+	["documents", 2, "Submit first papers", "Paunang pagpasa ng mga dokumentong kakailanganin sa pagsisiyasat ng COTELCO inspectors", "Submission of initial requirements for inspection", [
+		["Papers", "Nine in all, with your permits and your barangay or BAPA clearance"],
+	]],
+	["inspection", 3, "Have it inspected", "Pagsisiyasat ng mga COTELCO inspectors", "Inspection by COTELCO inspectors", [
+		["When", "Every day in 11 of our 12 towns"],
+		["Banisilan", "Not on the schedule: call our hotline to ask"],
+	]],
+	["final", 2, "Submit final papers", "Pinal na pagpasa ng mga dokumentong kakailanganin sakaling makapasa sa pagsisiyasat", "Final submission of documentary requirements", [
+		["From us", "Final Inspection Report and Area Clearance"],
+	]],
+	["payment", 2, "Pay the fees", "Pagbayad", "Payment", [
+		["Home", "₱617.00, of which ₱500.00 is a bill deposit"],
+		["Business", "₱1,653.00, also for public buildings"],
+	]],
+	["meter", 3, "Get wire and meter", "Pagkuha ng service drop wire at kWh meter", "Withdrawal of service drop wire and kWh meter", [
+		["Meter", "Free for homes. Others paid ₱1,200.00 for it with the fees"],
+	]],
+	["connected", 2, "Get connected", "Pagpapailaw", "Connection and energization", [
+		["COTELCO", "Connects your line and switches it on"],
+	]],
 ];
 
 // ---------- Sticky list beside rows (News & Events) ----------
@@ -190,7 +222,7 @@ const services = (ctx) =>
 const pad = (y, x) => ({ paddingTop: sp(y), paddingBottom: sp(y), paddingLeft: sp(x), paddingRight: sp(x) });
 
 /** Carbon's vertical progress indicator; a row of icons on tablets and phones. */
-const stepLink = ([, name], i) =>
+const stepLink = ([, , name], i) =>
 	flex("", [
 		el("svg", "", { markup: CIRCLE_DASH, decorative: true, size: 16 }),
 		// On tablets and phones only screen readers get the name, so the link still has one.
@@ -219,37 +251,40 @@ const stepLink = ([, name], i) =>
 		},
 	});
 
-const stepCard = ([drawing, name, filipino, english], i) =>
-	grid("", { columns: 2, columnsTablet: 1 }, [
+/** Each step's photo, cut into layers, back to front (design/tools/step-photos). */
+const stepLayers = (photo, layers) =>
+	Array.from({ length: layers }, (_, i) => `step-photo-${photo}-${i + 1}.webp`);
+export const STEP_PHOTOS = CONNECTION_STEPS.flatMap(([photo, layers]) => stepLayers(photo, layers));
+
+const stepCard = (ctx) => ([photo, layers, name, filipino, english, details], i) =>
+	grid("", { columns: 2, columnTracks: ["2fr", "3fr"], columnTracksTablet: ["1fr", "1fr"], columnTracksMobile: ["1fr"] }, [
 		flex("", [
-			text(`Step ${i + 1} of ${CONNECTION_STEPS.length}`, "text-style-label text-color-secondary"),
 			flex("", [
-				heading(3, filipino, "text-style-lead"),
-				text(english, "text-color-secondary"),
-			], { style: { flexDirection: "column", gap: sp("05") } }),
+				text(`Step ${i + 1} of ${CONNECTION_STEPS.length}`, "text-style-label text-color-secondary"),
+				heading(3, filipino, "text-style-lead", { devices: { mobile: { fontSize: px(18) } } }),
+				text(english, "text-color-secondary", { devices: { mobile: { fontSize: px(14) } } }),
+			], { style: { flexDirection: "column", gap: sp("05") }, devices: { mobile: { gap: sp("03") } } }),
+			facts(details),
 		], {
 			style: {
 				flexDirection: "column",
 				justifyContent: "space-between",
-				gap: sp("05"),
+				gap: sp("06"),
 				minWidth: px(0),
-				...pad("08", "08"),
+				...pad("07", "07"),
 			},
-			devices: { tablet: { justifyContent: "flex-start", ...pad("06", "06") }, mobile: pad("05", "05") },
+			devices: { tablet: pad("06", "06"), mobile: { gap: sp("04"), ...pad("05", "05"), paddingBottom: sp("02") } },
 		}),
-		// To change a drawing: select the SVG in this box, then Content > Markup.
-		flex("", [el("svg", "", { markup: LINE_ART[drawing], decorative: true, size: 600 })], {
-			editorLabel: `Drawing: ${name}`,
-			style: {
-				alignItems: "center",
-				justifyContent: "center",
-				minWidth: px(0),
-				minHeight: px(0),
-				...pad("05", "05"),
-				backgroundColor: color("surface-muted"),
-				color: color("text-primary"),
-			},
-			devices: { tablet: { order: -1 } },
+		// To change the photo: replace the Images in this box, the background first. site.css stacks
+		// them and moves each at its own pace as the step scrolls.
+		box("", stepLayers(photo, layers).map((file) =>
+			el("image", "", { ...ctx.image(file, ""), decorative: true }, undefined, {
+				style: { width: { value: 100, unit: "%" }, height: { value: 100, unit: "%" }, objectFit: "cover" },
+			})), {
+			editorLabel: `Photo: ${name}`,
+			attributes: [{ name: "data-step-layers", value: "" }],
+			style: { minWidth: px(0), minHeight: px(0), overflow: "hidden", backgroundColor: color("surface-muted") },
+			devices: { mobile: { order: -1 } },
 		}),
 	], {
 		htmlId: `connection-step-${i + 1}`,
@@ -264,7 +299,7 @@ const stepCard = ([drawing, name, filipino, english], i) =>
 	});
 
 /** In the editor the cards are stacked; src/scripts/connection-steps.ts pins them on the site. */
-const connection = () =>
+const connection = (ctx) =>
 	section("connection", [
 		flex("", [
 			flex("section-header_component", [
@@ -291,7 +326,7 @@ const connection = () =>
 					style: { flexDirection: "column", minWidth: px(0) },
 					devices: { tablet: { flexDirection: "row" } },
 				}),
-				box("", CONNECTION_STEPS.map(stepCard), { editorLabel: "Step cards", style: { minWidth: px(0) } }),
+				box("", CONNECTION_STEPS.map(stepCard(ctx)), { editorLabel: "Step cards", style: { minWidth: px(0) } }),
 			], { editorLabel: "Pinned area", style: { gap: sp("07") }, devices: { tablet: { gap: sp("05") } } }),
 		], { editorLabel: "Connection steps" }),
 	], { extra: { htmlId: "new-connection", style: { backgroundColor: color("surface-muted") } } });
@@ -408,5 +443,5 @@ const bids = (ctx) =>
 export const home = (ctx) => ({
 	title: "Home",
 	slug: "home",
-	layout: layout("home", [hero(ctx), services(ctx), connection(), rates(), news(), bids(ctx)]),
+	layout: layout("home", [hero(ctx), services(ctx), connection(ctx), rates(), news(), bids(ctx)]),
 });

@@ -534,9 +534,16 @@ html {
 
 /* Steps to a new connection. The cards are laid out in EmVB, one below the other.
    src/scripts/connection-steps.ts adds .is-pinned: one card at a time while the page scrolls. */
-.emvb-k-steps-component svg {
-	max-width: 100%;
-	height: auto;
+
+/* Each step's photo: its layers (Images in EmVB, background first) on top of one another. In the
+   editor too, where the Layers tab picks one. */
+.emvb-root [data-step-layers] {
+	display: grid;
+	grid-template-rows: minmax(0, 1fr);
+}
+
+.emvb-root [data-step-layers] > * {
+	grid-area: 1 / 1;
 }
 
 .emvb-k-steps-component nav {
@@ -635,49 +642,63 @@ html {
 		opacity: 1;
 	}
 
-	/* The drawing fits its box whatever the box's shape. */
-	.emvb-root .is-pinned nav + * :is(svg, :has(> svg)) {
-		width: 100%;
-		height: 100%;
-	}
-
-	/* Its lines draw themselves, then the fills cover what is behind. */
-	.is-pinned .is-open path {
-		animation: step-fill 400ms 350ms backwards;
-	}
-
-	.is-pinned .is-open [pathLength] {
-		animation: step-draw 900ms cubic-bezier(0.4, 0.14, 0.3, 1), step-fill 400ms 350ms backwards;
-	}
-
-	@keyframes step-draw {
-		from {
-			stroke-dasharray: 1;
-			stroke-dashoffset: 1;
-		}
-
-		to {
-			stroke-dasharray: 1;
-			stroke-dashoffset: 0;
-		}
-	}
-
-	@keyframes step-fill {
-		from {
-			fill-opacity: 0;
-		}
-	}
-
 	@media (max-width: 1024px) {
 		.emvb-root .is-pinned > :first-child {
 			grid-template-rows: auto minmax(0, 1fr);
 		}
+	}
 
-		/* The drawing takes what the text leaves. */
+	@media (max-width: 767px) {
+		.emvb-root .emvb-k-steps-component.is-pinned {
+			--pin-height: min(100svh - var(--nav-full-height, 5rem) - 1.5rem, 40rem);
+		}
+
+		/* The photo takes what the text leaves. */
 		.emvb-root .is-pinned nav + * > * {
 			grid-template-rows: minmax(0, 1fr) auto;
 		}
 	}
+
+	/* The photos cover their box at their own shape, so a percentage is a place in the photo. */
+	.is-pinned [data-step-layers] {
+		container-type: size;
+		place-items: center;
+	}
+
+	.emvb-root .is-pinned [data-step-layers] > * {
+		width: max(100cqw, 100cqh * 7 / 6);
+		height: auto;
+		max-width: none;
+		aspect-ratio: 7 / 6;
+	}
+
+	/* The next step fades in over the last one, which stays until it is covered. */
+	.emvb-root .emvb-k-steps-component.is-pinned nav + * > :not(.is-open) {
+		transition: opacity 0s 240ms;
+	}
+}
+
+/* Depth: as a step scrolls (--step, 0 to 1 on its card, from connection-steps.ts) the background
+   moves away (--away) while each cut-out grows from the middle of what it shows (--x, --y, also from
+   the script), so it always covers its gap in the background. With a mouse the layers slide past
+   each other a little (--lean-x, --lean-y). */
+.is-pinned [data-step-layers] > * {
+	--away: calc(1.14 - var(--step, 0) * 0.08);
+	--near: 0;
+	transform-origin: var(--x, 50%) var(--y, 50%);
+	scale: calc(var(--away) * (1 + var(--step, 0) * var(--near) * 0.16));
+	translate:
+		calc((var(--away) - 1) * (var(--x, 50%) - 50%) + var(--lean-x, 0) * (0.6% - var(--near) * 1.6%))
+		calc((var(--away) - 1) * (var(--y, 50%) - 50%) + var(--lean-y, 0) * (0.4% - var(--near) * 1%) - var(--step, 0) * var(--near) * 2%);
+	transition: scale 160ms linear, translate 160ms linear;
+}
+
+.is-pinned [data-step-layers] > :nth-child(n + 2) {
+	--near: 0.5;
+}
+
+.is-pinned [data-step-layers] > :nth-child(n + 2):last-child {
+	--near: 1;
 }
 
 /* Company profile, Principles: pointing at one row dims the others, as on chesapeakeplywood.com/about.
@@ -2748,6 +2769,11 @@ main [data-hymn-player]:fullscreen video {
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.is-pinned [data-step-layers] > * {
+		scale: none !important;
+		translate: none !important;
+	}
+
 	.emvb-root {
 		--ease: 0s;
 		--ease-nav: 0s;

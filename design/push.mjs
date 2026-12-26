@@ -24,7 +24,7 @@ import { companyProfile } from "./pages/company-profile.mjs";
 import { cotelcoHymn } from "./pages/cotelco-hymn.mjs";
 import { energyTips } from "./pages/energy-tips.mjs";
 import { generalManagerCorner } from "./pages/general-manager-corner.mjs";
-import { home } from "./pages/home.mjs";
+import { STEP_PHOTOS, home } from "./pages/home.mjs";
 import { STAFF_PHOTOS, managementStaff } from "./pages/management-staff.mjs";
 import { newConnection } from "./pages/new-connection.mjs";
 import { payYourBill } from "./pages/pay-your-bill.mjs";
@@ -97,6 +97,7 @@ async function pushMedia() {
 		"cotelco-hymn-720.mp4",
 		"cotelco-hymn-poster.jpg",
 		"gm-portrait.jpg",
+		...STEP_PHOTOS,
 		...SERVICE_PHOTOS,
 		...STAFF_PHOTOS,
 		...BOARD_PHOTOS,
