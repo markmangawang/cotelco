@@ -27,6 +27,7 @@ import { home } from "./pages/home.mjs";
 import { STAFF_PHOTOS, managementStaff } from "./pages/management-staff.mjs";
 import { payYourBill } from "./pages/pay-your-bill.mjs";
 import { GALLERY_PHOTOS, photoGallery } from "./pages/photo-gallery.mjs";
+import { powerRates } from "./pages/power-rates.mjs";
 import { FONTS, siteStyles } from "./site-styles.mjs";
 import { footer } from "./theme/footer.mjs";
 import { header, mobileMenu } from "./theme/header.mjs";
@@ -185,7 +186,7 @@ async function pushDesign() {
 	}
 	const pages = [
 		home, companyProfile, cotelcoHymn, generalManagerCorner, managementStaff, boardOfDirectors, photoGallery,
-		payYourBill,
+		payYourBill, powerRates,
 	];
 	for (const build of pages) {
 		const { slug, ...data } = build(ctx);

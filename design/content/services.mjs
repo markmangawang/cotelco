@@ -11,5 +11,12 @@ export const SERVICES = [
 		photo: "service-pay.webp",
 		href: LINKS.payBill,
 	},
+	{
+		label: "Rates",
+		title: "Understand your bill",
+		detail: "What each peso pays for, at this month’s rates.",
+		photo: "service-bill.webp",
+		href: LINKS.powerRates,
+	},
 ];
 export const SERVICE_PHOTOS = SERVICES.map(({ photo }) => photo);

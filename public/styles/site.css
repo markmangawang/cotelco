@@ -1465,6 +1465,23 @@ main [data-reel].is-rolling .reel-strip {
 	font-size: var(--emvb-fs-body-01);
 	line-height: 1.28572;
 	letter-spacing: 0.16px;
+	/* EmVB lets a narrow column break a number in the middle. */
+	overflow-wrap: break-word;
+}
+
+/* A table with many columns scrolls sideways on phones, and its first column stays. */
+@media (max-width: 767px) {
+	.emvb-root [data-wide-table] table {
+		width: 46rem;
+	}
+
+	.emvb-root [data-wide-table] :is(th, td):first-child {
+		position: sticky;
+		left: -1px;
+		z-index: 1;
+		width: 9rem;
+		box-shadow: inset -1px 0 var(--emvb-c-border);
+	}
 }
 
 .emvb-root .emvb-data-table th {
