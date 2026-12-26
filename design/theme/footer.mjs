@@ -32,9 +32,10 @@ export const footer = () => ({
 							]),
 							column("Consumer care", [
 								["Apply for a new connection", LINKS.newConnection],
+								["Pay your bill", LINKS.payBill],
 								["Power rates", LINKS.powerRates],
-								["Know your bill", LINKS.knowYourBill],
-								["Where to pay", LINKS.services],
+								["Power interruptions", LINKS.interruptions],
+								["Energy tips", LINKS.energyTips],
 								["FAQs", LINKS.faqs],
 							]),
 							column("Updates", [

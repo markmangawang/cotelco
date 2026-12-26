@@ -7,6 +7,7 @@ import {
 } from "../lib/icons.mjs";
 import { box, el, flex, fromPost, grid, icon, layout, link, text } from "../lib/nodes.mjs";
 import { NEWS_FILTER } from "../content/posts.mjs";
+import { RATES as RATE_SCHEDULE } from "../content/rates.mjs";
 import { LINKS } from "../links.mjs";
 
 const panel = (slug, title, links, feature) => ({
@@ -80,19 +81,19 @@ const download = (title, detail, href, markup) =>
 export const consumerCarePanel = () =>
 	panel("menu-consumer-care", "Menu panel: Consumer care", [
 		group("Electric service", [
-			item(PLUG, "New connection", "The 11 steps to get connected", LINKS.newConnection),
-			item(RATES, "Power rates", "Rate schedules, month by month", LINKS.powerRates),
-			item(BILL, "Know your bill", "What each charge on it means", LINKS.knowYourBill),
+			item(PLUG, "New Connection", "The 11 steps, the papers and the fees", LINKS.newConnection),
+			item(BILL, "Pay Your Bill", "Offices near you, with maps", LINKS.payBill),
+			item(RATES, "Power Rates", "What each charge on your bill pays for", LINKS.powerRates),
 		]),
 		group("Help", [
-			item(IDEA, "Energy tips", "Ways to use less power at home", LINKS.energyTips),
+			item(POWER, "Power Interruptions", "Who to call, and which feeder you are on", LINKS.interruptions),
+			item(IDEA, "Energy Tips", "Ways to use less power at home", LINKS.energyTips),
 			item(HELP, "FAQs", "System loss and other common questions", LINKS.faqs),
 		]),
 	], flex("mega-menu_feature", [
 		text("Downloads", "heading-style-03"),
+		download("Power rate schedule", `${RATE_SCHEDULE.month}, PDF`, RATE_SCHEDULE.schedule, DOWNLOAD),
 		download("Household energy saving tips", "PDF, 659 KB", LINKS.energyTipsPdf, DOWNLOAD),
-		download("Power rate schedule", "October 2026", LINKS.rateSchedule, ARROW_RIGHT),
-		link("All downloads", LINKS.downloads, "text-style-link-inverse"),
 	], colors("surface-night", "text-inverse")));
 
 export const newsPanel = () =>
