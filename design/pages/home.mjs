@@ -1,10 +1,11 @@
 import { NEWS_CATEGORIES } from "../content/posts.mjs";
-import { CONTACT, LINKS } from "../links.mjs";
-import { ARROW_DOWN, CIRCLE_DASH, SQUARE } from "../lib/icons.mjs";
+import { SERVICES } from "../content/services.mjs";
+import { LINKS } from "../links.mjs";
+import { ARROW_DOWN, ARROW_RIGHT, CIRCLE_DASH, SQUARE } from "../lib/icons.mjs";
 import { LINE_ART } from "../lib/line-art.mjs";
 import {
-	art, box, button, color, el, flex, fromPost, grid, heading, layout, line, link, px, rem, section, sp, split, text,
-	tile,
+	art, box, button, color, el, flex, fromPost, grid, heading, icon, layout, line, link, px, rem, section, sp, split,
+	text,
 } from "../lib/nodes.mjs";
 
 /** Drawing | short name for the progress list | Filipino | English */
@@ -20,85 +21,6 @@ const CONNECTION_STEPS = [
 	["payment", "Pay the fees", "Pagbayad", "Payment"],
 	["meter", "Get wire and meter", "Pagkuha ng service drop wire at kWh meter", "Withdrawal of service drop wire and kWh meter"],
 	["connected", "Get connected", "Pagpapailaw", "Connection and energization"],
-];
-
-/** Area | collection office | sub-offices */
-const OFFICES = [
-	"Main|Matalam (main)|–",
-	"Area 1|Kabacan|Carmen, Banisilan",
-	"Area 2|Mlang|Tulunan",
-	"Area 3|Kidapawan|Makilala, Magpet",
-	"Area 4|Antipas|Roxas, Arakan",
-];
-
-/**
- * One panel per office; `office` is its name in the table. `map` is what Google Maps looks for, or a
- * place. COTELCO publishes an address and numbers for the main office only: the others come from
- * Google Maps and OpenStreetMap (Kidapawan). Google has two COTELCO places in Antipas: the map shows
- * both. Where it has no office, or only a substation, the map shows the town.
- */
-const HOTLINE = ["Hotline, 24/7", CONTACT.mobile];
-const town = (office, name = office) => ({
-	office,
-	name: `${name} sub-office`,
-	address: `${name}, Cotabato`,
-	note: "The map shows the town. Call the hotline for directions to the office.",
-	map: { address: `${name}, Cotabato`, zoom: 14 },
-});
-const OFFICE_PANELS = [
-	{
-		office: "Matalam (main)",
-		name: "Matalam main office",
-		address: CONTACT.address,
-		contacts: [HOTLINE, ["Telephone", CONTACT.landline], ["Telephone", CONTACT.landline2], ["Email", CONTACT.email]],
-		map: { address: "COTELCO Main Office, Matalam, Cotabato" },
-	},
-	{
-		office: "Kabacan",
-		name: "Kabacan collection office",
-		address: "Davao–Cotabato Road, Kabacan, Cotabato",
-		map: { address: "COTELCO Kabacan Area Office" },
-	},
-	town("Carmen"),
-	{
-		office: "Banisilan",
-		name: "Banisilan sub-office",
-		address: "Poblacion, Banisilan, Cotabato",
-		map: { address: "COTELCO Banisilan, Cotabato" },
-	},
-	{
-		office: "Mlang",
-		name: "Mlang collection office",
-		address: "National Highway, Mlang, Cotabato",
-		map: { address: "COTELCO Mlang, Cotabato" },
-	},
-	town("Tulunan"),
-	{
-		office: "Kidapawan",
-		name: "Kidapawan collection office",
-		address: "Labastida Street, Kidapawan City, Cotabato",
-		map: { address: "COTELCO Kidapawan", lat: 7.0105377, lng: 125.0894132, zoom: 17 },
-	},
-	town("Makilala"),
-	{
-		office: "Magpet",
-		name: "Magpet sub-office",
-		address: "Magpet, Cotabato",
-		map: { address: "COTELCO Magpet, Cotabato" },
-	},
-	{
-		office: "Antipas",
-		name: "Antipas collection office",
-		address: "Antipas, Cotabato",
-		map: { address: "COTELCO Antipas, Cotabato" },
-	},
-	{
-		office: "Roxas",
-		name: "President Roxas sub-office",
-		address: "Poblacion, President Roxas, Cotabato",
-		map: { address: "COTELCO President Roxas, Cotabato" },
-	},
-	town("Arakan"),
 ];
 
 // ---------- Sticky list beside rows (News & Events) ----------
@@ -203,8 +125,8 @@ const hero = (ctx) =>
 							heading(1, "Making tomorrow brighter for you today", "hero_heading"),
 							text("COTELCO brings electricity to homes, farms and businesses across Cotabato province.", "text-style-lead"),
 							flex("button-group", [
-								button("Apply for a connection", LINKS.newConnection),
-								button("Find a payment office", LINKS.services, "button is-tertiary", { iconSvg: ARROW_DOWN }),
+								button("See our services", LINKS.services, "button", { iconSvg: ARROW_DOWN }),
+								button("About COTELCO", LINKS.companyProfile, "button is-tertiary"),
 							]),
 						]),
 						flex("hero_footer", [
@@ -212,13 +134,9 @@ const hero = (ctx) =>
 							button("Pause video", undefined, "hero_video-toggle", {}, {
 								htmlId: "hero-video-toggle",
 								attributes: [{ name: "data-video-toggle", value: "" }],
+								// Turned off in EmVB: clear Advanced > Hide on to bring it back.
+								hiddenOn: ["desktop", "laptop", "tablet", "mobile"],
 							}),
-							grid("tile_grid", { columns: 4, columnsTablet: 2, columnsMobile: 1 }, [
-								tile("Service hotline, 24/7", CONTACT.mobile.label, CONTACT.mobile.href),
-								tile("October 2026 rate change", "+₱0.2933 per kWh", LINKS.rates, ARROW_DOWN),
-								tile("Power interruptions", "See advisories", LINKS.advisories),
-								tile("Main office, Matalam", "Contact us", LINKS.contact),
-							]),
 						]),
 					]),
 				]),
@@ -233,6 +151,40 @@ const hero = (ctx) =>
 			},
 		},
 	);
+
+/** A photo card. The whole card is the link. */
+const serviceCard = (ctx) => ({ title, detail, photo, href }) =>
+	el("flexbox", "news_card", { href }, [
+		box("news_card-media", [
+			el("image", "news_card-image", { ...ctx.image(photo, ""), decorative: true }),
+		], { style: { aspectRatio: "4/5" } }),
+		flex("news_card-content", [
+			flex("", [heading(3, title, "news_card-title"), icon(ARROW_RIGHT, "", { style: { flexShrink: 0, marginTop: px(6) } })], {
+				style: { flexDirection: "row", flexWrap: "nowrap", justifyContent: "space-between", alignItems: "flex-start", gap: sp("03") },
+			}),
+			// The title says enough where the cards are narrow.
+			text(detail, "text-style-body-01 text-color-secondary", { hiddenOn: ["mobile"] }),
+		], { devices: { mobile: { paddingTop: sp("04"), paddingBottom: sp("04"), paddingLeft: sp("04"), paddingRight: sp("04") } } }),
+	], {
+		editorLabel: `Service: ${title}`,
+		style: { color: color("text-primary"), textDecoration: "none" },
+		states: { hover: { backgroundColor: color("brand-yellow-light") } },
+	});
+
+const services = (ctx) =>
+	section("services", [
+		flex("section-header_component", [
+			heading(2, "How can we help today?"),
+			text("Pick a service to see how it works."),
+		]),
+		grid("news_list", { columns: 4, columnsTablet: 4, columnsMobile: 2 }, SERVICES.filter(({ card }) => card).map(serviceCard(ctx)), {
+			editorLabel: "Services",
+			// The company profile's hover: site.css moves the photo closer.
+			attributes: [{ name: "data-profile-motion", value: "" }],
+			style: { marginTop: sp("07") },
+			devices: { tablet: { gap: sp("05") }, mobile: { gap: sp("03") } },
+		}),
+	], { extra: { htmlId: "services" } });
 
 const pad = (y, x) => ({ paddingTop: sp(y), paddingBottom: sp(y), paddingLeft: sp(x), paddingRight: sp(x) });
 
@@ -271,7 +223,7 @@ const stepCard = ([drawing, name, filipino, english], i) =>
 		flex("", [
 			text(`Step ${i + 1} of ${CONNECTION_STEPS.length}`, "text-style-label text-color-secondary"),
 			flex("", [
-				heading(4, filipino, "text-style-lead"),
+				heading(3, filipino, "text-style-lead"),
 				text(english, "text-color-secondary"),
 			], { style: { flexDirection: "column", gap: sp("05") } }),
 		], {
@@ -311,111 +263,37 @@ const stepCard = ([drawing, name, filipino, english], i) =>
 	});
 
 /** In the editor the cards are stacked; src/scripts/connection-steps.ts pins them on the site. */
-const connectionSteps = () => [
-	flex("", [
-		areaHeading("Apply for a new connection", "Mga hakbangin tungo sa pagpapakabit ng kuryente"),
-		button("See the full requirements", LINKS.newConnection, "button is-tertiary"),
-	], {
-		htmlId: "new-connection",
-		editorLabel: "Connection steps: heading",
-		style: {
-			flexDirection: "row",
-			flexWrap: "wrap",
-			justifyContent: "space-between",
-			alignItems: "flex-end",
-			gap: sp("06"),
-			...areaTop,
-			marginBottom: sp("07"),
-		},
-	}),
-	box("steps_component", [
-		grid("", { columns: 2, columnTracks: ["17rem", "1fr"], columnTracksTablet: ["1fr"] }, [
-			el("container", "", { tag: "nav" }, CONNECTION_STEPS.map(stepLink), {
-				editorLabel: "Progress indicator",
-				attributes: [{ name: "aria-label", value: "Steps to a new connection" }],
-				style: { display: "flex", flexDirection: "column", minWidth: px(0) },
-				devices: { tablet: { flexDirection: "row" } },
-			}),
-			box("", CONNECTION_STEPS.map(stepCard), { editorLabel: "Step cards", style: { minWidth: px(0) } }),
-		], { editorLabel: "Pinned area", style: { gap: sp("07") }, devices: { tablet: { gap: sp("05") } } }),
-	], { editorLabel: "Connection steps" }),
-];
-
-/** The line and space above each area of Service information. */
-const areaTop = { ...line("Top"), marginTop: sp("10"), paddingTop: sp("07") };
-
-const areaHeading = (title, detail) =>
-	flex("", [
-		heading(3, title, "text-style-lead"),
-		text(detail, "text-color-secondary"),
-	], { style: { flexDirection: "column", gap: sp("03") } });
-
-/** Heading in the first 4 columns, content in the other 12. */
-const serviceArea = (slug, title, detail, content) =>
-	grid("", { columns: 4, columnsTablet: 1 }, [
-		areaHeading(title, detail),
-		flex("column-span-3", content, {
-			style: { flexDirection: "column", alignItems: "flex-start", gap: sp("06") },
-		}),
-	], {
-		htmlId: `service-${slug}`,
-		editorLabel: `Service: ${title}`,
-		style: { gap: sp("07"), ...areaTop },
-		devices: { tablet: { gap: sp("06") } },
-	});
-
-const officePanel = ({ office, name, address, note, contacts = [HOTLINE], map }) =>
-	grid("", { columns: 3, columnsTablet: 1 }, [
+const connection = () =>
+	section("connection", [
 		flex("", [
-			flex("", [
-				heading(4, name, "heading-style-03"),
-				text(address, "text-color-secondary"),
-			], { style: { flexDirection: "column", gap: sp("03") } }),
-			...contacts.map(([label, { label: value, href }]) =>
-				flex("", [
-					text(label, "text-style-label text-color-secondary"),
-					link(value, href, "text-style-link"),
-				], { style: { flexDirection: "column", alignItems: "flex-start", gap: sp("02") } })),
-			note && text(note, "text-style-label text-color-secondary"),
-		], { style: { flexDirection: "column", gap: sp("05"), minWidth: px(0) } }),
-		box("column-span-2", [
-			el("map", "", { provider: "google", zoom: 16, embed: true, height: 360, linkText: "Open in Google Maps", ...map }),
-		]),
-	], {
-		editorLabel: `Office: ${name}`,
-		attributes: [{ name: "data-office", value: office }],
-		style: { gap: sp("06"), ...pad("06", "05") },
-	});
-
-/** src/scripts/office-maps.ts shows each panel under its row of the table. */
-export const officePanels = () =>
-	box("", OFFICE_PANELS.map(officePanel), {
-		editorLabel: "Office panels",
-		attributes: [{ name: "data-office-panels", value: "" }],
-		style: { width: { value: 100, unit: "%" } },
-	});
-
-export const OFFICES_INTRO = "Collection offices and sub-offices. Select an office for its map and contact details.";
-
-export const services = () =>
-	section("services", [
-		heading(2, "Service information"),
-		serviceArea("bill", "Know your bill", "What each line on your bill means", [
-			text("The bill guide explains the charges on your statement. The power rates page shows the current price per kilowatt-hour."),
-			flex("", [
-				button("Read the bill guide", LINKS.knowYourBill),
-				button("See power rates", LINKS.powerRates, "button is-tertiary"),
-			], { style: { flexDirection: "row", flexWrap: "wrap", gap: px(16) } }),
-		]),
-		serviceArea("pay", "Pay at an office", OFFICES_INTRO, [
-			el("data-table", "offices_table", {
-				columns: ["Area", "Collection office", "Sub-offices"],
-				rows: OFFICES,
-			}),
-			officePanels(),
-		]),
-		...connectionSteps(),
-	], { extra: { htmlId: "services" } });
+			flex("section-header_component", [
+				heading(2, "Apply for a new connection"),
+				text("Mga hakbangin tungo sa pagpapakabit ng kuryente", "text-color-secondary"),
+			]),
+			button("Papers, fees and standards", LINKS.newConnection, "button is-tertiary"),
+		], {
+			editorLabel: "Connection steps: heading",
+			style: {
+				flexDirection: "row",
+				flexWrap: "wrap",
+				justifyContent: "space-between",
+				alignItems: "flex-end",
+				gap: sp("06"),
+				marginBottom: sp("07"),
+			},
+		}),
+		box("steps_component", [
+			grid("", { columns: 2, columnTracks: ["17rem", "1fr"], columnTracksTablet: ["1fr"] }, [
+				el("container", "", { tag: "nav" }, CONNECTION_STEPS.map(stepLink), {
+					editorLabel: "Progress indicator",
+					attributes: [{ name: "aria-label", value: "Steps to a new connection" }],
+					style: { flexDirection: "column", minWidth: px(0) },
+					devices: { tablet: { flexDirection: "row" } },
+				}),
+				box("", CONNECTION_STEPS.map(stepCard), { editorLabel: "Step cards", style: { minWidth: px(0) } }),
+			], { editorLabel: "Pinned area", style: { gap: sp("07") }, devices: { tablet: { gap: sp("05") } } }),
+		], { editorLabel: "Connection steps" }),
+	], { extra: { htmlId: "new-connection", style: { backgroundColor: color("surface-muted") } } });
 
 const rates = () =>
 	section("rates", [
@@ -507,5 +385,5 @@ const bids = (ctx) =>
 export const home = (ctx) => ({
 	title: "Home",
 	slug: "home",
-	layout: layout("home", [hero(ctx), services(), rates(), news(), bids(ctx)]),
+	layout: layout("home", [hero(ctx), services(ctx), connection(), rates(), news(), bids(ctx)]),
 });

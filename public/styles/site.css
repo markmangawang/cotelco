@@ -539,6 +539,10 @@ html {
 	height: auto;
 }
 
+.emvb-k-steps-component nav {
+	display: flex;
+}
+
 .emvb-root .emvb-k-steps-component nav a[aria-current],
 .emvb-root .emvb-k-steps-component nav a:has(~ [aria-current]) {
 	color: var(--emvb-c-text-primary);

@@ -1,7 +1,8 @@
 import { LINKS } from "../links.mjs";
 
 /**
- * COTELCO's services, each explained on its own page.
+ * COTELCO's services, each explained on its own page. The homepage shows the ones with `card` as
+ * photo cards: a new connection has a section of its own there.
  */
 export const SERVICES = [
 	{
@@ -10,6 +11,7 @@ export const SERVICES = [
 		detail: "Find an office near you, and what happens when a bill is late.",
 		photo: "service-pay.webp",
 		href: LINKS.payBill,
+		card: true,
 	},
 	{
 		label: "Rates",
@@ -17,6 +19,7 @@ export const SERVICES = [
 		detail: "What each peso pays for, at this month’s rates.",
 		photo: "service-bill.webp",
 		href: LINKS.powerRates,
+		card: true,
 	},
 	{
 		label: "Interruptions",
@@ -24,6 +27,7 @@ export const SERVICES = [
 		detail: "Who to call, and why the power goes out.",
 		photo: "service-interruption.webp",
 		href: LINKS.interruptions,
+		card: true,
 	},
 	{
 		label: "Savings",
@@ -31,6 +35,7 @@ export const SERVICES = [
 		detail: "Small habits that make your bill smaller.",
 		photo: "service-save.webp",
 		href: LINKS.energyTips,
+		card: true,
 	},
 	{
 		label: "New connection",
