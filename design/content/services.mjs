@@ -25,5 +25,12 @@ export const SERVICES = [
 		photo: "service-interruption.webp",
 		href: LINKS.interruptions,
 	},
+	{
+		label: "Savings",
+		title: "Save electricity",
+		detail: "Small habits that make your bill smaller.",
+		photo: "service-save.webp",
+		href: LINKS.energyTips,
+	},
 ];
 export const SERVICE_PHOTOS = SERVICES.map(({ photo }) => photo);
