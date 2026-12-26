@@ -21,6 +21,8 @@ export const LINKS = {
 	rates: "/#rates",
 	payBill: "/pay-your-bill",
 	powerRates: "/power-rates",
+	interruptions: "/power-interruptions",
+	feeder: "/power-interruptions#feeder",
 	advisories: "/category/power-advisories",
 	companyProfile: "/company-profile",
 	hymn: "/cotelco-hymn",
@@ -37,7 +39,6 @@ export const LINKS = {
 	rateSchedule: live("/power-rates/power-rate-schedule-for-october-2026/"),
 	rateSchedules: live("/power-rates/"),
 	bids: live("/bids"),
-	feeder: live("/know-your-feeder/"),
 	contact: live("/contact-us/"),
 };
 
