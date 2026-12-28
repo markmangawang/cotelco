@@ -152,6 +152,12 @@ EmVB's element styles have low specificity (`:where`), so a `site.css` rule beat
 - To replace a photo, do it on **both** pages: `node design/tools/step-photos/make-layers.mjs <photo> <name> <left> <top> <width>` (Mac only) cuts it into layers; upload them and swap the Images in the same order, the background first.
 - COTELCO's own photos: seminar, inspection, payment, connection, and the meter, which was cut out and placed on the wall of a stand-in photo. **Stand-ins from Unsplash** (free licence), until COTELCO sends photos: estimate, materials, installation, first and final papers. The electrician is a stand-in too: a Philippine Marine Corps electrician, from a US Marine Corps photo of 2010 on Wikimedia Commons (public domain), with two other men and a brand name edited out of the background.
 
+**Speed.** All code, as EmVB has no setting for it:
+- `src/fast-pages.ts` runs around every request (`middleware.outer`). On the built site it compresses pages and keeps them in memory for 5 minutes for visitors without cookies. Saving anything in the admin empties that at once; a scheduled post, or a change made straight in the database, can take up to 5 minutes to show.
+- Library pictures with a width get smaller WebP copies (`src/utils/small-images.ts`), made on first use by `src/pages/img/[width]/[file].ts` and kept in memory. `cropped-images.ts` asks for a larger one where a wide photo is cut to a tall box: keep it the last script. So upload pictures at full size; no need to shrink them first.
+- `Base.astro` links a minified `site.css` that browsers keep, loads the two main fonts early, and lets Chrome and Edge fetch a page while the pointer is on its link.
+- Measured on 28 Dec 2026 on a build: homepage HTML 358 KB before, 32 KB after.
+
 **Other scripts** (`src/scripts/`): `connection-steps` (pinned steps, their photos' layers, and the milestones), `reel-numbers` (GM's Corner days), `news-latest` (active category on the homepage), `nav-compact` (header shrinks on scroll), `phone-menu`, `hero-video` (pause button).
 
 **`src/utils/article-html.ts`** fills what EmVB's elements can't: article body, category links, search results, panel colours, post count. `src/layouts/Base.astro` calls it on theme templates only, not on EmVB pages: a loop on an EmVB page draws its own card instead of the `news-card` part, whose category link would read "Category".
@@ -181,7 +187,7 @@ EmVB breakpoints: tablet ≤ 1024px, mobile ≤ 767px. Opening and closing takes
 | `public/styles/site.css` | Styles EmVB has no setting for. Also loaded in the editor; start a selector with `main` to leave the editor out |
 | `src/scripts/`, `src/utils/`, `src/plugins/` | Behaviour, described above |
 | `src/layouts/Base.astro` | Layout: EmVB theme parts, scripts |
-| `astro.config.mjs` | EmDash, EmVB, the featured limit, redirects |
+| `astro.config.mjs` | EmDash, EmVB, the featured limit, the speed middleware, redirects |
 | `seed/seed.json` | Collections, fields, taxonomies |
 | `data.db`, `uploads/` | The live content. **Not a git repository, so there is no history: back up first** |
 

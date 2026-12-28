@@ -26,6 +26,8 @@ import {
 	removeRepeatedPosts,
 } from "../utils/article-html";
 import { resolveStarterSiteIdentity } from "../utils/site-identity";
+// The same file the editor loads, minified here and named by its content, so browsers can keep it.
+import siteCss from "../../public/styles/site.css?url";
 
 type Props = {
 	title: string;
@@ -127,6 +129,16 @@ const fullTitle = titleIncludesSiteName ? title : `${title} — ${siteTitle}`;
 const pageDescription = description ?? siteTagline;
 const menu = menuResult.data;
 
+// The two weights every page starts with. Without this, browsers find them only after the styles.
+const fonts = new Set(
+	[...(theme.css ?? "").matchAll(/url\("([^"]+)"\) format\("woff2"\);font-weight:[34]00;font-style:normal;[^}]*U\+0000-00FF/g)].map(
+		([, href]) => href,
+	),
+);
+const PREFETCH = JSON.stringify({
+	prefetch: [{ where: { and: [{ href_matches: "/*" }, { not: { href_matches: "/_emdash/*" } }] }, eagerness: "moderate" }],
+});
+
 const pageCtx = createPublicPageContext({
 	Astro,
 	kind: content ? "content" : "custom",
@@ -149,7 +161,10 @@ const pageCtx = createPublicPageContext({
 		<title>{fullTitle}</title>
 		<EmDashHead page={pageCtx} />
 		{jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
-		<link rel="stylesheet" href="/styles/site.css" />
+		{[...fonts].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+		<link rel="stylesheet" href={siteCss} />
+		{/* Chrome and Edge fetch a page while the pointer is on its link. */}
+		<script is:inline type="speculationrules" set:html={PREFETCH} />
 		{theme.css && <style set:html={theme.css} />}
 	</head>
 	<body>
@@ -230,6 +245,7 @@ const pageCtx = createPublicPageContext({
 		<script src="../scripts/photo-puzzle.ts"></script>
 		<script src="../scripts/halftone.ts"></script>
 		<script src="../scripts/person-cards.ts"></script>
+		<script src="../scripts/cropped-images.ts"></script>
 
 		<EmDashBodyEnd page={pageCtx} />
 	</body>

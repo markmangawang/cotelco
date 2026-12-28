@@ -26,6 +26,7 @@ export default defineConfig({
 	integrations: [
 		react(),
 		emdash({
+			middleware: { outer: "./src/fast-pages.ts" },
 			database: sqlite({ url: `file:${DATA}/data.db` }),
 			storage: local({
 				directory: `${DATA}/uploads`,
