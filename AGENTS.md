@@ -88,6 +88,8 @@ Not rebuilt yet, so they link to the old site (the `live()` links in `design/lin
 
 **Find your feeder** (`/power-interruptions#feeder`). An EmVB Data table; `feeder-search.ts` adds the search box (`data-feeder-search`) and hides the rows that don't match.
 
+**Search fields** all look like the one on `/posts`: EmVB's Search form, styled under `.emvb-search-form` in `site.css`. A field made in code uses the same three classes.
+
 **Wide tables.** `data-wide-table` on a Data table lets it scroll sideways on phones while its first column stays (`site.css`).
 
 **Pay at an office** (`/pay-your-bill`). In EmVB: a table, with one panel per office under it (details + Map element). `src/scripts/office-maps.ts` makes each office name a button and shows its panel under the row.

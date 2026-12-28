@@ -1834,7 +1834,7 @@ main [data-reel].is-rolling .reel-strip {
 	opacity: 1;
 }
 
-/* Find your feeder: the search box that src/scripts/feeder-search.ts adds (Carbon's search). */
+/* Find your feeder: the search box that src/scripts/feeder-search.ts adds (the news search field, below). */
 .feeder-search {
 	display: flex;
 	flex-wrap: wrap;
@@ -1846,26 +1846,6 @@ main [data-reel].is-rolling .reel-strip {
 
 .feeder-search label {
 	width: 100%;
-}
-
-.feeder-search input {
-	flex: 1 1 16rem;
-	max-width: 28rem;
-	min-width: 0;
-	height: 3rem;
-	padding-inline: 1rem;
-	border: 0;
-	border-block-end: 1px solid var(--emvb-c-text-secondary);
-	border-radius: 0;
-	background: var(--emvb-c-surface);
-	color: var(--emvb-c-text-primary);
-	font: inherit;
-	font-size: 1rem;
-}
-
-.feeder-search input:focus-visible {
-	outline: 2px solid var(--focus);
-	outline-offset: -2px;
 }
 
 .feeder-search output {
@@ -2329,6 +2309,9 @@ main [data-load-more] {
 	border-radius: 0;
 	appearance: none;
 	background: var(--emvb-c-surface);
+	color: inherit;
+	font: inherit;
+	font-size: 1rem;
 	outline: 2px solid transparent;
 	outline-offset: -2px;
 	text-overflow: ellipsis;
@@ -2357,7 +2340,8 @@ main [data-load-more] {
 	cursor: pointer;
 }
 
-/* The icon stands in for the word, which stays as the button's name. */
+/* The icon stands in for the word, which stays as the button's name. Find your feeder searches
+   as you type, so there it is only an icon. */
 .emvb-root .emvb-search-button {
 	position: absolute;
 	inset: 0 auto 0 0;
@@ -2369,6 +2353,10 @@ main [data-load-more] {
 	border-radius: 0;
 	color: var(--emvb-c-text-secondary);
 	font-size: 0;
+}
+
+span.emvb-search-button {
+	pointer-events: none;
 }
 
 .emvb-root .emvb-search-button:hover {

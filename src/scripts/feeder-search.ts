@@ -1,6 +1,6 @@
 /**
  * Power interruptions, Find your feeder: a search box that leaves only the rows naming the place
- * typed. Without this script the whole table shows.
+ * typed. The field is the news search field (site.css). Without this script the whole table shows.
  */
 import { matchesPlace } from "../utils/feeder";
 
@@ -9,7 +9,11 @@ for (const box of document.querySelectorAll<HTMLElement>("[data-feeder-search]")
 	const form = document.createElement("div");
 	form.className = "feeder-search";
 	form.innerHTML = `<label for="feeder-place">Your barangay, street or town</label>
-		<input id="feeder-place" type="search" autocomplete="off" placeholder="For example, Singao"><output for="feeder-place"></output>`;
+		<div class="emvb-search-form">
+			<input class="emvb-search-input" id="feeder-place" type="search" autocomplete="off" placeholder="For example, Singao">
+			<span class="emvb-search-button" aria-hidden="true"></span>
+		</div>
+		<output for="feeder-place"></output>`;
 	const [input, output] = [form.querySelector("input")!, form.querySelector("output")!];
 	input.addEventListener("input", () => {
 		const found = rows.filter((row) => {
