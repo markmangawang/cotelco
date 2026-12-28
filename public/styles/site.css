@@ -1026,6 +1026,12 @@ main [data-profile-motion] .emvb-k-news-list > :nth-child(3) .emvb-k-news-card {
 	animation-range: entry 16% cover 56%;
 }
 
+/* The homepage's service drawings: EmVB sets an SVG's size in pixels only, so let it shrink. */
+.emvb-k-news-card-image svg {
+	max-width: 100%;
+	height: auto;
+}
+
 /* News photos come a little closer on hover; tile arrows lean the way they go. */
 main [data-profile-motion] .emvb-k-news-card-image {
 	transition: scale 700ms cubic-bezier(0.2, 0, 0.38, 0.9);

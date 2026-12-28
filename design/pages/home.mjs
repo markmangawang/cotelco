@@ -139,14 +139,14 @@ const hero = (ctx) =>
 		},
 	);
 
-/** A photo card. The whole card is the link. */
-const serviceCard = (ctx) => ({ title, detail, photo, href }) =>
+/** A card with a drawing. The whole card is the link. */
+const serviceCard = ({ title, detail, drawing, href }) =>
 	el("flexbox", "news_card", { href }, [
-		box("news_card-media", [
-			el("image", "news_card-image", { ...ctx.image(photo, ""), decorative: true }),
-		], { style: { aspectRatio: "4/5" } }),
+		box("", [
+			el("svg", "news_card-image", { markup: drawing, decorative: true, size: 280 }),
+		], { style: { paddingTop: sp("05"), flexShrink: 0, overflow: "hidden" }, editorLabel: "Drawing" }),
 		flex("news_card-content", [
-			flex("", [heading(3, title, "news_card-title"), icon(ARROW_RIGHT, "", { style: { flexShrink: 0, marginTop: px(6) } })], {
+			flex("", [heading(3, title, "news_card-title", { devices: { mobile: { fontSize: px(16) } } }), icon(ARROW_RIGHT, "", { style: { flexShrink: 0, marginTop: px(6) } })], {
 				style: { flexDirection: "row", flexWrap: "nowrap", justifyContent: "space-between", alignItems: "flex-start", gap: sp("03") },
 			}),
 			// The title says enough where the cards are narrow.
@@ -158,15 +158,15 @@ const serviceCard = (ctx) => ({ title, detail, photo, href }) =>
 		states: { hover: { backgroundColor: color("brand-yellow-light") } },
 	});
 
-const services = (ctx) =>
+const services = () =>
 	section("services", [
 		flex("section-header_component", [
 			heading(2, "How can we help today?"),
 			text("Pick a service to see how it works."),
 		]),
-		grid("news_list", { columns: 4, columnsTablet: 4, columnsMobile: 2 }, SERVICES.filter(({ card }) => card).map(serviceCard(ctx)), {
+		grid("news_list", { columns: 4, columnsTablet: 4, columnsMobile: 2 }, SERVICES.filter(({ drawing }) => drawing).map(serviceCard), {
 			editorLabel: "Services",
-			// The company profile's hover: site.css moves the photo closer.
+			// The company profile's hover: site.css moves the drawing closer.
 			attributes: [{ name: "data-profile-motion", value: "" }],
 			style: { marginTop: sp("07") },
 			devices: { tablet: { gap: sp("05") }, mobile: { gap: sp("03") } },

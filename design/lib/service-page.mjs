@@ -1,4 +1,4 @@
-/** What the service pages share: a header with the photo of their homepage card, and links to the other services. */
+/** What the service pages share: a header with a photo, and links to the other services. */
 import { SERVICES } from "../content/services.mjs";
 import { box, color, el, flex, grid, heading, px, rem, section, sp, text, tile } from "./nodes.mjs";
 
