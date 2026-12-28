@@ -90,6 +90,11 @@ export const consumerCarePanel = () =>
 			item(IDEA, "Energy Tips", "Ways to use less power at home", LINKS.energyTips),
 			item(HELP, "FAQs", "System loss and other common questions", LINKS.faqs),
 		]),
+		group("Programs", [
+			item(BOARD, "Scholarship Program", "Help with college for members’ children", LINKS.scholarship),
+			item(COMMUNITY, "Community Programs", "Member councils, barangay chapters and gift-giving", LINKS.community),
+			item(DOWNLOAD, "Net Metering", "How to apply, PDF, 80 KB", LINKS.netMeteringPdf),
+		]),
 	], flex("mega-menu_feature", [
 		text("Downloads", "heading-style-03"),
 		download("Power rate schedule", `${RATE_SCHEDULE.month}, PDF`, RATE_SCHEDULE.schedule, DOWNLOAD),

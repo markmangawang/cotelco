@@ -29,6 +29,7 @@ export const footer = () => ({
 								[CONTACT.landline.label, CONTACT.landline.href],
 								[CONTACT.landline2.label, CONTACT.landline2.href],
 								[CONTACT.email.label, CONTACT.email.href],
+								["Contact us", LINKS.contact],
 							]),
 							column("Consumer care", [
 								["Apply for a new connection", LINKS.newConnection],
@@ -37,6 +38,8 @@ export const footer = () => ({
 								["Power interruptions", LINKS.interruptions],
 								["Energy tips", LINKS.energyTips],
 								["FAQs", LINKS.faqs],
+								["Scholarship program", LINKS.scholarship],
+								["Community programs", LINKS.community],
 							]),
 							column("Updates", [
 								["News & Events", LINKS.news],
@@ -48,6 +51,7 @@ export const footer = () => ({
 					]),
 					flex("footer_bottom", [
 						text("© Cotabato Electric Cooperative, Inc. All rights reserved.", "text-style-label text-color-inverse-muted"),
+						link("Privacy notice", LINKS.privacy, "footer_link"),
 					]),
 				]),
 			]),
