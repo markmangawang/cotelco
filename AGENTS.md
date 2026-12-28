@@ -184,6 +184,8 @@ Variables and classes: `design/site-styles.mjs`. EmVB allows 100 classes and 96 
 | `surface-night` | #14242D | Bids section |
 | `border` | #E0DACB | Lines |
 
+The site has no dark design. `color-scheme: light only` in `Base.astro` stops browsers from recolouring it in dark mode (Safari's Adaptive Dark Mode).
+
 EmVB breakpoints: tablet ≤ 1024px, mobile ≤ 767px. Opening and closing takes 240ms `cubic-bezier(0.2, 0, 0.38, 0.9)`. Always respect reduced motion (end of `site.css`), and keep pages usable without JavaScript.
 
 ## Files

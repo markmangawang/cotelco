@@ -150,6 +150,8 @@ const pageCtx = createPublicPageContext({
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		{/* The site has one, light design: without "only", Safari 27.3 recolours it when the device is in dark mode. */}
+		<meta name="color-scheme" content="light only" />
 		<title>{fullTitle}</title>
 		<EmDashHead page={pageCtx} />
 		{jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
