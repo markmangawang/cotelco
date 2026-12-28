@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { withSmallerImages } from "./small-images.ts";
+import { videoOnDemand, withSmallerImages } from "./small-images.ts";
 
 const FILE = "/_emdash/api/media/file/A1.webp";
 
@@ -27,4 +27,15 @@ test("a picture without a height keeps its shape: no auto sizes", () => {
 test("only the first picture of the content is hurried", () => {
 	const html = withSmallerImages('<header><img a></header><main><p></p><img b><img c></main>');
 	assert.equal(html, '<header><img a></header><main><p></p><img fetchpriority="high" b><img c></main>');
+});
+
+test("only a video with a still waits for play", () => {
+	const video = '<video src="/a.mp4" controls="" preload="metadata">';
+	assert.ok(videoOnDemand(`<div data-poster="/a.jpg" class="b"><h1>Hymn</h1>${video}`).includes('controls="" preload="none" poster="/a.jpg">'));
+	assert.equal(videoOnDemand(video), video);
+});
+
+test("a section's background photo is a smaller copy too", () => {
+	const css = (file: string) => `background-image:linear-gradient(red),url("${file}");background-size:auto,cover`;
+	assert.equal(withSmallerImages(css(FILE)), css("/img/1600/A1.webp"));
 });

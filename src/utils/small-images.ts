@@ -1,7 +1,9 @@
 /** The widths /img serves: src/pages/img/[width]/[file].ts. */
 export const WIDTHS = [160, 320, 480, 640, 960, 1280, 1600];
 
-/** Gives each library picture smaller WebP copies, so a phone doesn't download the desktop one. */
+const BACKGROUND = /url\("\/_emdash\/api\/media\/file\/([\w.-]+\.(?:webp|png|jpe?g))"\);background-size:auto,cover/g;
+
+/** Gives each library picture smaller copies, so a phone doesn't download the desktop one. */
 export const withSmallerImages = (html: string): string =>
 	// The first picture of the page's own content comes before the ones under it.
 	html.replace(/(<main[\s\S]*?<img)(?![^>]*fetchpriority)/, '$1 fetchpriority="high"').replace(/<img\b[^>]*>/g, (tag) => {
@@ -19,4 +21,15 @@ export const withSmallerImages = (html: string): string =>
 				: "(max-width: 767px) 100vw, 66vw";
 		const srcset = widths.map((w) => `/img/${w}/${file} ${w}w`).join(", ");
 		return tag.replace("<img", `<img srcset="${srcset}" sizes="${sizes}"`);
-	});
+	})
+		// A section's background photo, which fills its box at any size.
+		.replace(BACKGROUND, 'url("/img/1600/$1");background-size:auto,cover');
+
+/**
+ * A video with a still (`data-poster` on the box around it) downloads when someone plays it. EmVB's
+ * Video element always fetches its start and has no setting for a still.
+ */
+export const videoOnDemand = (html: string): string =>
+	html.replace(/data-poster="([^"]+)"[^>]*>\s*(?:<h1[\s\S]*?<\/h1>\s*)?<video\b[^>]*?preload="metadata"/g, (part, still) =>
+		part.replace('preload="metadata"', `preload="none" poster="${still.replace("/_emdash/api/media/file/", "/img/1280/")}"`),
+	);

@@ -2,7 +2,7 @@
  * COTELCO Hymn (/cotelco-hymn). EmVB's Video element has only the browser's own controls, so this
  * replaces them with the ones the page asks for: a play button in the centre, volume, lyrics,
  * share and full screen. The player box is `[data-hymn-player]`; `data-poster` is the still
- * before playing.
+ * before playing (put on the video by src/utils/small-images.ts).
  * Lyrics mode covers the video with the lyrics; each line (`data-time`, in seconds) lights up as it
  * is sung and scrolls to the middle. A click on a line jumps there. site.css draws all of it.
  * Without this script the browser's controls stay and the lyrics show under the video.
@@ -37,7 +37,6 @@ function setUp(root: HTMLElement, video: HTMLVideoElement) {
 	// The title would show as a tooltip over the video; the page asks for none.
 	video.setAttribute("aria-label", video.title || "COTELCO Hymn");
 	video.removeAttribute("title");
-	if (root.dataset.poster) video.poster = root.dataset.poster;
 
 	root.insertAdjacentHTML(
 		"beforeend",

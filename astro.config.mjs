@@ -14,6 +14,8 @@ export default defineConfig({
 	adapter: node({
 		mode: "standalone",
 	}),
+	// Built styles and scripts go through src/fast-pages.ts, which compresses them.
+	build: { assetsPrefix: { css: "/z", js: "/z", fallback: "/" } },
 	image: {
 		layout: "constrained",
 		responsiveStyles: true,

@@ -2095,6 +2095,11 @@ main .emvb-accordion-body > [id] {
 
 /* ---------- News ---------- */
 
+/* Without a width of its own, the box only gets its 16:9 height once the picture has loaded. */
+.emvb-k-news-card-media {
+	width: 100%;
+}
+
 /* A post without a picture keeps its place in the row with a brand panel. */
 .emvb-k-news-card-media:empty {
 	background: var(--emvb-c-brand-yellow);
@@ -2689,6 +2694,13 @@ main [data-hymn-player] video {
 	display: block;
 	background: #000;
 	transition: opacity var(--hymn-ease);
+}
+
+/* Under the video only without JavaScript: showing until the script runs would push the page down. */
+@media (scripting: enabled) {
+	main [data-hymn-player]:not(.is-ready) [data-hymn-lyrics] {
+		display: none;
+	}
 }
 
 main [data-hymn-player].is-idle {

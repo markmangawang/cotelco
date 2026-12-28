@@ -161,9 +161,11 @@ EmVB's element styles have low specificity (`:where`), so a `site.css` rule beat
 
 **Speed.** All code, as EmVB has no setting for it:
 - `src/fast-pages.ts` runs around every request (`middleware.outer`). On the built site it compresses pages and keeps them in memory for 5 minutes for visitors without cookies. Saving anything in the admin empties that at once; a scheduled post, or a change made straight in the database, can take up to 5 minutes to show.
-- Library pictures with a width get smaller WebP copies (`src/utils/small-images.ts`), made on first use by `src/pages/img/[width]/[file].ts` and kept in memory. `cropped-images.ts` asks for a larger one where a wide photo is cut to a tall box: keep it the last script. So upload pictures at full size; no need to shrink them first.
+- It also compresses the built styles and scripts, the admin's included, because neither Astro's server nor Railway does. That is why their addresses start with `/z` (`assetsPrefix` in `astro.config.mjs`). It reads them from `dist/client`, so start the server from the project folder.
+- Library pictures with a width, and sections' background photos, get smaller copies (`src/utils/small-images.ts`), made on first use by `src/pages/img/[width]/[file].ts` and kept in memory: AVIF, or WebP for browsers without it. `cropped-images.ts` asks for a larger one where a wide photo is cut to a tall box: keep it the last script. So upload pictures at full size; no need to shrink them first.
+- The hymn video downloads only when someone plays it (`videoOnDemand` in `small-images.ts`).
 - `Base.astro` links a minified `site.css` that browsers keep, loads the two main fonts early, and lets Chrome and Edge fetch a page while the pointer is on its link.
-- Measured on 28 Dec 2026 on a build: homepage HTML 358 KB before, 32 KB after.
+- Measured on 28 Dec 2026 on a build, average of 16 pages on a phone: 537 KB before the last round, 335 KB after. The largest single file left is the homepage video (726 KB).
 
 **Other scripts** (`src/scripts/`): `connection-steps` (pinned steps, their photos' layers, and the milestones), `reel-numbers` (GM's Corner days), `news-latest` (active category on the homepage), `nav-compact` (header shrinks on scroll), `phone-menu`, `hero-video` (pause button).
 
