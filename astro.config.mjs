@@ -18,9 +18,10 @@ export default defineConfig({
 		layout: "constrained",
 		responsiveStyles: true,
 	},
-	// The old site's address for the news list, and the homepage's own address as an EmVB page.
+	// The old site's addresses for the news list and the FAQs, and the homepage's own address as an EmVB page.
 	redirects: {
 		"/news-and-events": "/posts",
+		"/consumer-care/faqs": "/faqs",
 		"/home": "/",
 	},
 	integrations: [

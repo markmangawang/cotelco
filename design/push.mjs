@@ -23,6 +23,7 @@ import { BOARD_PHOTOS, boardOfDirectors } from "./pages/board-of-directors.mjs";
 import { companyProfile } from "./pages/company-profile.mjs";
 import { cotelcoHymn } from "./pages/cotelco-hymn.mjs";
 import { energyTips } from "./pages/energy-tips.mjs";
+import { FAQS_PHOTO, faqs } from "./pages/faqs.mjs";
 import { generalManagerCorner } from "./pages/general-manager-corner.mjs";
 import { STEP_PHOTOS, home } from "./pages/home.mjs";
 import { STAFF_PHOTOS, managementStaff } from "./pages/management-staff.mjs";
@@ -100,6 +101,7 @@ async function pushMedia() {
 		"gm-portrait.jpg",
 		...STEP_PHOTOS,
 		...SERVICE_PHOTOS,
+		FAQS_PHOTO,
 		...STAFF_PHOTOS,
 		...BOARD_PHOTOS,
 		...GALLERY_PHOTOS,
@@ -191,7 +193,7 @@ async function pushDesign() {
 	}
 	const pages = [
 		home, companyProfile, cotelcoHymn, generalManagerCorner, managementStaff, boardOfDirectors, photoGallery,
-		payYourBill, powerRates, powerInterruptions, newConnection, energyTips,
+		payYourBill, powerRates, powerInterruptions, newConnection, energyTips, faqs,
 	];
 	for (const build of pages) {
 		const { slug, ...data } = build(ctx);

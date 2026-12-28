@@ -1834,6 +1834,86 @@ main [data-reel].is-rolling .reel-strip {
 	opacity: 1;
 }
 
+/* FAQs: Carbon's accordion. EmVB has no settings for a question's row, its chevron or its motion. */
+main .emvb-accordion {
+	interpolate-size: allow-keywords;
+	border-block-end: 1px solid var(--emvb-c-border);
+}
+
+main .emvb-accordion-item {
+	border-block: 0;
+	border-block-start: 1px solid var(--emvb-c-border);
+}
+
+main .emvb-accordion-item > summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 1rem;
+	font-size: 1rem;
+	font-weight: 400;
+	line-height: 1.5;
+	list-style: none;
+	transition: background-color var(--ease);
+}
+
+main .emvb-accordion-item > summary::-webkit-details-marker {
+	display: none;
+}
+
+main .emvb-accordion-item > summary::after {
+	content: "";
+	flex-shrink: 0;
+	width: 1rem;
+	height: 1rem;
+	background: currentColor;
+	mask: center / contain no-repeat
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 11 3 6 3.7 5.3 8 9.6 12.3 5.3 13 6z'/%3E%3C/svg%3E");
+	transition: rotate 240ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+main .emvb-accordion-item > summary:hover {
+	background: var(--emvb-c-surface-muted);
+}
+
+main .emvb-accordion-item > summary:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: -2px;
+}
+
+main .emvb-accordion-item[open] > summary {
+	font-weight: 600;
+}
+
+main .emvb-accordion-item[open] > summary::after {
+	rotate: 180deg;
+}
+
+main .emvb-accordion-item::details-content {
+	block-size: 0;
+	overflow: clip;
+	transition: block-size 240ms cubic-bezier(0.2, 0, 0.38, 0.9), content-visibility 240ms allow-discrete;
+}
+
+main .emvb-accordion-item[open]::details-content {
+	block-size: auto;
+}
+
+main .emvb-accordion-body {
+	padding: 0.5rem 1rem 1.5rem;
+}
+
+/* A link to an answer opens it (the browser does that) and stops with its question in view: at once,
+   as the browser can't scroll to an answer that is still growing. */
+main .emvb-accordion-item:has(:target)::details-content {
+	transition: none;
+}
+
+main .emvb-accordion-body > [id] {
+	scroll-margin-top: 5rem;
+}
+
 /* Find your feeder: the search box that src/scripts/feeder-search.ts adds (the news search field, below). */
 .feeder-search {
 	display: flex;
@@ -2912,6 +2992,9 @@ main [data-hymn-player]:fullscreen video {
 	main [data-staff-map] *,
 	main [data-staff-grid] *,
 	main [data-photo-puzzle] *,
+	main .emvb-accordion *,
+	main .emvb-accordion ::after,
+	main .emvb-accordion ::details-content,
 	.emvb-lightbox,
 	.emvb-lightbox *,
 	main [data-hymn-player],

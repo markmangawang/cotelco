@@ -45,6 +45,7 @@ Last updated: 28 December 2026. **Update this file whenever something described 
 | `/power-interruptions` | Who to call, before you call, causes, find your feeder |
 | `/new-connection` | The 11 steps as photo cards, seminar, nine papers, fees, what inspectors check, homes far from a pole |
 | `/energy-tips` | The Department of Energy's tips, what an appliance uses, the bill estimator |
+| `/faqs` | Four topics of questions, then the hotline and email. Short answers, each linked to the section that says more |
 | `/posts` | Featured posts, then Browse all. `/posts/page/2` and on are the same list without JavaScript |
 | `/posts/[slug]` | Article (`news-article`): colour panel picked per post, share links, More news |
 | `/category/[slug]`, `/tag/[slug]` | `news-archive`, 12 per page with page numbers |
@@ -61,14 +62,14 @@ Last updated: 28 December 2026. **Update this file whenever something described 
 
 The five service pages are EmVB pages (`design/pages/<slug>.mjs`) that share `design/lib/service-page.mjs`: a header (see "Service page heroes"), and links to the other services at the end.
 
-Not rebuilt yet, so they link to the old site (the `live()` links in `design/links.mjs`): FAQs, bids, contact, earlier months' rates. The old site's downloads page is broken, so nothing links to it. `/news-and-events` redirects to `/posts`.
+Not rebuilt yet, so they link to the old site (the `live()` links in `design/links.mjs`): bids, contact, earlier months' rates. The old site's downloads page is broken, so nothing links to it. `/news-and-events` redirects to `/posts`, and the old `/consumer-care/faqs` to `/faqs`.
 
 ## Content
 
 - `posts`: `title`, `featured_image`, `content`, `excerpt`, `featured` (switch). 8 posts: 4 news, 4 advisories.
 - Categories: `notices`, `community`, `power-advisories`.
 - `bids`: shown on the homepage. `pages`: empty.
-- `emvb_pages`, `emvb_theme_parts`: what EmVB saves. Homepage ID `01M9NWBT8KH3M50TG1KKBBVZ7E`, Company profile `01M9XFKB1GWMT4G02JK7F6E3W2`, COTELCO Hymn `01M9XSGX2GC3SHZ85DTYCWBM0K`, GM's Corner `01M9YX0H3YTFQVK067Q4RV7K86`, Management staff `01MA21M8ZT2PDTF341D31HD9QC`, Board of directors `01MA23FEXTKGC2SBKGTCBNFHFD`, Photo gallery `01MA29B909Y3HQCQCM3CEACEP1`, Pay your bill `01MASB979VGFF8PSMS72CMBAJA`, Power rates `01MASB97C4W4GPCRWK8P4E3KPX`, Power interruptions `01MASB97D084HVDVW5NRFPQYZ2`, New connection `01MASB97E04GCM3E8MNKTDTG68`, Energy tips `01MASB97ET6X06S8DRKGWKPF55`.
+- `emvb_pages`, `emvb_theme_parts`: what EmVB saves. Homepage ID `01M9NWBT8KH3M50TG1KKBBVZ7E`, Company profile `01M9XFKB1GWMT4G02JK7F6E3W2`, COTELCO Hymn `01M9XSGX2GC3SHZ85DTYCWBM0K`, GM's Corner `01M9YX0H3YTFQVK067Q4RV7K86`, Management staff `01MA21M8ZT2PDTF341D31HD9QC`, Board of directors `01MA23FEXTKGC2SBKGTCBNFHFD`, Photo gallery `01MA29B909Y3HQCQCM3CEACEP1`, Pay your bill `01MASB979VGFF8PSMS72CMBAJA`, Power rates `01MASB97C4W4GPCRWK8P4E3KPX`, Power interruptions `01MASB97D084HVDVW5NRFPQYZ2`, New connection `01MASB97E04GCM3E8MNKTDTG68`, Energy tips `01MASB97ET6X06S8DRKGWKPF55`, FAQs `01MAX9P0AARASW8E7K9BNCKVCG`.
 
 ## How the custom parts work
 
@@ -87,6 +88,8 @@ Not rebuilt yet, so they link to the old site (the `live()` links in `design/lin
 **Bill estimator** (`/#rates`, `/power-rates#estimate`, `/energy-tips#estimate`). One theme part, `bill-estimator`, placed with EmVB's Theme section element: change it in Theme Builder and all three pages follow. It holds one example month (200 kWh), which is what shows without JavaScript. `bill-estimate.ts` turns it into a slider and a number box, as EmVB has neither outside its forms. The number is the total kWh of a month. The question mark opens the breakdown in a dialog (`dialog.ts`), line by line for the number set. Its words are in the box "Breakdown (shown in the pop-up)", which shows when you edit the part and is hidden on the pages (`site.css`). They are DRAFT. On the homepage `site.css` gives the labels, figures and notes of the three boxes one line each (subgrid, desktop only).
 
 **Find your feeder** (`/power-interruptions#feeder`). An EmVB Data table; `feeder-search.ts` adds the search box (`data-feeder-search`) and hides the rows that don't match.
+
+**FAQs** (`design/pages/faqs.mjs`). EmVB's Accordion; to add a question, copy one in EmVB. Code: only the row's look, chevron and motion (`site.css`). The answers repeat facts from the service pages (fees, surcharge, seminar days), so **change both**. To link to one answer, give the box inside it an HTML ID (`system-loss`, `bapa`): the browser opens it. The hero uses `serviceHeader` with its own `photo`.
 
 **Search fields** all look like the one on `/posts`: EmVB's Search form, styled under `.emvb-search-form` in `site.css`. A field made in code uses the same three classes.
 
@@ -136,7 +139,7 @@ EmVB's element styles have low specificity (`:where`), so a `site.css` rule beat
 
 **Service page heroes.** The words on the left, a picture on the right, with the Board's print dots, glow, pause button and drift (`halftone.ts`, `site.css`), but not its floor grid: the user prefers power lines for depth. The yellow fade and the pause button are shared in `design/lib/nodes.mjs`. The drift's box is `data-hero-parallax="service"`: only the Board's (no value) has the floor and fills the screen.
 - Pictures: `design/media/hero-*.webp`, all 1200×1000 with a see-through background, so one layout fits all. To replace one, change the Image in the box "Picture" in EmVB. Cut the subject out, and fade it where its photo ends, or an edge shows on the yellow. Depth is drawn into the picture: far wires (also poles, bulbs) are thin and faint behind the subject, near ones thick, one in front, all fading at the sides.
-- COTELCO's own photos: the Antipas office (the date the camera printed was removed), the linemen on the pole and the two on the wires (sky removed). From COTELCO's own news post: the transmission tower on `/power-rates`. **Stand-in from Unsplash**: the bulbs. Drawn: the poles behind the office, the wires around the bulbs, four faint wires behind the two linemen. **Each page has its own lines**: the user dislikes the same ones on two pages.
+- COTELCO's own photos: the Antipas office (the date the camera printed was removed), the linemen on the pole and the two on the wires (sky removed). From COTELCO's own news post: the transmission tower on `/power-rates`. **Stand-in from Unsplash**: the bulbs. Drawn: the whole picture of `/faqs` (a cable shaped as a question mark), the poles behind the office, the wires around the bulbs, four faint wires behind the two linemen. **Each page has its own lines**: the user dislikes the same ones on two pages.
 
 **Person pop-up** (Management staff and Board of directors). A card opens a dialog with the portrait, name, position and description (`person-cards.ts`, on `dialog.ts`, which the system map and the bill estimator also use). To change a description, edit the box "Description (shown in the pop-up)" inside the card in EmVB: it shows there, and `site.css` hides it on the page. The descriptions are DRAFT.
 
@@ -181,7 +184,7 @@ EmVB breakpoints: tablet ≤ 1024px, mobile ≤ 767px. Opening and closing takes
 
 | Path | Holds |
 | --- | --- |
-| `design/` | The EmVB design as code, to rebuild a new site: `pages/home.mjs`, `pages/company-profile.mjs`, `pages/cotelco-hymn.mjs` (lyrics in `content/hymn.mjs`), `pages/general-manager-corner.mjs`, `pages/management-staff.mjs`, `pages/board-of-directors.mjs`, `pages/photo-gallery.mjs` (photos and titles in `content/gallery.mjs`), the five service pages, `theme/`, `content/` (`towns.mjs`: map shapes, `connection-steps.mjs`, `rates.mjs`, `services.mjs`, `feeders.mjs`), `links.mjs` |
+| `design/` | The EmVB design as code, to rebuild a new site: `pages/home.mjs`, `pages/company-profile.mjs`, `pages/cotelco-hymn.mjs` (lyrics in `content/hymn.mjs`), `pages/general-manager-corner.mjs`, `pages/management-staff.mjs`, `pages/board-of-directors.mjs`, `pages/photo-gallery.mjs` (photos and titles in `content/gallery.mjs`), the five service pages, `pages/faqs.mjs`, `theme/`, `content/` (`towns.mjs`: map shapes, `connection-steps.mjs`, `rates.mjs`, `services.mjs`, `feeders.mjs`), `links.mjs` |
 | `design/tools/step-photos/` | Cuts a photo into the layers of a connection step (see "Connection step photos") |
 | `design/tools/franchise-map/` | Scripts that traced the franchise map from `media/system-map.jpg`: rerun them if COTELCO sends a better map |
 | `public/styles/site.css` | Styles EmVB has no setting for. Also loaded in the editor; start a selector with `main` to leave the editor out |

@@ -52,6 +52,7 @@ export const powerRates = (ctx) => ({
 				flex("", [
 					heading(3, "Every month", "heading-style-03"),
 					text("Generation, transmission and system loss follow what the electricity and the national grid cost that month.", "text-color-secondary"),
+					link("What is system loss?", LINKS.systemLoss, "text-style-link"),
 				], { style: column("03") }),
 				flex("", [
 					heading(3, "Only when the regulator decides", "heading-style-03"),

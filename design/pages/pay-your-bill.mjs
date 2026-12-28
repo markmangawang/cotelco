@@ -137,7 +137,10 @@ export const payYourBill = (ctx) => ({
 				["Meter readers", "They are not allowed to accept payments. Pay only at an office or bank."],
 			], "9rem"),
 		]),
-		part("If a bill is late", ["Paying on time keeps your bill lower and your power on."], [
+		part("If a bill is late", [
+			"Paying on time keeps your bill lower and your power on.",
+			link("More questions about bills", LINKS.billFaqs, "text-style-link"),
+		], [
 			grid("tile_grid", { columns: 3, columnsTablet: 1 }, [
 				stat("After the due date", "12%", "surcharge on the whole bill."),
 				stat("30 days overdue", "Cut-off", "after a Notice of Disconnection, unless the full overdue amount is paid."),

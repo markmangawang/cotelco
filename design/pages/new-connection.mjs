@@ -5,7 +5,7 @@
 import { CONNECTION_STEPS } from "../content/connection-steps.mjs";
 import { CONTACT, LINKS } from "../links.mjs";
 import { ARROW_DOWN } from "../lib/icons.mjs";
-import { button, color, el, facts, flex, grid, heading, icon, layout, px, section, sp, text } from "../lib/nodes.mjs";
+import { button, color, el, facts, flex, grid, heading, icon, layout, link, px, section, sp, text } from "../lib/nodes.mjs";
 import { bullets, cells, column, otherServices, part, rise, serviceHeader } from "../lib/service-page.mjs";
 import { stepPhoto } from "./home.mjs";
 
@@ -89,7 +89,10 @@ export const newConnection = (ctx) => ({
 				["Bring", "A pen"],
 			], "9rem"),
 		]),
-		part("Nine papers to prepare", ["Some are for the inspection, the rest for after you pass it. Ask us which to bring first."], [
+		part("Nine papers to prepare", [
+			"Some are for the inspection, the rest for after you pass it. Ask us which to bring first.",
+			link("What is a BAPA?", LINKS.bapa, "text-style-link"),
+		], [
 			cells(3, [
 				["From your town", bullets(["Barangay or BAPA clearance", "Building permit", "Electrical permit"])],
 				["From your electrician", bullets(["Certificate of Completion for the electrical works", "Electrician Association Clearance"])],
@@ -103,7 +106,7 @@ export const newConnection = (ctx) => ({
 			el("data-table", "", { columns: ["Fee", "Home", "Business or public building"], rows: FEES }, undefined, {
 				attributes: [{ name: "data-total-row", value: "" }],
 			}),
-		]),
+		], { htmlId: "fees" }),
 		part("What our inspectors check", ["They visit every day in 11 of our 12 towns. In Banisilan, call us to ask."], [
 			facts([
 				["Service entrance", "Wire size #8, color coded with a black live wire, 10 ft above the ground, on an angle bar or flat bar"],
@@ -122,7 +125,7 @@ export const newConnection = (ctx) => ({
 					"Sign an Affidavit of Pole Metering.",
 				]),
 			], { style: column("04") }),
-		]),
+		], { htmlId: "far" }),
 		otherServices(LINKS.newConnection),
 	]),
 });
