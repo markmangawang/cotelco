@@ -41,7 +41,7 @@ export const powerRates = (ctx) => ({
 			statement: `Of every ₱100 you pay, ₱${Math.round(SHARES[0][2])} buys the electricity itself.`,
 			lead: `About ₱${Math.round(SHARES[1][2])} stays with COTELCO to deliver it to you. The rest is the national grid, taxes and subsidies.`,
 			actions: [
-				button("See every charge", "#charges", "button", { iconSvg: ARROW_DOWN }),
+				button("See every charge", "#charges", "button is-secondary", { iconSvg: ARROW_DOWN }),
 				button("Estimate your bill", "#estimate", "button is-tertiary", { iconSvg: ARROW_DOWN }),
 			],
 		}),

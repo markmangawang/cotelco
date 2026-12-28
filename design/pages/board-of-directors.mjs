@@ -11,9 +11,11 @@
  * portrait's zoom (site.css).
  */
 import { MAP_BOX, TOWN_SHAPES } from "../content/towns.mjs";
-import { ARROW_DOWN, PAUSE } from "../lib/icons.mjs";
+import { ARROW_DOWN } from "../lib/icons.mjs";
 import { LINKS } from "../links.mjs";
-import { box, button, color, el, flex, grid, heading, layout, px, rem, section, sp, text, tile } from "../lib/nodes.mjs";
+import {
+	YELLOW_FADE, box, button, color, el, flex, grid, heading, layout, pauseDots, px, rem, section, sp, text, tile,
+} from "../lib/nodes.mjs";
 import { TOWNS } from "./company-profile.mjs";
 import { aboutManager, personDetails, principles } from "./management-staff.mjs";
 
@@ -107,25 +109,7 @@ const crew = (ctx) =>
 		el("image", "", ctx.image(CREW, "COTELCO’s management and board members in pink shirts and medals, standing together"), undefined, {
 			style: { width: full, height: "auto" },
 		}),
-		// Wired up by src/scripts/halftone.ts. The square shows the icon; its label is cut off, for screen readers only.
-		button("Pause animation", undefined, "button is-secondary", { iconSvg: PAUSE, iconPosition: "before" }, {
-			attributes: [{ name: "data-halftone-toggle", value: "" }],
-			style: {
-				position: "absolute",
-				right: sp("06"),
-				bottom: sp("06"),
-				zIndex: 1,
-				width: px(48),
-				height: px(48),
-				paddingTop: px(0),
-				paddingBottom: px(0),
-				paddingLeft: px(14),
-				paddingRight: px(0),
-				justifyContent: "flex-start",
-				overflow: "hidden",
-			},
-			devices: { mobile: { right: sp("05"), bottom: sp("05") } },
-		}),
+		pauseDots(),
 	], {
 		editorLabel: "Picture: linemen",
 		attributes: [{ name: "data-halftone", value: "" }, { name: "data-hero-parallax", value: "" }],
@@ -168,11 +152,7 @@ const hero = (ctx) => {
 				overflow: "hidden",
 				// Tall enough that the picture starts below the words at any width (its height is 52vw).
 				minHeight: { value: 100, unit: "vh" },
-				gradient: {
-					type: "linear",
-					angle: 180,
-					stops: [["brand-yellow", 0], ["brand-yellow", 40], ["brand-yellow-light", 100]].map(([id, at]) => ({ color: color(id), at })),
-				},
+				gradient: YELLOW_FADE,
 			},
 			devices: { tablet: { minHeight: px(0) } },
 		},

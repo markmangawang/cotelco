@@ -26,7 +26,7 @@ export const powerInterruptions = (ctx) => ({
 			statement: "No power? Call us, day or night.",
 			lead: "Our hotline is open 24/7. You can also reach the main office by telephone.",
 			actions: [
-				button(`Hotline ${CONTACT.mobile.label}`, CONTACT.mobile.href),
+				button(`Hotline ${CONTACT.mobile.label}`, CONTACT.mobile.href, "button is-secondary"),
 				button(CONTACT.landline.label, CONTACT.landline.href, "button is-tertiary"),
 				button(CONTACT.landline2.label, CONTACT.landline2.href, "button is-tertiary"),
 			],

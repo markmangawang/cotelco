@@ -1,5 +1,5 @@
 /** Small builders for EmVB layout documents, so pages read as structure rather than JSON. */
-import { ARROW_RIGHT } from "./icons.mjs";
+import { ARROW_RIGHT, PAUSE } from "./icons.mjs";
 
 export const LAYOUT_SCHEMA_VERSION = 18;
 
@@ -112,6 +112,34 @@ export const split = (title, aside, children) =>
 		flex("section-header_component", [heading(2, title), ...aside]),
 		box("column-span-3", children),
 	]);
+
+/** The background of a hero with a picture in print dots (src/scripts/halftone.ts). */
+export const YELLOW_FADE = {
+	type: "linear",
+	angle: 180,
+	stops: [["brand-yellow", 0], ["brand-yellow", 40], ["brand-yellow-light", 100]].map(([id, at]) => ({ color: color(id), at })),
+};
+
+/** The dots' pause button, wired up by the script. It shows the icon; its label is cut off, for screen readers only. */
+export const pauseDots = () =>
+	button("Pause animation", undefined, "button is-secondary", { iconSvg: PAUSE, iconPosition: "before" }, {
+		attributes: [{ name: "data-halftone-toggle", value: "" }],
+		style: {
+			position: "absolute",
+			right: sp("06"),
+			bottom: sp("06"),
+			zIndex: 1,
+			width: px(48),
+			height: px(48),
+			paddingTop: px(0),
+			paddingBottom: px(0),
+			paddingLeft: px(14),
+			paddingRight: px(0),
+			justifyContent: "flex-start",
+			overflow: "hidden",
+		},
+		devices: { mobile: { right: sp("05"), bottom: sp("05") } },
+	});
 
 /** A link as a tile: a small label, and what it opens. */
 export const tile = (label, value, href, arrow = ARROW_RIGHT) =>

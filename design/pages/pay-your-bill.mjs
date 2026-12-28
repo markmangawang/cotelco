@@ -125,7 +125,7 @@ export const payYourBill = (ctx) => ({
 			name: "Pay your bill",
 			statement: "Pay at a COTELCO office near you.",
 			lead: "Five collection offices and seven sub-offices serve the 12 towns of our area.",
-			actions: [button("Find an office", "#offices", "button", { iconSvg: ARROW_DOWN })],
+			actions: [button("Find an office", "#offices", "button is-secondary", { iconSvg: ARROW_DOWN })],
 		}),
 		part("Where to pay", ["Select an office for its map and contact details."], [
 			el("data-table", "offices_table", { columns: ["Area", "Collection office", "Sub-offices"], rows: OFFICES }),

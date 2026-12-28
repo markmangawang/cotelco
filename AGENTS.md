@@ -59,7 +59,7 @@ Last updated: 28 December 2026. **Update this file whenever something described 
 | `/[slug]` | Other pages. None yet |
 | 404 | `not-found` |
 
-The five service pages are EmVB pages (`design/pages/<slug>.mjs`) that share `design/lib/service-page.mjs`: a header with a photo, and links to the other services at the end.
+The five service pages are EmVB pages (`design/pages/<slug>.mjs`) that share `design/lib/service-page.mjs`: a header (see "Service page heroes"), and links to the other services at the end.
 
 Not rebuilt yet, so they link to the old site (the `live()` links in `design/links.mjs`): FAQs, bids, contact, earlier months' rates. The old site's downloads page is broken, so nothing links to it. `/news-and-events` redirects to `/posts`.
 
@@ -132,7 +132,11 @@ EmVB's element styles have low specificity (`:where`), so a `site.css` rule beat
 - When a director changes: edit the card **and** the district row in EmVB.
 - Portraits are square crops (`design/media/board-*.webp`). Two directors have COTELCO's grey silhouette (`board-no-photo.webp`).
 
-**Person pop-up** (both pages above). A card opens a dialog with the portrait, name, position and description (`person-cards.ts`, on `dialog.ts`, which the system map and the bill estimator also use). To change a description, edit the box "Description (shown in the pop-up)" inside the card in EmVB: it shows there, and `site.css` hides it on the page. The descriptions are DRAFT.
+**Service page heroes.** The words on the left, a picture on the right, with the Board's print dots, glow, pause button and drift (`halftone.ts`, `site.css`), but not its floor grid: the user prefers power lines for depth. The yellow fade and the pause button are shared in `design/lib/nodes.mjs`. The drift's box is `data-hero-parallax="service"`: only the Board's (no value) has the floor and fills the screen.
+- Pictures: `design/media/hero-*.webp`, all 1200×1000 with a see-through background, so one layout fits all. To replace one, change the Image in the box "Picture" in EmVB. Cut the subject out, and fade it where its photo ends, or an edge shows on the yellow. Depth is drawn into the picture: far wires (also poles, bulbs) are thin and faint behind the subject, near ones thick, one in front, all fading at the sides.
+- COTELCO's own photos: the Antipas office (the date the camera printed was removed), the linemen on the pole and the two on the wires (sky removed). From COTELCO's own news post: the transmission tower on `/power-rates`. **Stand-in from Unsplash**: the bulbs. Drawn: the poles behind the office, the wires around the bulbs, four faint wires behind the two linemen. **Each page has its own lines**: the user dislikes the same ones on two pages.
+
+**Person pop-up** (Management staff and Board of directors). A card opens a dialog with the portrait, name, position and description (`person-cards.ts`, on `dialog.ts`, which the system map and the bill estimator also use). To change a description, edit the box "Description (shown in the pop-up)" inside the card in EmVB: it shows there, and `site.css` hides it on the page. The descriptions are DRAFT.
 
 **Photo gallery.** The About menu's box shows one photo per album, cropped small (`menu-gallery-1..3.webp`, part `menu-about`). In EmVB: one Gallery element per album (`data-photo-puzzle` on the box around it). Code, as EmVB's galleries are only squares or columns:
 - `photo-puzzle.ts` gives each photo a shape from `src/utils/puzzle.ts` by its place in the album, so any number of photos ends on a straight edge. The editor and browsers without JavaScript show plain columns.
@@ -144,7 +148,7 @@ EmVB's element styles have low specificity (`:where`), so a `site.css` rule beat
 - Motion (code, as EmVB can't tie a layer to a pinned step): `connection-steps.ts` finds the middle of each cut-out (`--x`, `--y`) and sets `--step` (0 to 1 through the open card) and `--lean-x`/`--lean-y` (mouse). `site.css` moves the background away while each cut-out grows from its own middle, so the filled gap never shows. Still under reduced motion.
 - `/new-connection#steps` shows the same photos in a grid (`data-staff-grid="steps"`). The 12th cell is a link to the papers, so every row is full at 4, 3 and 2 columns: if a step is added or removed, change that cell too. Code (`site.css`): the cards rise one by one with the scroll, and on hover the cut-outs grow while the background stays still.
 - To replace a photo, do it on **both** pages: `node design/tools/step-photos/make-layers.mjs <photo> <name> <left> <top> <width>` (Mac only) cuts it into layers; upload them and swap the Images in the same order, the background first.
-- COTELCO's own photos: seminar, inspection, payment, connection, and the meter, which was cut out and placed on the wall of a stand-in photo. **Stand-ins from Unsplash** (free licence), until COTELCO sends photos: estimate, materials, installation, first and final papers. So is the calculator in the header of `/power-rates`. The electrician is a stand-in too: a Philippine Marine Corps electrician, from a US Marine Corps photo of 2010 on Wikimedia Commons (public domain), with two other men and a brand name edited out of the background.
+- COTELCO's own photos: seminar, inspection, payment, connection, and the meter, which was cut out and placed on the wall of a stand-in photo. **Stand-ins from Unsplash** (free licence), until COTELCO sends photos: estimate, materials, installation, first and final papers. The electrician is a stand-in too: a Philippine Marine Corps electrician, from a US Marine Corps photo of 2010 on Wikimedia Commons (public domain), with two other men and a brand name edited out of the background.
 
 **Other scripts** (`src/scripts/`): `connection-steps` (pinned steps, their photos' layers, and the milestones), `reel-numbers` (GM's Corner days), `news-latest` (active category on the homepage), `nav-compact` (header shrinks on scroll), `phone-menu`, `hero-video` (pause button).
 

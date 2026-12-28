@@ -1,5 +1,5 @@
 /**
- * A picture marked `data-halftone` (Board of directors: the linemen) is redrawn as black and white
+ * A picture marked `data-halftone` (Board of directors, the service pages) is redrawn as black and white
  * print dots, with a glowing edge and a charge of yellow that passes through it every five seconds.
  * The picture is an Image element in EmVB: any cut-out with a see-through background works.
  * Without this script or WebGL the plain picture shows. With reduced motion the dots stand still.

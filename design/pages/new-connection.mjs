@@ -65,7 +65,7 @@ export const newConnection = (ctx) => ({
 			statement: "What you need to get electricity.",
 			lead: "The 11 steps, the papers, the fees and the wiring standards.",
 			actions: [
-				button("See the 11 steps", "#steps", "button", { iconSvg: ARROW_DOWN }),
+				button("See the 11 steps", "#steps", "button is-secondary", { iconSvg: ARROW_DOWN }),
 				button(`Ask us: ${CONTACT.mobile.label}`, CONTACT.mobile.href, "button is-tertiary"),
 			],
 		}),
