@@ -6,7 +6,6 @@ import { EmVBMenuRuntime } from "@perkyzz/emvb/astro/menu";
 import { EmVBTabsRuntime } from "@perkyzz/emvb/astro/tabs";
 import Base from "../layouts/Base.astro";
 import { aboutPageJsonLd, jsonLdText } from "../utils/organization";
-import { resolveStarterSiteIdentity } from "../utils/site-identity";
 
 const slug = decodeSlug(Astro.params.slug);
 
@@ -28,7 +27,6 @@ const entry = (emvb?.entry ?? page) as typeof page;
 if (!entry) {
 	return Astro.rewrite("/404");
 }
-const { siteLogo } = resolveStarterSiteIdentity(await getSiteSettings());
 
 const seo = getSeoMeta(entry, {
 	siteUrl: Astro.url.origin,
@@ -37,7 +35,7 @@ const seo = getSeoMeta(entry, {
 // The About page describes COTELCO itself for search engines.
 const jsonLd =
 	slug === "company-profile" && seo.canonical
-		? jsonLdText(aboutPageJsonLd(seo.canonical, Astro.url.origin, siteLogo?.url))
+		? jsonLdText(aboutPageJsonLd(seo.canonical, Astro.url.origin, (await getSiteSettings()).logo?.url))
 		: undefined;
 ---
 

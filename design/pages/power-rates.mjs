@@ -4,8 +4,8 @@
  */
 import { CHARGES, RATES, SHARES, bill, peso } from "../content/rates.mjs";
 import { LINKS } from "../links.mjs";
-import { ARROW_DOWN, DOWNLOAD } from "../lib/icons.mjs";
-import { box, button, color, el, flex, grid, heading, layout, line, link, px, sp, text } from "../lib/nodes.mjs";
+import { ARROW_DOWN } from "../lib/icons.mjs";
+import { button, color, el, flex, grid, heading, layout, line, link, px, sp, text } from "../lib/nodes.mjs";
 import { column, estimate, otherServices, part, serviceHeader } from "../lib/service-page.mjs";
 
 /**

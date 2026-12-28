@@ -1,5 +1,5 @@
 ---
-import { getMenuWithCacheHint, getSiteSettingsWithCacheHint, getTermsForEntries } from "emdash";
+import { getSiteSettingsWithCacheHint, getTermsForEntries } from "emdash";
 import { EmDashHead, EmDashBodyStart, EmDashBodyEnd } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import { getDb } from "emdash/runtime";
@@ -25,7 +25,6 @@ import {
 	postsWithCategoryLink,
 	removeRepeatedPosts,
 } from "../utils/article-html";
-import { resolveStarterSiteIdentity } from "../utils/site-identity";
 // The same file the editor loads, minified here and named by its content, so browsers can keep it.
 import siteCss from "../../public/styles/site.css?url";
 
@@ -61,10 +60,7 @@ const {
 	translations,
 	jsonLd,
 } = Astro.props;
-const [settingsResult, menuResult] = await Promise.all([
-	getSiteSettingsWithCacheHint(),
-	getMenuWithCacheHint("primary"),
-]);
+const settings = await getSiteSettingsWithCacheHint();
 
 const themeCtx = is404
 	? themeContext404(Astro.url.pathname)
@@ -112,13 +108,10 @@ const personalized = /\bprivate\b/.test(
 	Astro.response.headers.get("Cache-Control") ?? "",
 );
 if (Astro.cache?.enabled && !personalized) {
-	Astro.cache.set(settingsResult.cacheHint);
-	Astro.cache.set(menuResult.cacheHint);
+	Astro.cache.set(settings.cacheHint);
 }
 
-const { siteTitle, siteTagline, siteLogo } = resolveStarterSiteIdentity(
-	settingsResult.data,
-);
+const siteTitle = settings.data.title ?? "COTELCO";
 // Titles already in the form "COTELCO | PAGE - detail" are used as they are.
 const titleIncludesSiteName =
 	title === siteTitle ||
@@ -126,8 +119,7 @@ const titleIncludesSiteName =
 	title.endsWith(` | ${siteTitle}`) ||
 	title.endsWith(` — ${siteTitle}`);
 const fullTitle = titleIncludesSiteName ? title : `${title} — ${siteTitle}`;
-const pageDescription = description ?? siteTagline;
-const menu = menuResult.data;
+const pageDescription = description ?? settings.data.tagline;
 
 // The two weights every page starts with. Without this, browsers find them only after the styles.
 const fonts = new Set(
@@ -170,42 +162,7 @@ const pageCtx = createPublicPageContext({
 	<body>
 		<EmDashBodyStart page={pageCtx} />
 
-		{
-			theme.header ? (
-				<Fragment
-					set:html={markCurrentLinks(theme.header.html, Astro.url.pathname)}
-				/>
-			) : (
-				<header>
-					<nav>
-						<a href="/">
-							{
-								siteLogo ? (
-									<img
-										src={siteLogo.url}
-										alt={siteLogo.alt || siteTitle}
-										style="height:48px;width:auto;margin:-8px 0;display:block;"
-									/>
-								) : (
-									siteTitle
-								)
-							}
-						</a>
-						{
-							menu?.items.map((item) => (
-								<a
-									href={item.url}
-									target={item.target}
-									rel={item.target === "_blank" ? "noopener noreferrer" : undefined}
-								>
-									{item.label}
-								</a>
-							))
-						}
-					</nav>
-				</header>
-			)
-		}
+		{theme.header && <Fragment set:html={markCurrentLinks(theme.header.html, Astro.url.pathname)} />}
 
 		<main class:list={{ "is-older-page": (theme.archivePage ?? 1) > 1 }}>
 			{

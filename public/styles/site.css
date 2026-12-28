@@ -53,16 +53,10 @@ html {
 }
 
 /* Carbon focus: a 2px line inside the edge, with a second line of the opposite colour within it. */
-.emvb-root :is(a, button, summary, label, [tabindex]):focus-visible,
-.emvb-root .emvb-tabs > .emvb-tab-list > .emvb-tab-label:has(:focus-visible) {
+.emvb-root :is(a, button, summary, label, [tabindex]):focus-visible {
 	outline: 2px solid var(--focus);
 	outline-offset: -2px;
 	box-shadow: inset 0 0 0 3px var(--focus-inset);
-}
-
-.emvb-root .emvb-tab:focus-visible {
-	outline: none;
-	box-shadow: none;
 }
 
 :is(.emvb-k-section-bids, .emvb-k-footer-component, .emvb-k-hero-video-toggle, .emvb-k-is-secondary) {
@@ -511,37 +505,6 @@ html {
 
 .emvb-k-hero-video-toggle:focus-visible {
 	position: relative;
-}
-
-/* Carbon line tabs, on one line that scrolls sideways on phones. */
-.emvb-root .emvb-tab-list {
-	flex-wrap: nowrap;
-	overflow: auto hidden;
-	border: 0;
-	box-shadow: inset 0 -1px var(--emvb-c-border);
-}
-
-.emvb-root .emvb-tab-label {
-	flex: none;
-	margin: 0;
-	padding: 0.6875rem 1rem;
-	border-block-end: 2px solid transparent;
-	color: var(--emvb-c-text-secondary);
-	font-size: var(--emvb-fs-body-01);
-	line-height: 1.28572;
-	letter-spacing: 0.16px;
-	transition: color var(--ease), border-color var(--ease);
-}
-
-.emvb-root .emvb-tab-label:hover {
-	border-color: var(--emvb-c-text-secondary);
-	color: var(--emvb-c-text-primary);
-}
-
-.emvb-root .emvb-tab-label:has([aria-selected="true"]) {
-	border-color: var(--emvb-c-text-primary);
-	color: var(--emvb-c-text-primary);
-	font-weight: 600;
 }
 
 /* Steps to a new connection. The cards are laid out in EmVB, one below the other.
