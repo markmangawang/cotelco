@@ -23,6 +23,12 @@ const findMiddle = (image: HTMLImageElement) => {
 	image.style.setProperty("--y", `${((y / solid / height) * 100).toFixed(1)}%`);
 };
 
+// The background fills its box: only the cut-outs over it have a middle of their own.
+for (const image of document.querySelectorAll<HTMLImageElement>("[data-step-layers] > :nth-child(n + 2)")) {
+	if (image.complete) findMiddle(image);
+	else image.addEventListener("load", () => findMiddle(image), { once: true });
+}
+
 for (const root of document.querySelectorAll<HTMLElement>(".emvb-k-steps-component, [data-timeline]")) {
 	const pinned = root.firstElementChild as HTMLElement | null;
 	const nav = pinned?.querySelector("nav");
@@ -71,12 +77,6 @@ for (const root of document.querySelectorAll<HTMLElement>(".emvb-k-steps-compone
 		root.style.removeProperty("--lean-x");
 		root.style.removeProperty("--lean-y");
 	});
-
-	// The background fills its box: only the cut-outs over it have a middle of their own.
-	for (const image of root.querySelectorAll<HTMLImageElement>("[data-step-layers] > :nth-child(n + 2)")) {
-		if (image.complete) findMiddle(image);
-		else image.addEventListener("load", () => findMiddle(image), { once: true });
-	}
 
 	update();
 	addEventListener("scroll", update, { passive: true });

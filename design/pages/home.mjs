@@ -210,8 +210,24 @@ const stepLayers = (photo, layers) =>
 	Array.from({ length: layers }, (_, i) => `step-photo-${photo}-${i + 1}.webp`);
 export const STEP_PHOTOS = CONNECTION_STEPS.flatMap(([photo, layers]) => stepLayers(photo, layers));
 
-const stepCard = (ctx) => ([photo, layers, name, filipino, english, details], i) =>
-	grid("", { columns: 2, columnTracks: ["2fr", "3fr"], columnTracksTablet: ["1fr", "1fr"], columnTracksMobile: ["1fr"] }, [
+/**
+ * To change the photo: replace the Images in this box, the background first. site.css stacks them
+ * and moves each at its own pace.
+ */
+export const stepPhoto = (ctx, [photo, layers, name], { style, ...extra } = {}) =>
+	box("", stepLayers(photo, layers).map((file) =>
+		el("image", "", { ...ctx.image(file, ""), decorative: true }, undefined, {
+			style: { width: { value: 100, unit: "%" }, height: { value: 100, unit: "%" }, objectFit: "cover" },
+		})), {
+		editorLabel: `Photo: ${name}`,
+		attributes: [{ name: "data-step-layers", value: "" }],
+		style: { minWidth: px(0), minHeight: px(0), overflow: "hidden", backgroundColor: color("surface-muted"), ...style },
+		...extra,
+	});
+
+const stepCard = (ctx) => (step, i) => {
+	const [, , name, filipino, english, details] = step;
+	return grid("", { columns: 2, columnTracks: ["2fr", "3fr"], columnTracksTablet: ["1fr", "1fr"], columnTracksMobile: ["1fr"] }, [
 		flex("", [
 			flex("", [
 				text(`Step ${i + 1} of ${CONNECTION_STEPS.length}`, "text-style-label text-color-secondary"),
@@ -229,17 +245,7 @@ const stepCard = (ctx) => ([photo, layers, name, filipino, english, details], i)
 			},
 			devices: { tablet: pad("06", "06"), mobile: { gap: sp("04"), ...pad("05", "05"), paddingBottom: sp("02") } },
 		}),
-		// To change the photo: replace the Images in this box, the background first. site.css stacks
-		// them and moves each at its own pace as the step scrolls.
-		box("", stepLayers(photo, layers).map((file) =>
-			el("image", "", { ...ctx.image(file, ""), decorative: true }, undefined, {
-				style: { width: { value: 100, unit: "%" }, height: { value: 100, unit: "%" }, objectFit: "cover" },
-			})), {
-			editorLabel: `Photo: ${name}`,
-			attributes: [{ name: "data-step-layers", value: "" }],
-			style: { minWidth: px(0), minHeight: px(0), overflow: "hidden", backgroundColor: color("surface-muted") },
-			devices: { mobile: { order: -1 } },
-		}),
+		stepPhoto(ctx, step, { devices: { mobile: { order: -1 } } }),
 	], {
 		htmlId: `connection-step-${i + 1}`,
 		editorLabel: `Step ${i + 1}: ${name}`,
@@ -251,6 +257,7 @@ const stepCard = (ctx) => ([photo, layers, name, filipino, english, details], i)
 			backgroundColor: color("surface"),
 		},
 	});
+};
 
 /** In the editor the cards are stacked; src/scripts/connection-steps.ts pins them on the site. */
 const connection = (ctx) =>

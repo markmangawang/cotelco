@@ -3,7 +3,7 @@ import { SERVICES } from "../content/services.mjs";
 import { box, color, el, flex, grid, heading, px, rem, section, sp, text, tile } from "./nodes.mjs";
 
 const intro = (delay = 0) => ({ entrance: { type: "fade-up", duration: 700, delay, trigger: "load" } });
-const rise = { entrance: { type: "fade-up", duration: 400, trigger: "view" } };
+export const rise = { entrance: { type: "fade-up", duration: 400, trigger: "view" } };
 export const column = (gap, extra = {}) => ({ flexDirection: "column", alignItems: "flex-start", gap: sp(gap), ...extra });
 
 export const serviceHeader = (ctx, href, { name, statement, lead, actions }) =>
