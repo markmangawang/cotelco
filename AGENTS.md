@@ -91,6 +91,8 @@ Not rebuilt yet, so they link to the old site (the `live()` links in `design/lin
 
 **FAQs** (`design/pages/faqs.mjs`). EmVB's Accordion; to add a question, copy one in EmVB. Code: only the row's look, chevron and motion (`site.css`). The answers repeat facts from the service pages (fees, surcharge, seminar days), so **change both**. To link to one answer, give the box inside it an HTML ID (`system-loss`, `bapa`): the browser opens it. The hero uses `serviceHeader` with its own `photo`.
 
+**Links to a section** (`#section`) glide there on every page (`scroll-behavior` at the top of `site.css`), and jump under reduced motion. A script that must move the page at once passes `behavior: "instant"`.
+
 **Search fields** all look like the one on `/posts`: EmVB's Search form, styled under `.emvb-search-form` in `site.css`. A field made in code uses the same three classes.
 
 **Wide tables.** `data-wide-table` on a Data table lets it scroll sideways on phones while its first column stays (`site.css`).
