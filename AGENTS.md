@@ -93,6 +93,8 @@ Not rebuilt yet, so they link to the old site (the `live()` links in `design/lin
 
 **Links to a section** (`#section`) glide there on every page (`scroll-behavior` at the top of `site.css`), and jump under reduced motion. A script that must move the page at once passes `behavior: "instant"`.
 
+**Smooth wheel.** On computers the mouse wheel glides, with the Lenis library (`src/scripts/smooth-wheel.ts`). Phones and tablets keep their own scrolling and don't download it, and reduced motion turns it off. Boxes with a scroll of their own (pop-ups, lyrics, open menu) keep it. For a stronger or weaker glide, set `lerp` there (0.1 by default; lower is slower).
+
 **Search fields** all look like the one on `/posts`: EmVB's Search form, styled under `.emvb-search-form` in `site.css`. A field made in code uses the same three classes.
 
 **Wide tables.** `data-wide-table` on a Data table lets it scroll sideways on phones while its first column stays (`site.css`).
