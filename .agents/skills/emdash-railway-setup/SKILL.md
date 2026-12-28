@@ -36,13 +36,15 @@ Variables set through the CLI stay staged until the next deploy.
 5. Upload with the volume flag, which is required when not interactive: `railway volume files -v cotelco-volume upload <local> /<dest>`.
 6. Restart with `railway redeploy -y`, then check the public pages with curl (expect 200) and `/_emdash/admin` (expect a redirect to login).
 
-### Overwriting a live database that already has content (done 18 and 27 Dec 2026)
+### Overwriting a live database that already has content (done 18, 27 and 28 Dec 2026)
 
-1. Take a snapshot inside the container (Node's `node:sqlite`, read-only: `VACUUM INTO '/tmp/live-snapshot.db'`) and download it into `../cotelco-backups/` through `railway ssh` as base64: copying the three files while the site runs can give a broken copy. Compare it with local, table by table, and list `uploads/`: stop if live has edits that local lacks.
-2. Build the new file from a local `.backup`, never from `data.db` itself. Keep the live `users`, `credentials` (passkeys are tied to the address) and `options` rows. Replace the six `staff-placeholder-*` portraits with `board-no-photo.webp` everywhere, remove their `media` rows, and don't upload the files. The editor's undo history of the staff page (`_plugin_storage`, `undo`) names them too: take live's row. `vacuum`, then check integrity. Rehearse: run a production build of the commit with this database on another local port, and check every page, picture and link.
+1. Take a snapshot inside the container (Node's `node:sqlite`, read-only: `VACUUM INTO '/tmp/live-snapshot.db'`) and download it into `../cotelco-backups/` through `railway ssh` as base64: copying the three files while the site runs can give a broken copy. Compare it, table by table, with what was put live last time (`../cotelco-backups/2026-12-28-put-live`): any difference is an edit made on live. Stop if local lacks it. List `uploads/` too.
+2. Build the new file from a local `.backup`, never from `data.db` itself. Keep the live `users`, `credentials` (passkeys are tied to the address) and `options` rows. Replace the six `staff-placeholder-*` portraits with `board-no-photo.webp` everywhere, remove their `media` rows, and don't upload the files. The editor's undo history of the staff page (`_plugin_storage`, `undo`) names them too: take live's row. `vacuum`, then check integrity. Rehearse: run a production build of the commit with this database on another local port, and check every page, picture and link. `data.db` and `uploads/` go in the folder of the build, or it opens an empty starter site.
 3. Upload the missing pictures as one tar, unpacked into `uploads/` without overwriting, and the database as `/incoming.db`. Compare sizes and `sha256sum` through `railway ssh`.
 4. In one `railway ssh` command, check that live is still as in the snapshot, then rename `data.db`, `-wal` and `-shm` to `before-<date>.db…`, then `incoming.db` to `data.db`. Never leave an old `-wal` beside a new database: it corrupts it.
-5. `railway redeploy -y`, then section 6.
+5. `railway redeploy -y` (it prints nothing: confirm with `railway deployment list --json`), then remove the empty `incoming.db-wal` and `-shm`, save a new snapshot as what was put live, and do section 6.
+
+The code deploys first, so for some minutes it runs on the old content: a setting missing there must not break a page.
 
 ## 4. Redeploy and logs
 
