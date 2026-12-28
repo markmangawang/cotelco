@@ -2,7 +2,7 @@
 
 New website for Cotabato Electric Cooperative, Inc. (COTELCO), replacing https://cotelco.com.ph. Built with EmDash (a CMS on Astro) and designed in the **EmVB** visual page builder (`@perkyzz/emvb`).
 
-Last updated: 27 December 2026. **Update this file whenever something described here changes.**
+Last updated: 28 December 2026. **Update this file whenever something described here changes.**
 
 ## Rules the user has set
 
@@ -24,11 +24,11 @@ Last updated: 27 December 2026. **Update this file whenever something described 
 | --- | --- |
 | the editor | EmVB: `/_emdash/admin` > Pages VisualBuilder or Theme Builder |
 | navbar, mega menu | Theme parts `header`, `menu-about`, `menu-consumer-care`, `menu-news`; on phones `mobile-menu` |
-| Service information, How can we help today? | Homepage section `#services`, right under the hero: four photo cards, each leading to a page of its own |
+| Service information, How can we help today? | Homepage section `#services`, right under the hero: four cards with a drawing (`design/content/service-drawings/`, an SVG element in EmVB), each leading to a page of its own |
 | At a glance, rates | Homepage section `#rates`: the month's rate, its change, and a bill estimator |
 | Know your bill | `/power-rates` (not on the homepage any more) |
 | Pay at an office | The offices table with maps on `/pay-your-bill` (not on the homepage any more) |
-| Apply for a new connection, stepper | Homepage section `#new-connection`: 11 pinned steps with photos in layers. `/new-connection` lists the steps in short, with the papers, fees and standards |
+| Apply for a new connection, stepper | Homepage section `#new-connection`: 11 pinned steps with photos in layers. `/new-connection` shows the steps as a grid of photo cards, with the papers, fees and standards |
 | News & Events (homepage) | Sticky category list on the left, latest post per category on the right |
 | News & Events page | `/posts`, theme part `news-landing` |
 | Browse all | The list under the featured posts on `/posts` |
@@ -43,7 +43,7 @@ Last updated: 27 December 2026. **Update this file whenever something described 
 | `/pay-your-bill` | The offices table with maps, before you pay, late bills |
 | `/power-rates` | Where ₱100 goes, the bill estimator, why the rate changes, every charge of the month |
 | `/power-interruptions` | Who to call, before you call, causes, find your feeder |
-| `/new-connection` | The 11 steps in short, seminar, nine papers, fees, what inspectors check, homes far from a pole |
+| `/new-connection` | The 11 steps as photo cards, seminar, nine papers, fees, what inspectors check, homes far from a pole |
 | `/energy-tips` | The Department of Energy's tips, what an appliance uses, the bill estimator |
 | `/posts` | Featured posts, then Browse all. `/posts/page/2` and on are the same list without JavaScript |
 | `/posts/[slug]` | Article (`news-article`): colour panel picked per post, share links, More news |
@@ -59,7 +59,7 @@ Last updated: 27 December 2026. **Update this file whenever something described 
 | `/[slug]` | Other pages. None yet |
 | 404 | `not-found` |
 
-The five service pages are EmVB pages (`design/pages/<slug>.mjs`) that share `design/lib/service-page.mjs`: a header with the photo of their homepage card, and links to the other services at the end.
+The five service pages are EmVB pages (`design/pages/<slug>.mjs`) that share `design/lib/service-page.mjs`: a header with a photo, and links to the other services at the end.
 
 Not rebuilt yet, so they link to the old site (the `live()` links in `design/links.mjs`): FAQs, bids, contact, earlier months' rates. The old site's downloads page is broken, so nothing links to it. `/news-and-events` redirects to `/posts`.
 
@@ -142,8 +142,9 @@ EmVB's element styles have low specificity (`:where`), so a `site.css` rule beat
 
 **Connection step photos.** Each step's photo is 2–3 layers of one size (`design/media/step-photo-<name>-<n>.webp`, 7:6): the background with the gap behind the subject filled in, then the cut-outs. They are Images on top of one another in the box "Photo: …" in EmVB (`data-step-layers`); pick one in the Layers tab.
 - Motion (code, as EmVB can't tie a layer to a pinned step): `connection-steps.ts` finds the middle of each cut-out (`--x`, `--y`) and sets `--step` (0 to 1 through the open card) and `--lean-x`/`--lean-y` (mouse). `site.css` moves the background away while each cut-out grows from its own middle, so the filled gap never shows. Still under reduced motion.
-- To replace a photo: `node design/tools/step-photos/make-layers.mjs <photo> <name> <left> <top> <width>` (Mac only) cuts it into layers; upload them and swap the Images in the same order, the background first.
-- COTELCO's own photos: seminar, inspection, payment, connection, and the meter, which was cut out and placed on the wall of a stand-in photo. **Stand-ins from Unsplash** (free licence), until COTELCO sends photos: estimate, materials, installation, first and final papers. So is the calculator on the "Understand your bill" card. The electrician is a stand-in too: a Philippine Marine Corps electrician, from a US Marine Corps photo of 2010 on Wikimedia Commons (public domain), with two other men and a brand name edited out of the background.
+- `/new-connection#steps` shows the same photos in a grid (`data-staff-grid="steps"`). The 12th cell is a link to the papers, so every row is full at 4, 3 and 2 columns: if a step is added or removed, change that cell too. Code (`site.css`): the cards rise one by one with the scroll, and on hover the cut-outs grow while the background stays still.
+- To replace a photo, do it on **both** pages: `node design/tools/step-photos/make-layers.mjs <photo> <name> <left> <top> <width>` (Mac only) cuts it into layers; upload them and swap the Images in the same order, the background first.
+- COTELCO's own photos: seminar, inspection, payment, connection, and the meter, which was cut out and placed on the wall of a stand-in photo. **Stand-ins from Unsplash** (free licence), until COTELCO sends photos: estimate, materials, installation, first and final papers. So is the calculator in the header of `/power-rates`. The electrician is a stand-in too: a Philippine Marine Corps electrician, from a US Marine Corps photo of 2010 on Wikimedia Commons (public domain), with two other men and a brand name edited out of the background.
 
 **Other scripts** (`src/scripts/`): `connection-steps` (pinned steps, their photos' layers, and the milestones), `reel-numbers` (GM's Corner days), `news-latest` (active category on the homepage), `nav-compact` (header shrinks on scroll), `phone-menu`, `hero-video` (pause button).
 
