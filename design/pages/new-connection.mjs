@@ -5,8 +5,9 @@
 import { CONNECTION_STEPS } from "../content/connection-steps.mjs";
 import { CONTACT, LINKS } from "../links.mjs";
 import { ARROW_DOWN } from "../lib/icons.mjs";
-import { button, el, facts, flex, grid, heading, layout, px, text } from "../lib/nodes.mjs";
-import { bullets, cells, column, otherServices, part, serviceHeader } from "../lib/service-page.mjs";
+import { button, color, el, facts, flex, grid, heading, icon, layout, px, section, sp, text } from "../lib/nodes.mjs";
+import { bullets, cells, column, otherServices, part, rise, serviceHeader } from "../lib/service-page.mjs";
+import { stepPhoto } from "./home.mjs";
 
 const FEES = [
 	"Membership fee|₱5.00|₱5.00",
@@ -19,10 +20,41 @@ const FEES = [
 	"Total|₱617.00|₱1,653.00",
 ];
 
-const steps = CONNECTION_STEPS.map(([, , name, filipino], i) => [
-	String(i + 1),
-	flex("", [text(name, "heading-style-03"), text(filipino, "text-style-body-01 text-color-secondary")], { style: column("02") }),
-]);
+const stepCard = (ctx) => (step, i) => {
+	const [, , name, filipino] = step;
+	return flex("", [
+		stepPhoto(ctx, step, { style: { width: { value: 100, unit: "%" }, aspectRatio: "7/6", flexShrink: 0 } }),
+		flex("", [
+			heading(3, name, "heading-style-03", { devices: { mobile: { fontSize: px(16) } } }),
+			text(filipino, "text-style-body-01 text-color-secondary"),
+		], {
+			style: column("03", { paddingTop: sp("05"), paddingBottom: sp("06"), paddingLeft: sp("05"), paddingRight: sp("05"), minWidth: px(0) }),
+			devices: { mobile: { paddingLeft: sp("04"), paddingRight: sp("04") } },
+		}),
+		text(String(i + 1), "heading-style-03", {
+			editorLabel: "Step number",
+			style: {
+				position: "absolute", top: px(0), left: px(0),
+				width: px(40), height: px(40), lineHeight: 2, textAlign: "center",
+				backgroundColor: color("brand-yellow"),
+			},
+		}),
+	], {
+		editorLabel: `Step ${i + 1}: ${name}`,
+		style: { position: "relative", flexDirection: "column", gap: px(0), minWidth: px(0), backgroundColor: color("surface"), motion: rise },
+	});
+};
+
+/** The 12th cell, so the 11 steps leave no gap in the last row at 4, 3 or 2 columns. */
+const papersTile = () =>
+	el("flexbox", "tile_link", { href: "#papers" }, [
+		text("Next", "text-style-label"),
+		flex("tile_value", [text("Prepare your papers", "heading-style-03"), icon(ARROW_DOWN)]),
+	], {
+		editorLabel: "Next: papers",
+		style: { minWidth: px(0), backgroundColor: color("brand-yellow"), motion: rise },
+		states: { hover: { backgroundColor: color("brand-yellow-light") } },
+	});
 
 export const newConnection = (ctx) => ({
 	title: "New connection",
@@ -37,12 +69,18 @@ export const newConnection = (ctx) => ({
 				button(`Ask us: ${CONTACT.mobile.label}`, CONTACT.mobile.href, "button is-tertiary"),
 			],
 		}),
-		part("The 11 steps", ["Mga hakbangin tungo sa pagpapakabit ng kuryente"], [
-			// One unbroken list on phones.
-			grid("layout_grid", { columns: 2, columnsMobile: 1 }, [facts(steps.slice(0, 6), "2rem"), facts(steps.slice(6), "2rem")], {
-				devices: { mobile: { gap: px(0) } },
+		section("part", [
+			flex("section-header_component", [
+				heading(2, "The 11 steps"),
+				text("Mga hakbangin tungo sa pagpapakabit ng kuryente", "text-color-secondary"),
+			], { style: { motion: rise } }),
+			// site.css: the cards rise in turn, and pointing at one brings its cut-out closer.
+			grid("tile_grid", { columns: 4, columnsTablet: 3, columnsMobile: 2 }, [...CONNECTION_STEPS.map(stepCard(ctx)), papersTile()], {
+				editorLabel: "Steps",
+				attributes: [{ name: "data-staff-grid", value: "4" }],
+				style: { marginTop: sp("07"), borderWidth: px(1), borderStyle: "solid", borderColor: color("border") },
 			}),
-		], { htmlId: "steps" }),
+		], { padding: "padding-section-medium", extra: { htmlId: "steps" } }),
 		part("Start with the seminar", [], [
 			facts([
 				["What", "The Pre-membership Education Seminar (PMES). Everyone who applies attends it first."],
