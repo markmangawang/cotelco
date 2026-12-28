@@ -200,7 +200,7 @@ EmVB breakpoints: tablet ≤ 1024px, mobile ≤ 767px. Opening and closing takes
 | `src/layouts/Base.astro` | Layout: EmVB theme parts, scripts |
 | `astro.config.mjs` | EmDash, EmVB, the featured limit, the speed middleware, redirects |
 | `seed/seed.json` | Collections, fields, taxonomies |
-| `data.db`, `uploads/` | The live content. **Not a git repository, so there is no history: back up first** |
+| `data.db`, `uploads/` | The live content. **Gitignored, so git has no history of them: take a temporary copy before a change** |
 
 ## Commands
 
@@ -216,7 +216,7 @@ npm run design:push  # adds what is missing, changes nothing else
 
 ## Changing live content
 
-1. Back up: `sqlite3 data.db ".backup <file>"`, into `../cotelco-backups/` (outside the project), with a copy of `uploads/`.
+1. Take a temporary copy, as git doesn't hold the content: `sqlite3 data.db ".backup <file>"` into the session's temporary folder, plus `uploads/` if files will change. Delete it once the user is happy with the result.
 2. Edit the source in `design/`.
 3. With a temporary script in `design/`, use `EmDashClient` (`emdash/client`, `{ baseUrl, devBypass: true }`): `get(collection, id, { raw: true })`. Stop if there is an unpublished draft, or if the part you are changing differs from the old source: the user edited it.
 4. Change only that part, `update` with `_rev`, then `publish`. Delete the script.
