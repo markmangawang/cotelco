@@ -25,7 +25,9 @@ const page = found?.entry;
 // EmVB types its entry data as unknown; it has the id, title and SEO fields used below.
 const entry = (emvb?.entry ?? page) as typeof page;
 if (!entry) {
-	return Astro.rewrite("/404");
+	// The old site had its news at the top level: /some-story is now /posts/some-story.
+	const { entry: post } = await getEmDashEntry("posts", slug);
+	return post ? Astro.redirect(`/posts/${post.id}`, 301) : Astro.rewrite("/404");
 }
 
 const seo = getSeoMeta(entry, {
