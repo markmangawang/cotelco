@@ -46,6 +46,11 @@ Last updated: 28 December 2026. **Update this file whenever something described 
 | `/new-connection` | The 11 steps as photo cards, seminar, nine papers, fees, what inspectors check, homes far from a pole |
 | `/energy-tips` | The Department of Energy's tips, what an appliance uses, the bill estimator |
 | `/faqs` | Four topics of questions, then the hotline and email. Short answers, each linked to the section that says more |
+| `/bids` | Every entry of the `bids` collection, newest first, in the homepage's rows. The documents are still on the old site |
+| `/contact` | Numbers, email, the main office's map. No message form: it needs an email service |
+| `/scholarship-program` | What the scholarship pays, who can apply, papers, exam. **DRAFT**: from COTELCO's page of 2018 |
+| `/community-programs` | Member councils (`#mseac`), barangay chapters (`#barangay`), Pamaskong Handog (`#pamasko`): the old CSR, MCEP Corner and Pamaskong Regalo pages in one. **DRAFT**: from 2018 to 2020 |
+| `/privacy-notice` | COTELCO's Data Privacy Notice of June 2024. A legal text: COTELCO approves any change |
 | `/posts` | Featured posts, then Browse all. `/posts/page/2` and on are the same list without JavaScript |
 | `/posts/[slug]` | Article (`news-article`): colour panel picked per post, share links, More news |
 | `/category/[slug]`, `/tag/[slug]` | `news-archive`, 12 per page with page numbers |
@@ -62,14 +67,18 @@ Last updated: 28 December 2026. **Update this file whenever something described 
 
 The five service pages are EmVB pages (`design/pages/<slug>.mjs`) that share `design/lib/service-page.mjs`: a header (see "Service page heroes"), and links to the other services at the end.
 
-Not rebuilt yet, so they link to the old site (the `live()` links in `design/links.mjs`): bids, contact, earlier months' rates. The old site's downloads page is broken, so nothing links to it. `/news-and-events` redirects to `/posts`, and the old `/consumer-care/faqs` to `/faqs`.
+The five pages after `/faqs` use `plainHeader` and `related` in the same file: the yellow fade without a picture.
+
+**Still on the old site** (the `live()` links in `design/links.mjs`, and `source_url` of each bid): bid documents, bids before 2026, earlier months' rates, and three PDFs (rate schedule, energy tips, net metering). **Move these files before cotelco.com.ph points to this site, or the links break**: `/bid/…` would even lead back to `/bids`.
+
+**Old addresses.** Every page of the old site redirects to the page that took over its content: `redirects` in `astro.config.mjs`, plus three in the admin (Redirects). An old news post (`/some-story`) goes to `/posts/some-story` by itself once it is a post here with the same slug (`src/pages/[slug].astro`). Only 4 of the old site's 64 are here so far; the rest give a 404.
 
 ## Content
 
 - `posts`: `title`, `featured_image`, `content`, `excerpt`, `featured` (switch). 8 posts: 4 news, 4 advisories.
 - Categories: `notices`, `community`, `power-advisories`.
-- `bids`: shown on the homepage. `pages`: empty.
-- `emvb_pages`, `emvb_theme_parts`: what EmVB saves. Homepage ID `01M9NWBT8KH3M50TG1KKBBVZ7E`, Company profile `01M9XFKB1GWMT4G02JK7F6E3W2`, COTELCO Hymn `01M9XSGX2GC3SHZ85DTYCWBM0K`, GM's Corner `01M9YX0H3YTFQVK067Q4RV7K86`, Management staff `01MA21M8ZT2PDTF341D31HD9QC`, Board of directors `01MA23FEXTKGC2SBKGTCBNFHFD`, Photo gallery `01MA29B909Y3HQCQCM3CEACEP1`, Pay your bill `01MASB979VGFF8PSMS72CMBAJA`, Power rates `01MASB97C4W4GPCRWK8P4E3KPX`, Power interruptions `01MASB97D084HVDVW5NRFPQYZ2`, New connection `01MASB97E04GCM3E8MNKTDTG68`, Energy tips `01MASB97ET6X06S8DRKGWKPF55`, FAQs `01MAX9P0AARASW8E7K9BNCKVCG`.
+- `bids`: the 14 of 2026. The homepage shows the latest three, `/bids` all of them (50 at most, EmVB's limit for one loop). `pages`: empty.
+- `emvb_pages`, `emvb_theme_parts`: what EmVB saves. Homepage ID `01M9NWBT8KH3M50TG1KKBBVZ7E`, Company profile `01M9XFKB1GWMT4G02JK7F6E3W2`, COTELCO Hymn `01M9XSGX2GC3SHZ85DTYCWBM0K`, GM's Corner `01M9YX0H3YTFQVK067Q4RV7K86`, Management staff `01MA21M8ZT2PDTF341D31HD9QC`, Board of directors `01MA23FEXTKGC2SBKGTCBNFHFD`, Photo gallery `01MA29B909Y3HQCQCM3CEACEP1`, Pay your bill `01MASB979VGFF8PSMS72CMBAJA`, Power rates `01MASB97C4W4GPCRWK8P4E3KPX`, Power interruptions `01MASB97D084HVDVW5NRFPQYZ2`, New connection `01MASB97E04GCM3E8MNKTDTG68`, Energy tips `01MASB97ET6X06S8DRKGWKPF55`, FAQs `01MAX9P0AARASW8E7K9BNCKVCG`, Bids `01MAXQS1H7J52CEW037S31R6EH`, Contact `01MAXQS1K3MWRARREKRFTX8K69`, Scholarship program `01MAXQS1NZHMSZ20PM785SZJKS`, Community programs `01MAXQS1QXV1S72ET4N80DQ8X2`, Privacy notice `01MAXQS1SMNW7X1DG10NB96GHQ`.
 
 ## How the custom parts work
 
@@ -192,7 +201,7 @@ EmVB breakpoints: tablet ≤ 1024px, mobile ≤ 767px. Opening and closing takes
 
 | Path | Holds |
 | --- | --- |
-| `design/` | The EmVB design as code, to rebuild a new site: `pages/home.mjs`, `pages/company-profile.mjs`, `pages/cotelco-hymn.mjs` (lyrics in `content/hymn.mjs`), `pages/general-manager-corner.mjs`, `pages/management-staff.mjs`, `pages/board-of-directors.mjs`, `pages/photo-gallery.mjs` (photos and titles in `content/gallery.mjs`), the five service pages, `pages/faqs.mjs`, `theme/`, `content/` (`towns.mjs`: map shapes, `connection-steps.mjs`, `rates.mjs`, `services.mjs`, `feeders.mjs`), `links.mjs` |
+| `design/` | The EmVB design as code, to rebuild a new site: `pages/home.mjs`, `pages/company-profile.mjs`, `pages/cotelco-hymn.mjs` (lyrics in `content/hymn.mjs`), `pages/general-manager-corner.mjs`, `pages/management-staff.mjs`, `pages/board-of-directors.mjs`, `pages/photo-gallery.mjs` (photos and titles in `content/gallery.mjs`), the five service pages, `pages/faqs.mjs`, `pages/bids.mjs`, `pages/contact.mjs`, `pages/scholarship-program.mjs`, `pages/community-programs.mjs`, `pages/privacy-notice.mjs`, `theme/`, `content/` (`towns.mjs`: map shapes, `connection-steps.mjs`, `rates.mjs`, `services.mjs`, `feeders.mjs`), `links.mjs` |
 | `design/tools/step-photos/` | Cuts a photo into the layers of a connection step (see "Connection step photos") |
 | `design/tools/franchise-map/` | Scripts that traced the franchise map from `media/system-map.jpg`: rerun them if COTELCO sends a better map |
 | `public/styles/site.css` | Styles EmVB has no setting for. Also loaded in the editor; start a selector with `main` to leave the editor out |
@@ -241,6 +250,7 @@ npm run design:push  # adds what is missing, changes nothing else
 - The site is in staging (`noindex`): turn that off at launch.
 - The rates are typed in by hand every month (see "New month's rates").
 - The old site's "Know your bill" PDF shows a customer's details.
+- A published post called "Test" is in the local content.
 - The breadcrumb on `/posts` ends in "Home /".
 - Not tested: Safari, Firefox, real phones, scheduled posts against the limit of five.
 - Waiting for COTELCO: office addresses and direct numbers, the raw photos of the six managers, portraits of two directors, photos for six connection steps, and a check of the older facts on the service pages (fees of 2020, payment rules and feeders of 2018).
