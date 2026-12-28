@@ -74,10 +74,10 @@ export const newConnection = (ctx) => ({
 				heading(2, "The 11 steps"),
 				text("Mga hakbangin tungo sa pagpapakabit ng kuryente", "text-color-secondary"),
 			], { style: { motion: rise } }),
-			// site.css: the cards rise in turn, and pointing at one brings its cut-out closer.
+			// site.css: the cards rise one by one with the scroll; pointing at one brings its cut-out closer.
 			grid("tile_grid", { columns: 4, columnsTablet: 3, columnsMobile: 2 }, [...CONNECTION_STEPS.map(stepCard(ctx)), papersTile()], {
 				editorLabel: "Steps",
-				attributes: [{ name: "data-staff-grid", value: "4" }],
+				attributes: [{ name: "data-staff-grid", value: "steps" }],
 				style: { marginTop: sp("07"), borderWidth: px(1), borderStyle: "solid", borderColor: color("border") },
 			}),
 		], { padding: "padding-section-medium", extra: { htmlId: "steps" } }),

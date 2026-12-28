@@ -1211,7 +1211,62 @@ main [data-staff-grid] > :hover img {
 	scale: 1.06;
 }
 
-/* The 11 steps on /new-connection: only the cut-outs come closer, each from its own middle
+/* The 11 steps on /new-connection: the cards rise one by one with the scroll. A row takes its own
+   height to scroll in, so its cards share that distance and the next row starts when it is done. */
+main [data-staff-grid="steps"] {
+	--across: 4;
+
+	/* The lines come with each card, so no empty block shows before it. */
+	border-color: transparent;
+	background: none;
+}
+
+main [data-staff-grid="steps"] > * {
+	box-shadow: 0 0 0 1px var(--emvb-c-border);
+	--start: calc(var(--turn, 0) * 100% / var(--across) + 10vh);
+
+	animation-range: entry var(--start) entry calc(var(--start) + 100% / var(--across));
+}
+
+@media (min-width: 1025px) {
+	main [data-staff-grid="steps"] > :nth-child(4n + 2) {
+		--turn: 1;
+	}
+
+	main [data-staff-grid="steps"] > :nth-child(4n + 3) {
+		--turn: 2;
+	}
+
+	main [data-staff-grid="steps"] > :nth-child(4n) {
+		--turn: 3;
+	}
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+	main [data-staff-grid="steps"] {
+		--across: 3;
+	}
+
+	main [data-staff-grid="steps"] > :nth-child(3n + 2) {
+		--turn: 1;
+	}
+
+	main [data-staff-grid="steps"] > :nth-child(3n) {
+		--turn: 2;
+	}
+}
+
+@media (max-width: 767px) {
+	main [data-staff-grid="steps"] {
+		--across: 2;
+	}
+
+	main [data-staff-grid="steps"] > :nth-child(2n) {
+		--turn: 1;
+	}
+}
+
+/* Here only the cut-outs come closer, each from its own middle
    (connection-steps.ts), so the photo gains depth and its background stays covered. */
 main [data-staff-grid] [data-step-layers] > * {
 	transform-origin: var(--x, 50%) var(--y, 50%);
