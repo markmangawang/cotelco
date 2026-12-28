@@ -46,8 +46,14 @@ export const LINKS = {
 	gallery: "/photo-gallery",
 	energyTipsPdf: live("/wp-content/uploads/2018/05/household_energy_saving_tips.pdf"),
 	rateSchedules: live("/power-rates/"),
-	bids: live("/bids"),
-	contact: live("/contact-us/"),
+	bids: "/bids",
+	olderBids: live("/bids/"),
+	contact: "/contact",
+	scholarship: "/scholarship-program",
+	community: "/community-programs",
+	communityPhotos: "/photo-gallery#social-responsibility",
+	privacy: "/privacy-notice",
+	netMeteringPdf: live("/wp-content/uploads/2024/09/How-to-Apply-for-Net-Metering-Final.pdf"),
 };
 
 export const SOCIAL = [

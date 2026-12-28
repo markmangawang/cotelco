@@ -59,6 +59,38 @@ export const serviceHeader = (ctx, href, { name, statement, lead, actions, photo
 	return { ...words, children: [...words.children, picture] };
 };
 
+/** The same words without a picture, for the pages that have none. */
+export const plainHeader = ({ name, statement, lead, actions = [] }) =>
+	section("header", [
+		flex("", [
+			heading(1, name, "text-style-label", { style: { motion: intro() } }),
+			text(statement, "", {
+				style: {
+					fontSize: { var: "fluid-display-01", from: "fontSize" },
+					fontWeight: 300,
+					lineHeight: 1.15,
+					maxWidth: rem(56),
+					motion: intro(120),
+				},
+			}),
+			text(lead, "text-style-lead", { style: { maxWidth: rem(44), motion: intro(240) } }),
+			actions.length > 0 && flex("button-group", actions, { style: { marginTop: sp("05"), motion: intro(360) } }),
+		], { style: column("06") }),
+	], { padding: "padding-section-medium", extra: { style: { gradient: YELLOW_FADE } } });
+
+/** Links to related pages, on the sand band that ends a page. */
+export const related = (title, links) =>
+	section("more", [
+		grid("layout_grid", { columns: 4, columnsTablet: 1 }, [
+			flex("section-header_component", [heading(2, title)], { style: { motion: rise } }),
+			grid("tile_grid column-span-3", { columns: links.length, columnsTablet: 1 },
+				links.map(([label, value, href]) => ({
+					...tile(label, value, href),
+					states: { hover: { backgroundColor: color("brand-yellow-light") } },
+				})), { attributes: [{ name: "data-profile-motion", value: "" }], style: { motion: rise } }),
+		]),
+	], { padding: "padding-section-medium", extra: { style: { backgroundColor: color("surface-muted") } } });
+
 /** Heading and notes in the first four columns, content in the other twelve, with a line above. */
 export const part = (title, notes, content, extra = {}) =>
 	section("part", [

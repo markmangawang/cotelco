@@ -20,7 +20,10 @@ import { NEWS_CATEGORIES, posts } from "./content/posts.mjs";
 import { bids } from "./content/notices.mjs";
 import { SERVICE_PHOTOS } from "./content/services.mjs";
 import { BOARD_PHOTOS, boardOfDirectors } from "./pages/board-of-directors.mjs";
+import { bidsPage } from "./pages/bids.mjs";
+import { communityPrograms } from "./pages/community-programs.mjs";
 import { companyProfile } from "./pages/company-profile.mjs";
+import { contact } from "./pages/contact.mjs";
 import { cotelcoHymn } from "./pages/cotelco-hymn.mjs";
 import { energyTips } from "./pages/energy-tips.mjs";
 import { FAQS_PHOTO, faqs } from "./pages/faqs.mjs";
@@ -32,6 +35,8 @@ import { payYourBill } from "./pages/pay-your-bill.mjs";
 import { GALLERY_PHOTOS, photoGallery } from "./pages/photo-gallery.mjs";
 import { powerInterruptions } from "./pages/power-interruptions.mjs";
 import { powerRates } from "./pages/power-rates.mjs";
+import { privacyNotice } from "./pages/privacy-notice.mjs";
+import { scholarshipProgram } from "./pages/scholarship-program.mjs";
 import { FONTS, siteStyles } from "./site-styles.mjs";
 import { billEstimator } from "./theme/bill-estimator.mjs";
 import { footer } from "./theme/footer.mjs";
@@ -194,6 +199,7 @@ async function pushDesign() {
 	const pages = [
 		home, companyProfile, cotelcoHymn, generalManagerCorner, managementStaff, boardOfDirectors, photoGallery,
 		payYourBill, powerRates, powerInterruptions, newConnection, energyTips, faqs,
+		bidsPage, contact, scholarshipProgram, communityPrograms, privacyNotice,
 	];
 	for (const build of pages) {
 		const { slug, ...data } = build(ctx);

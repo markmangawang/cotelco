@@ -1793,6 +1793,19 @@ main [data-reel].is-rolling .reel-strip {
 	color: var(--emvb-c-brand-yellow-dark);
 }
 
+/* The main office's map on /contact. Its address is beside it already. */
+main #office .emvb-map-address {
+	display: none;
+}
+
+main #office .emvb-map-link {
+	color: var(--emvb-c-brand-yellow-dark);
+}
+
+main #office .emvb-map-load {
+	border-radius: 0;
+}
+
 .office-detail .emvb-map-frame {
 	width: 100%;
 	min-height: 360px;
