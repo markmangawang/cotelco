@@ -250,7 +250,6 @@ npm run design:push  # adds what is missing, changes nothing else
 - The site is in staging (`noindex`): turn that off at launch.
 - The rates are typed in by hand every month (see "New month's rates").
 - The old site's "Know your bill" PDF shows a customer's details.
-- A published post called "Test" is in the local content.
 - The breadcrumb on `/posts` ends in "Home /".
 - Not tested: Safari, Firefox, real phones, scheduled posts against the limit of five.
 - Waiting for COTELCO: office addresses and direct numbers, the raw photos of the six managers, portraits of two directors, photos for six connection steps, and a check of the older facts on the service pages (fees of 2020, payment rules and feeders of 2018).
