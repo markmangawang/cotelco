@@ -37,7 +37,7 @@ import { GALLERY_PHOTOS, photoGallery } from "./pages/photo-gallery.mjs";
 import { powerInterruptions } from "./pages/power-interruptions.mjs";
 import { powerRates } from "./pages/power-rates.mjs";
 import { privacyNotice } from "./pages/privacy-notice.mjs";
-import { scholarshipProgram } from "./pages/scholarship-program.mjs";
+import { SCHOLARSHIP_PHOTO, scholarshipProgram } from "./pages/scholarship-program.mjs";
 import { FONTS, siteStyles } from "./site-styles.mjs";
 import { billEstimator } from "./theme/bill-estimator.mjs";
 import { footer } from "./theme/footer.mjs";
@@ -108,6 +108,7 @@ async function pushMedia() {
 		...STEP_PHOTOS,
 		...SERVICE_PHOTOS,
 		FAQS_PHOTO,
+		SCHOLARSHIP_PHOTO,
 		...NET_METERING_FILES,
 		...STAFF_PHOTOS,
 		...BOARD_PHOTOS,

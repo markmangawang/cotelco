@@ -2959,6 +2959,261 @@ main [data-hymn-player]:fullscreen video {
 	}
 }
 
+/* Scholarship program, How it works: the climb over the semesters. `--lit` (0 to 1, from
+   src/scripts/scholarship.ts) uncovers the lit copy of the drawing; the script's slider lies over it. */
+[data-semester-climb] {
+	position: relative;
+	height: clamp(11rem, 24vw, 21rem);
+}
+
+[data-semester-climb] > :not(input),
+[data-semester-climb] svg {
+	display: block;
+	width: 100% !important;
+	height: 100% !important;
+}
+
+[data-semester-climb] path {
+	vector-effect: non-scaling-stroke;
+}
+
+[data-semester-climb] svg > g:last-child {
+	clip-path: inset(0 calc(100% - var(--lit, 1) * 100%) 0 0);
+	transition: clip-path 240ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+/* The wire starts low, so the total stands in the empty corner above it. */
+@media (min-width: 1025px) {
+	main [data-semesters] > :first-child {
+		position: absolute;
+		z-index: 1;
+		top: 0;
+		left: 0;
+		pointer-events: none;
+	}
+}
+
+[data-semester-climb] input {
+	--grip: calc(100% / 8);
+	appearance: none;
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	background: none;
+	cursor: ew-resize;
+	/* A finger moving up or down still scrolls the page. */
+	touch-action: pan-y;
+	outline: none;
+}
+
+[data-semester-climb] input::-webkit-slider-runnable-track {
+	height: 100%;
+}
+
+/* The grip is one column wide: a square handle at the foot of its pole. */
+[data-semester-climb] input::-webkit-slider-thumb {
+	appearance: none;
+	width: var(--grip);
+	height: 100%;
+	border: 0;
+	background: var(--handle) center bottom 0.75rem / 2.5rem 2.5rem no-repeat;
+}
+
+[data-semester-climb] input::-moz-range-thumb {
+	width: var(--grip);
+	height: 100%;
+	border: 0;
+	border-radius: 0;
+	background: var(--handle) center bottom 0.75rem / 2.5rem 2.5rem no-repeat;
+}
+
+[data-semester-climb] {
+	--handle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%2315130E' d='M0 0h40v40H0z'/%3E%3Cpath fill='none' stroke='%23FEBE00' stroke-width='2' d='m15 14-6 6 6 6m10-12 6 6-6 6'/%3E%3C/svg%3E");
+}
+
+[data-semester-climb]:has(input:focus-visible) {
+	outline: 2px solid var(--focus);
+	outline-offset: 2px;
+}
+
+/* Who can apply: six switches on one wire, and a lamp. `--lit` is the share that is on. */
+[data-lamp] {
+	--lamp-glow: var(--emvb-c-brand-yellow);
+	--lamp-shade: var(--emvb-c-surface-night);
+}
+
+[data-lamp] > :first-child,
+[data-lamp] svg {
+	display: block;
+	width: 100% !important;
+	max-width: 22rem;
+	height: auto !important;
+	overflow: visible;
+}
+
+[data-lamp] svg {
+	transform-origin: top;
+}
+
+/* Beside the switches, the cable reaches the top of the section. */
+@media (min-width: 1025px) {
+	[data-lamp] {
+		position: relative;
+	}
+
+	[data-lamp]::before {
+		content: "";
+		position: absolute;
+		bottom: 100%;
+		left: min(50%, 11rem);
+		height: 6rem;
+		border-inline-start: 2px solid;
+		translate: -1px;
+	}
+}
+
+[data-lamp] [id$="lamp-halo"],
+[data-lamp] [id$="lamp-bulb"] {
+	fill-opacity: var(--lit, 0);
+	transition: fill-opacity var(--ease-nav);
+}
+
+[data-lamp] [id$="lamp-halo"] {
+	opacity: var(--lit, 0);
+	transition: opacity var(--ease-nav);
+}
+
+[data-switch] {
+	border-block-start: 1px solid var(--emvb-c-border-inverse);
+	transition: border-color var(--ease-nav);
+}
+
+[data-switches].is-ready [data-switch] {
+	padding-inline-start: 5rem;
+}
+
+/* The checkbox covers its line, so all of it can be pressed. */
+[data-switch] input {
+	--track: var(--emvb-c-border-inverse);
+	--knob: var(--emvb-c-text-inverse);
+	appearance: none;
+	position: absolute;
+	inset: 0;
+	margin: 0;
+	border-radius: 0;
+	cursor: pointer;
+}
+
+[data-switch] input:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: -2px;
+}
+
+/* The wire from switch to switch, live where its switch is on. */
+[data-switches].is-ready [data-switch]::before {
+	content: "";
+	position: absolute;
+	inset-block: 0;
+	left: 1.75rem;
+	width: 2px;
+	background: var(--emvb-c-border-inverse);
+	transition: background-color var(--ease-nav);
+}
+
+[data-switch] input::before,
+[data-switch] input::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	translate: 0 -50%;
+	transition: background-color 240ms, translate 240ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+[data-switch] input::before {
+	left: 0;
+	width: 3.5rem;
+	height: 2rem;
+	background: var(--track);
+	box-shadow: 0 0 0 1px var(--emvb-c-text-inverse-muted);
+}
+
+[data-switch] input::after {
+	left: 0.25rem;
+	width: 1.5rem;
+	height: 1.5rem;
+	background: var(--knob);
+}
+
+[data-switch] input:checked {
+	--track: var(--emvb-c-brand-yellow);
+	--knob: var(--emvb-c-text-primary);
+}
+
+[data-switch] input:checked::after {
+	translate: 1.5rem -50%;
+}
+
+[data-switches].is-ready [data-switch]:has(:checked)::before {
+	background: var(--emvb-c-brand-yellow);
+}
+
+@media (hover: hover) {
+	[data-switch]:has(input:hover) {
+		background: rgb(255 255 255 / 0.06);
+	}
+}
+
+/* Kept in place while hidden, so nothing jumps when the lamp goes on. */
+[data-switches].is-ready:not(.is-lit) [data-switch-done] {
+	visibility: hidden;
+	opacity: 0;
+}
+
+[data-switch-done] {
+	transition: opacity var(--ease-nav);
+}
+
+/* All six: the light is on. */
+main section:has([data-switches]) {
+	transition: background-color var(--ease-nav), color var(--ease-nav);
+}
+
+main section:has([data-switches].is-lit) {
+	background-color: var(--emvb-c-brand-yellow);
+	color: var(--emvb-c-text-primary);
+}
+
+[data-switches].is-lit [data-lamp] {
+	--lamp-glow: #fff;
+	--lamp-shade: var(--emvb-c-text-primary);
+}
+
+[data-switches].is-lit [data-lamp] svg {
+	animation: lamp-sway 1.6s ease-out;
+}
+
+[data-switches].is-lit [data-switch] {
+	border-color: rgb(21 19 14 / 0.3);
+}
+
+[data-switches].is-lit [data-switch]::before,
+[data-switches].is-lit [data-switch]:has(:checked)::before {
+	background: var(--emvb-c-text-primary);
+}
+
+[data-switches].is-lit [data-switch] input {
+	--track: var(--emvb-c-text-primary);
+	--knob: var(--emvb-c-brand-yellow);
+}
+
+@keyframes lamp-sway {
+	20% { rotate: 2.5deg; }
+	45% { rotate: -1.6deg; }
+	70% { rotate: 0.8deg; }
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.is-pinned [data-step-layers] > * {
 		scale: none !important;
@@ -2997,6 +3252,11 @@ main [data-hymn-player]:fullscreen video {
 	main .emvb-accordion ::details-content,
 	.emvb-lightbox,
 	.emvb-lightbox *,
+	main [data-semester-climb] *,
+	main section:has([data-switches]),
+	main [data-switches] *,
+	main [data-switches] ::before,
+	main [data-switches] ::after,
 	main [data-hymn-player],
 	main [data-hymn-player] *,
 	main [data-hymn-player] ::before,
