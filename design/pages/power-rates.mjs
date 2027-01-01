@@ -1,11 +1,12 @@
 /**
- * /power-rates: where ₱100 goes, a bill estimate, then every charge on COTELCO's schedule.
+ * /power-rates: where ₱100 goes, a bill estimate, then every charge as a receipt.
  * The figures are in content/rates.mjs. DRAFT: what each charge pays for is in our words.
  */
-import { CHARGES, RATES, SHARES, bill, peso } from "../content/rates.mjs";
+import { billLines, plain } from "../../src/utils/bill.ts";
+import { BILL, CHARGES, RATES, SHARES, bill, peso } from "../content/rates.mjs";
 import { LINKS } from "../links.mjs";
 import { ARROW_DOWN } from "../lib/icons.mjs";
-import { button, color, el, flex, grid, heading, layout, line, link, px, sp, text } from "../lib/nodes.mjs";
+import { box, button, color, el, flex, grid, heading, layout, line, link, px, rem, sp, text } from "../lib/nodes.mjs";
 import { column, estimate, otherServices, part, serviceHeader } from "../lib/service-page.mjs";
 
 /**
@@ -17,6 +18,7 @@ const share = ([name, detail, amount]) =>
 		flex("", [heading(3, name, "heading-style-03"), text(detail, "text-style-body-01 text-color-secondary")], { style: column("02") }),
 		flex("", [text(peso(amount, 1), "heading-style-03")], {
 			editorLabel: `Bar: ${name}`,
+			attributes: [{ name: "data-share-bar", value: "" }],
 			style: {
 				alignItems: "center",
 				justifyContent: "flex-end",
@@ -31,6 +33,67 @@ const share = ([name, detail, amount]) =>
 			},
 		}),
 	], { style: { ...line("Top"), alignItems: "center", gap: sp("06"), paddingTop: sp("05"), paddingBottom: sp("05") }, devices: { mobile: { gap: sp("04") } } });
+
+const KWH = 200;
+const hook = (name) => [{ name: `data-receipt${name}`, value: "" }];
+const LINES = BILL.flatMap(({ groups }) => groups.flatMap(([, rows]) => rows));
+const AMOUNTS = new Map(billLines(KWH, LINES.map(([, rate, , own]) => ({ rate, own: Boolean(own) }))).map((amount, i) => [LINES[i], amount]));
+const sum = (rows) => plain(rows.reduce((all, row) => all + AMOUNTS.get(row), 0));
+const pair = (name, value, extra = {}) =>
+	grid("", { columns: 2, columnTracks: ["1fr", "auto"] }, [text(name), value], { ...extra, style: { gap: sp("05"), ...extra.style } });
+
+/** One line of the bill. Type a new month's rate here; receipt.ts works out the amount from it. */
+const receiptLine = (row) => {
+	const [name, rate, note, own] = row;
+	return grid("", { columns: 3, columnTracks: ["1fr", "auto", "5rem"] }, [
+		text(name),
+		text(rate, "", { attributes: hook("-rate") }),
+		text(plain(AMOUNTS.get(row)), "", { attributes: hook("-amount"), style: { textAlign: "right" } }),
+		box("", [text(note, "text-style-body-01")], { editorLabel: "What it pays for", attributes: hook("-note") }),
+	], {
+		editorLabel: `Line: ${name}`,
+		attributes: [...hook("-line"), ...(own ? hook("-own") : [])],
+		style: { gap: px(0), columnGap: sp("04") },
+	});
+};
+
+/**
+ * The receipt: COTELCO's own sample bill, without the customer's details, with this month's rates.
+ * EmVB holds every word and rate. receipt.ts adds the kWh box, the sums and the notes that open;
+ * site.css the paper. Without them it is a 200 kWh bill with a note under each line.
+ */
+const receipt = (ctx) =>
+	flex("", [
+		flex("", [
+			el("image", "", ctx.image("logo.png", "COTELCO"), undefined, { attributes: hook("-logo"), style: { width: px(176), height: "auto" } }),
+			text("Manubuan, Matalam, Cotabato"),
+			heading(3, RATES.month, "heading-style-03", { style: { marginTop: sp("05") } }),
+			text("Sample bill"),
+		], { editorLabel: "Top of the bill", style: { flexDirection: "column", alignItems: "center", gap: sp("02") } }),
+		flex("", [
+			pair("Consumer type", text("Residential")),
+			pair("kWh used", text(String(KWH), "", { attributes: hook("-kwh") })),
+		], { editorLabel: "Use", attributes: hook("-rule"), style: column("03", { alignItems: "stretch" }) }),
+		...BILL.map(({ subtotal, groups }) => box("", [
+			...groups.flatMap(([name, rows]) => [text(name, "", { attributes: hook("-group") }), ...rows.map(receiptLine)]),
+			pair(`Subtotal, ${subtotal.toLowerCase()}`, text(sum(groups.flatMap(([, rows]) => rows)), "", { attributes: hook("-subtotal") }), { style: { fontWeight: 600, paddingTop: sp("03") } }),
+		], { editorLabel: subtotal, attributes: [...hook("-part"), ...hook("-rule")] })),
+		pair("Current bill", text(sum(LINES), "", { attributes: hook("-total") }), {
+			attributes: hook("-rule"),
+			style: { fontSize: rem(1.5), fontWeight: 600 },
+		}),
+		text("A sample, not a bill to pay. Discounts, unpaid bills and surcharges are not in it.", "text-style-body-01"),
+	], {
+		editorLabel: "Receipt",
+		attributes: hook(""),
+		style: {
+			flexDirection: "column", alignItems: "stretch", gap: sp("06"),
+			width: { value: 100, unit: "%" }, maxWidth: rem(34),
+			paddingTop: sp("08"), paddingBottom: sp("07"), paddingLeft: sp("06"), paddingRight: sp("06"),
+			backgroundColor: color("surface"),
+		},
+		devices: { mobile: { paddingLeft: sp("05"), paddingRight: sp("05") } },
+	});
 
 export const powerRates = (ctx) => ({
 	title: "Power rates",
@@ -60,17 +123,24 @@ export const powerRates = (ctx) => ({
 				], { style: column("03") }),
 			]),
 		]),
-		part("Every charge", [
-			`${RATES.month}, in peso per kilowatt-hour unless a row says otherwise.`,
+		part("Every charge on your bill", [
+			`A home’s bill for ${RATES.month}, line by line.`,
+			text("Set your own kWh, and pick a line to see what it pays for.", "text-color-secondary", { attributes: hook("-hint") }),
 			flex("", [
 				link("Download the schedule (PDF)", RATES.schedule, "text-style-link"),
 				link("Earlier months", LINKS.rateSchedules, "text-style-link"),
 			], { style: column("03") }),
 		], [
-			el("data-table", "", {
-				columns: ["Charge", "Homes", "Low voltage", "High voltage", "What it pays for"],
-				rows: CHARGES.map(([name, use, ...prices]) => [name, ...prices, use].join("|")),
-			}, undefined, { attributes: [{ name: "data-wide-table", value: "" }] }),
+			receipt(ctx),
+			el("accordion", "", {}, [
+				el("accordion-item", "", { summary: "Rates for low and high voltage customers" }, [
+					text("In peso per kilowatt-hour unless a row says otherwise.", "text-style-body-01 text-color-secondary", { style: { marginBottom: sp("05") } }),
+					el("data-table", "", {
+						columns: ["Charge", "Low voltage", "High voltage"],
+						rows: CHARGES.map(([name, , ...prices]) => [name, ...prices].join("|")),
+					}, undefined, { attributes: [{ name: "data-wide-table", value: "" }] }),
+				]),
+			], { style: { marginTop: sp("09") } }),
 		], { htmlId: "charges" }),
 		otherServices(LINKS.powerRates),
 	]),

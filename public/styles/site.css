@@ -3470,6 +3470,232 @@ main [data-parol-next]:not(.is-ready) {
 	}
 }
 
+/* Power rates: the bars of ₱100 fill once (share-bars.ts). The bar's gradient grows over plain sand,
+   so each one stops at the share set in EmVB. */
+main [data-share-bar] {
+	background-color: var(--emvb-c-surface-muted);
+	background-repeat: no-repeat;
+	background-position: left;
+	background-size: 100% 100%;
+	transition: background-size 1000ms cubic-bezier(0, 0, 0.3, 1);
+}
+
+@media screen {
+	main [data-share-bar].is-empty {
+		background-size: 0% 100%;
+		transition: none;
+	}
+}
+
+/* Power rates: the bill as a receipt (receipt.ts). EmVB has the words, rates and spacing; this is the
+   paper, its print, and the notes: under their line, or beside it on wide screens. */
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-weight: 400;
+	font-display: swap;
+	src: url("/fonts/ibm-plex-mono-400.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "IBM Plex Mono";
+	font-weight: 600;
+	font-display: swap;
+	src: url("/fonts/ibm-plex-mono-600.woff2") format("woff2");
+}
+
+.emvb-root [data-receipt] {
+	position: relative;
+	box-sizing: border-box;
+	font-family: "IBM Plex Mono", monospace;
+	font-size: 0.8125rem;
+	line-height: 1.4;
+	font-variant-numeric: tabular-nums;
+	filter: drop-shadow(0 1px 3px rgb(21 19 14 / 0.18));
+}
+
+.emvb-root [data-receipt] :where(h3, p, button, input) {
+	font-family: inherit;
+}
+
+/* The slot it comes out of, and the torn end. */
+.emvb-root [data-receipt]::before,
+.emvb-root [data-receipt]::after {
+	content: "";
+	position: absolute;
+	inset-inline: 0;
+}
+
+.emvb-root [data-receipt]::before {
+	top: 0;
+	inset-inline: -0.75rem;
+	height: 0.5rem;
+	background: var(--emvb-c-text-primary);
+}
+
+.emvb-root [data-receipt]::after {
+	top: 100%;
+	height: 0.5rem;
+	background: conic-gradient(from -45deg at 50% 100%, var(--emvb-c-surface) 90deg, transparent 0) 0 0 / 1rem 0.5rem;
+}
+
+/* Black, as the printer of the bill has no colours. */
+.emvb-root [data-receipt-logo] {
+	filter: grayscale(1) brightness(0.45) contrast(1.4);
+}
+
+.emvb-root [data-receipt-rule] {
+	border-block-start: 1px dashed var(--emvb-c-text-secondary);
+	padding-block-start: 1rem;
+}
+
+.emvb-root [data-receipt-group] {
+	text-transform: uppercase;
+}
+
+.emvb-root [data-receipt-line] ~ [data-receipt-group] {
+	margin-block-start: 0.75rem;
+}
+
+.emvb-root [data-receipt-line] {
+	position: relative;
+	margin-inline: -0.75rem;
+	padding: 0.25rem 0.75rem;
+}
+
+.emvb-root [data-receipt-note] {
+	grid-column: 1 / -1;
+	font-family: var(--emvb-f-body);
+	color: var(--emvb-c-text-secondary);
+}
+
+@media (scripting: none) {
+	main [data-receipt-hint] {
+		display: none;
+	}
+}
+
+main [data-receipt].is-live [data-receipt-line] {
+	cursor: pointer;
+	transition: background-color var(--ease), box-shadow var(--ease);
+}
+
+main [data-receipt-line] button {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+main [data-receipt-line] button:focus-visible,
+main [data-receipt-kwh] input:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 2px;
+}
+
+main [data-receipt].is-live [data-receipt-line]:hover,
+main [data-receipt].is-live [data-receipt-line].is-open {
+	background-color: var(--emvb-c-surface-muted);
+}
+
+main [data-receipt].is-live [data-receipt-line].is-open {
+	box-shadow: inset 4px 0 var(--emvb-c-brand-yellow);
+}
+
+main [data-receipt] :has(> [data-receipt-kwh]) {
+	align-items: center;
+}
+
+main [data-receipt-kwh] input {
+	appearance: textfield;
+	width: 7rem;
+	height: 2.5rem;
+	padding-inline: 0.75rem;
+	border: 0;
+	border-block-end: 1px solid var(--emvb-c-text-secondary);
+	border-radius: 0;
+	background: var(--emvb-c-surface-muted);
+	color: inherit;
+	font-size: 1rem;
+	text-align: end;
+}
+
+main [data-receipt-kwh] ::-webkit-inner-spin-button {
+	display: none;
+}
+
+@media (max-width: 1279px) {
+	main [data-receipt].is-live [data-receipt-line] {
+		padding-block: 0.5rem;
+	}
+
+	main [data-receipt].is-live [data-receipt-note] {
+		height: 0;
+		overflow: hidden;
+		visibility: hidden;
+		interpolate-size: allow-keywords;
+		transition: height var(--ease), visibility var(--ease);
+	}
+
+	main [data-receipt].is-live .is-open [data-receipt-note] {
+		height: auto;
+		visibility: visible;
+	}
+}
+
+@media (min-width: 1280px) {
+	main [data-receipt].is-live [data-receipt-note] {
+		position: absolute;
+		/* Placed from the edge of its line, not from a column of it. */
+		grid-area: auto;
+		z-index: 1;
+		top: 0;
+		left: calc(100% + 3rem);
+		width: 19rem;
+		padding: 1rem;
+		background: var(--emvb-c-brand-yellow);
+		color: var(--emvb-c-text-primary);
+		visibility: hidden;
+		opacity: 0;
+		translate: -0.5rem 0;
+		transition: opacity var(--ease), translate var(--ease), visibility var(--ease);
+	}
+
+	/* The line from the charge to its note, as in COTELCO's "Know your bill". */
+	main [data-receipt].is-live [data-receipt-note]::before {
+		content: "";
+		position: absolute;
+		top: 0.8rem;
+		right: 100%;
+		width: 3rem;
+		height: 2px;
+		background: var(--emvb-c-brand-yellow);
+	}
+
+	main [data-receipt].is-live .is-open [data-receipt-note] {
+		visibility: visible;
+		opacity: 1;
+		translate: none;
+	}
+}
+
+@media screen {
+	main [data-receipt].is-waiting {
+		clip-path: inset(0 -25rem calc(100% - 0.5rem) -1rem);
+	}
+}
+
+main [data-receipt].is-printing {
+	animation: receipt-print 1800ms steps(36);
+}
+
+@keyframes receipt-print {
+	from { clip-path: inset(0 -25rem calc(100% - 0.5rem) -1rem); }
+	to { clip-path: inset(0 -25rem -1rem -1rem); }
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.is-pinned [data-step-layers] > * {
 		scale: none !important;
@@ -3511,6 +3737,9 @@ main [data-parol-next]:not(.is-ready) {
 	main [data-stories] *,
 	main [data-stories] ::before,
 	main [data-groups] *,
+	main [data-share-bar],
+	main [data-receipt],
+	main [data-receipt] *,
 	main [data-semester-climb] *,
 	main section:has([data-switches]),
 	main [data-switches] *,

@@ -30,31 +30,85 @@ export const signed = (value, digits = 2) =>
 
 /**
  * Every charge of the schedule, in peso per kWh unless it says otherwise.
- * Charge | what it pays for (DRAFT: our words) | homes | low voltage | high voltage
+ * Charge | homes | low voltage | high voltage
  */
 export const CHARGES = [
-	["Generation", "The electricity COTELCO buys for you", "8.1212", "8.1212", "8.1212"],
-	["Franchise and benefits to host communities", "Taxes and support for towns that host power plants", "0.0282", "0.0282", "0.0282"],
-	["Power Act reduction", "A discount for homes under RA 9136", "−0.0445", "–", "–"],
-	["Transmission", "Bringing it over the national grid", "0.8091", "0.6430", "139.0386 per kW"],
-	["Ancillary services", "Reserve power that keeps the grid stable", "0.5443", "0.4326", "93.5414 per kW"],
-	["System loss", "Electricity lost on the way to your meter", "1.1997", "1.1997", "1.1997"],
-	["Distribution", "COTELCO’s poles, wires and substations", "0.5782", "0.7595", "219.6800 per kW"],
-	["Supply", "Billing, collection and customer service", "0.6001", "42.9200 a month", "42.9200 a month"],
-	["Metering", "Reading and looking after your meter", "0.4326, and 5.0000 a month", "35.9400 a month", "35.9400 a month"],
-	["Reinvestment fund (RFSC)", "New lines and equipment", "0.5067", "0.5067", "0.5067"],
-	["Senior citizen subsidy", "The discount for senior citizens", "0.0026", "0.0026", "0.0026"],
-	["Lifeline subsidy", "The discount for homes that use very little", "0.0100", "0.0100", "0.0100"],
-	["Missionary electrification", "Power for places the grid does not reach", "0.2662", "0.2662", "0.2662"],
-	["Missionary electrification, true-up", "An adjustment to the charge above", "0.0634", "0.0634", "0.0634"],
-	["Missionary electrification, RED", "A cash incentive for renewable energy developers", "0.0101", "0.0101", "0.0101"],
-	["Environmental charge", "Care for watersheds", "0.0025", "0.0025", "0.0025"],
-	["Stranded debt", "Old debts of the National Power Corporation", "0.0428", "0.0428", "0.0428"],
-	["FIT allowance", "Support for renewable energy plants", "0.3359", "0.3359", "0.3359"],
-	["REC", "Renewable energy certificates", "0.0077", "0.0077", "0.0077"],
-	["Total before VAT", "", "13.5168", "12.4321", "10.5970, and 452.2600 per kW"],
-	["VAT on generation and transmission", "", "1.0313", "0.9993", "1.0026"],
-	["VAT on COTELCO’s own charges", "", "12%", "12%", "12%"],
+	["Generation", "8.1212", "8.1212", "8.1212"],
+	["Franchise and benefits to host communities", "0.0282", "0.0282", "0.0282"],
+	["Power Act reduction", "−0.0445", "–", "–"],
+	["Transmission", "0.8091", "0.6430", "139.0386 per kW"],
+	["Ancillary services", "0.5443", "0.4326", "93.5414 per kW"],
+	["System loss", "1.1997", "1.1997", "1.1997"],
+	["Distribution", "0.5782", "0.7595", "219.6800 per kW"],
+	["Supply", "0.6001", "42.9200 a month", "42.9200 a month"],
+	["Metering", "0.4326, and 5.0000 a month", "35.9400 a month", "35.9400 a month"],
+	["Reinvestment fund (RFSC)", "0.5067", "0.5067", "0.5067"],
+	["Senior citizen subsidy", "0.0026", "0.0026", "0.0026"],
+	["Lifeline subsidy", "0.0100", "0.0100", "0.0100"],
+	["Missionary electrification", "0.2662", "0.2662", "0.2662"],
+	["Missionary electrification, true-up", "0.0634", "0.0634", "0.0634"],
+	["Missionary electrification, RED", "0.0101", "0.0101", "0.0101"],
+	["Environmental charge", "0.0025", "0.0025", "0.0025"],
+	["Stranded debt", "0.0428", "0.0428", "0.0428"],
+	["FIT allowance", "0.3359", "0.3359", "0.3359"],
+	["REC", "0.0077", "0.0077", "0.0077"],
+	["Total before VAT", "13.5168", "12.4321", "10.5970, and 452.2600 per kW"],
+	["VAT on generation and transmission", "1.0313", "0.9993", "1.0026"],
+	["VAT on COTELCO’s own charges", "12%", "12%", "12%"],
+];
+
+/**
+ * A home's bill in the order COTELCO prints it: the sample bill of its "Know your bill" (February
+ * 2018), with this month's rates. Each line: name, rate as printed, what it pays for (DRAFT: our
+ * words, from "Know your bill" and the schedule's notes). `own` marks the lines that the 12% is of.
+ */
+const own = true;
+export const BILL = [
+	{ subtotal: "Generation and transmission", groups: [
+		["Generation charges", [
+			["Generation", "8.1212/kWh", "What COTELCO pays the power plants for your electricity. It is passed on to you and changes every month."],
+			["Host communities", "0.0282/kWh", "Taxes and support for the towns that host power plants."],
+			["Power Act reduction", "−0.0445/kWh", "A discount for homes, under Republic Act 9136."],
+		]],
+		["Transmission charges", [
+			["Transmission", "0.8091/kWh", "Goes to the operator of the national grid (NGCP), which brings the electricity from the power plants. It changes every month."],
+			["Ancillary services", "0.5443/kWh", "Reserve power that keeps the national grid stable."],
+			["System loss", "1.1997/kWh", "Electricity lost in the wires on the way, and to pilferage and meter errors."],
+		]],
+	] },
+	{ subtotal: "Distribution", groups: [
+		["Distribution charges", [
+			["Distribution", "0.5782/kWh", "Building, running and maintaining COTELCO’s own lines, which bring the power from the national grid to you.", own],
+			["Supply", "0.6001/kWh", "Billing, collection and customer service.", own],
+			["Metering", "0.4326/kWh", "Reading and looking after the meters.", own],
+			["Metering, monthly", "5.0000/month", "The same every month, however much you use.", own],
+			["Reinvestment fund", "0.5067/kWh", "Pays for expanding, repairing and upgrading the lines, in projects the regulator has approved."],
+		]],
+	] },
+	{ subtotal: "Subsidies", groups: [
+		["Subsidies", [
+			["Senior citizen subsidy", "0.0026/kWh", "Pays for the discount of senior citizens. Customers without that discount share the cost."],
+			["Lifeline subsidy", "0.0100/kWh", "Pays for the discount of homes that use very little electricity. All other customers share the cost."],
+		]],
+	] },
+	{ subtotal: "Taxes and universal charges", groups: [
+		["Value-added tax", [
+			["Generation", "0.8717/kWh", "VAT on the electricity bought from the power plants."],
+			["Power Act reduction", "−0.0010/kWh", "The discount lowers the VAT a little too."],
+			["Transmission", "0.0971/kWh", "VAT on bringing the electricity over the national grid."],
+			["Ancillary services", "0.0635/kWh", "VAT on the reserve power."],
+			["Distribution", "12%", "12% of COTELCO’s own charges: distribution, supply and metering."],
+		]],
+		["Universal charges", [
+			["Missionary electrification", "0.2662/kWh", "Brings power to places the national grid does not reach. All electricity users pay the universal charges."],
+			["Missionary, true-up", "0.0634/kWh", "An adjustment to the charge above."],
+			["Missionary, RED", "0.0101/kWh", "A cash incentive for developers of renewable energy."],
+			["Environmental charge", "0.0025/kWh", "Care for watersheds."],
+			["Stranded debt", "0.0428/kWh", "Old debts of the National Power Corporation."],
+			["FIT allowance", "0.3359/kWh", "Encourages investment in renewable energy, under the Renewable Energy Act of 2008."],
+			["REC", "0.0077/kWh", "Renewable energy certificates."],
+		]],
+	] },
 ];
 
 /** Of every ₱100 on a 200 kWh bill at a home: part, what it pays for (DRAFT), peso per kWh. */

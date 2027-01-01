@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { CHARGES, OWN_VAT, RATES, SHARES } from "../../design/content/rates.mjs";
+import { BILL, CHARGES, OWN_VAT, RATES, SHARES } from "../../design/content/rates.mjs";
 import { billEstimator } from "../../design/theme/bill-estimator.mjs";
-import { billFor, peso, signedPeso } from "./bill.ts";
+import { billFor, billLines, peso, plain, signedPeso } from "./bill.ts";
 
 const rates = { rate: RATES.total, vat: OWN_VAT, monthly: RATES.monthly };
 
@@ -39,10 +39,23 @@ test("COTELCO's charges add up to the totals on its schedule", () => {
 			return total + (/^[−\d.]+$/.test(value) || other ? Number(value.replace("−", "-")) : 0);
 		}, 0);
 	const total = CHARGES.findIndex(([name]) => name === "Total before VAT");
-	for (const column of [2, 3, 4]) {
+	for (const column of [1, 2, 3]) {
 		assert.equal(sum(CHARGES.slice(0, total), column).toFixed(4), CHARGES[total][column].split(",")[0]);
 	}
-	assert.equal((Number(CHARGES[total][2]) + Number(CHARGES[total + 1][2])).toFixed(4), String(RATES.total));
+	assert.equal((Number(CHARGES[total][1]) + Number(CHARGES[total + 1][1])).toFixed(4), String(RATES.total));
 	assert.equal(RATES.changes.reduce((all, [, change]) => all + Number(change), 0).toFixed(4), String(RATES.change));
 	assert.equal(SHARES.reduce((all, [, , share]) => all + Number(share), 0).toFixed(6), "100.000000");
+});
+
+test("the receipt's lines come to the estimator's bill", () => {
+	const lines = BILL.flatMap(({ groups }) => groups.flatMap(([, rows]) => rows as (string | boolean)[][])).map(([, rate, , own]) => ({ rate: String(rate), own: Boolean(own) }));
+	const total = (kwh: number) => billLines(kwh, lines).reduce((sum, amount) => sum + amount, 0);
+	assert.equal(plain(total(200)), "2,953.88");
+	for (let kwh = 0; kwh <= 1000; kwh++) assert.ok(Math.abs(total(kwh) - billFor(kwh, rates).total) < 0.15, `${kwh} kWh`);
+	assert.equal(plain(billLines(200, lines)[2]), "−8.90");
+});
+
+test("the lines of COTELCO's sample bill of February 2018 (150 kWh) are worked out the same way", () => {
+	const lines = ["5.2704/kWh", "−0.0747/kWh", "0.9077/kWh", "0.6001/kWh", "0.5067/kWh", "5.0000/month"].map((rate) => ({ rate, own: false }));
+	assert.deepEqual(billLines(150, lines).map(plain), ["790.56", "−11.21", "136.16", "90.02", "76.01", "5.00"]);
 });
