@@ -44,6 +44,7 @@ export default defineConfig({
 		"/consumer-care/pamaskong-regalo": "/community-programs#pamasko",
 		"/consumer-care/scholarship-program": "/scholarship-program",
 		"/mcep-corner": "/community-programs#barangay",
+		"/net-metering-application": "/net-metering",
 		"/know-your-feeder": "/power-interruptions#feeder",
 		"/contact-us": "/contact",
 		"/news-and-events": "/posts",

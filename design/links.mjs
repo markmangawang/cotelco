@@ -53,7 +53,7 @@ export const LINKS = {
 	community: "/community-programs",
 	communityPhotos: "/photo-gallery#social-responsibility",
 	privacy: "/privacy-notice",
-	netMeteringPdf: live("/wp-content/uploads/2024/09/How-to-Apply-for-Net-Metering-Final.pdf"),
+	netMetering: "/net-metering",
 };
 
 export const SOCIAL = [

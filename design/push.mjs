@@ -30,6 +30,7 @@ import { FAQS_PHOTO, faqs } from "./pages/faqs.mjs";
 import { generalManagerCorner } from "./pages/general-manager-corner.mjs";
 import { STEP_PHOTOS, home } from "./pages/home.mjs";
 import { STAFF_PHOTOS, managementStaff } from "./pages/management-staff.mjs";
+import { NET_METERING_FILES, netMetering } from "./pages/net-metering.mjs";
 import { newConnection } from "./pages/new-connection.mjs";
 import { payYourBill } from "./pages/pay-your-bill.mjs";
 import { GALLERY_PHOTOS, photoGallery } from "./pages/photo-gallery.mjs";
@@ -107,6 +108,7 @@ async function pushMedia() {
 		...STEP_PHOTOS,
 		...SERVICE_PHOTOS,
 		FAQS_PHOTO,
+		...NET_METERING_FILES,
 		...STAFF_PHOTOS,
 		...BOARD_PHOTOS,
 		...GALLERY_PHOTOS,
@@ -199,7 +201,7 @@ async function pushDesign() {
 	const pages = [
 		home, companyProfile, cotelcoHymn, generalManagerCorner, managementStaff, boardOfDirectors, photoGallery,
 		payYourBill, powerRates, powerInterruptions, newConnection, energyTips, faqs,
-		bidsPage, contact, scholarshipProgram, communityPrograms, privacyNotice,
+		bidsPage, contact, scholarshipProgram, communityPrograms, netMetering, privacyNotice,
 	];
 	for (const build of pages) {
 		const { slug, ...data } = build(ctx);

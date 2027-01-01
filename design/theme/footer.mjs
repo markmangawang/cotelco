@@ -40,6 +40,7 @@ export const footer = () => ({
 								["FAQs", LINKS.faqs],
 								["Scholarship program", LINKS.scholarship],
 								["Community programs", LINKS.community],
+								["Net metering", LINKS.netMetering],
 							]),
 							column("Updates", [
 								["News & Events", LINKS.news],

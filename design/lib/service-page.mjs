@@ -13,7 +13,7 @@ export const column = (gap, extra = {}) => ({ flexDirection: "column", alignItem
  * of /board-of-directors (halftone.ts, site.css). The picture is a cut-out among power lines that fade
  * out at its sides: they give it depth, and no edge shows on the yellow.
  */
-export const serviceHeader = (ctx, href, { name, statement, lead, actions, photo = SERVICES.find((service) => service.href === href)?.photo }) => {
+export const serviceHeader = (ctx, href, { name, statement, lead, actions = [], photo = SERVICES.find((service) => service.href === href)?.photo }) => {
 	const words = section("header", [
 		flex("", [
 			heading(1, name, "text-style-label", { style: { motion: intro() } }),
@@ -26,7 +26,7 @@ export const serviceHeader = (ctx, href, { name, statement, lead, actions, photo
 				},
 			}),
 			text(lead, "text-style-lead", { style: { motion: intro(240) } }),
-			flex("button-group", actions, { style: { marginTop: sp("05"), motion: intro(360) } }),
+			actions.length > 0 && flex("button-group", actions, { style: { marginTop: sp("05"), motion: intro(360) } }),
 		], {
 			style: column("06", { position: "relative", zIndex: 1, width: { value: 50, unit: "%" } }),
 			devices: { mobile: { width: full } },

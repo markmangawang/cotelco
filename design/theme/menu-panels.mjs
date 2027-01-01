@@ -3,7 +3,7 @@
  * right. The desktop bar and the phone menu show the same parts, so each is edited once.
  */
 import {
-	ARROW_RIGHT, BILL, BOARD, COMMUNITY, COMPANY, DOWNLOAD, HELP, IDEA, MUSIC, NOTICE, PEOPLE, PLUG, POWER, RATES, SPEAKER,
+	ARROW_RIGHT, BILL, BOARD, COMMUNITY, COMPANY, DOWNLOAD, HELP, IDEA, MUSIC, NOTICE, PEOPLE, PLUG, POWER, RATES, SOLAR, SPEAKER,
 } from "../lib/icons.mjs";
 import { box, el, flex, fromPost, grid, icon, layout, link, text } from "../lib/nodes.mjs";
 import { NEWS_FILTER } from "../content/posts.mjs";
@@ -93,7 +93,7 @@ export const consumerCarePanel = () =>
 		group("Programs", [
 			item(BOARD, "Scholarship Program", "Help with college for members’ children", LINKS.scholarship),
 			item(COMMUNITY, "Community Programs", "Member councils, barangay chapters and gift-giving", LINKS.community),
-			item(DOWNLOAD, "Net Metering", "How to apply, PDF, 80 KB", LINKS.netMeteringPdf),
+			item(SOLAR, "Net Metering", "Connect your solar panels to our lines", LINKS.netMetering),
 		]),
 	], flex("mega-menu_feature", [
 		text("Downloads", "heading-style-03"),
