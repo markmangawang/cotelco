@@ -23,7 +23,7 @@ import { BOARD_PHOTOS, boardOfDirectors } from "./pages/board-of-directors.mjs";
 import { bidsPage } from "./pages/bids.mjs";
 import { COMMUNITY_PHOTO, communityPrograms } from "./pages/community-programs.mjs";
 import { companyProfile } from "./pages/company-profile.mjs";
-import { contact } from "./pages/contact.mjs";
+import { CONTACT_FORM, contact } from "./pages/contact.mjs";
 import { cotelcoHymn } from "./pages/cotelco-hymn.mjs";
 import { energyTips } from "./pages/energy-tips.mjs";
 import { FAQS_PHOTO, faqs } from "./pages/faqs.mjs";
@@ -185,7 +185,9 @@ async function pushDesign() {
 			return { src: ctx.url(name), alt, mediaId: id, width, height };
 		},
 		part: (slug) => partIds.get(slug),
+		form: () => contactForm,
 	};
+	const contactForm = await pushForm(CONTACT_FORM);
 	const partIds = new Map();
 	const parts = [
 		newsCard, advisoryRow, bidRow, billEstimator, aboutPanel, consumerCarePanel, newsPanel, header, mobileMenu,
@@ -209,6 +211,17 @@ async function pushDesign() {
 		const { slug, ...data } = build(ctx);
 		await upsert("emvb_pages", { slug, data }, force);
 	}
+}
+
+/** Creates a form of the Forms plugin unless there is one with its slug, and answers its id. */
+async function pushForm(form) {
+	const forms = (method, route, body) =>
+		client.request(method, `/plugins/emdash-forms/forms/${route}`, body, { "X-EmDash-Request": "1" });
+	const { items } = await forms("GET", "list");
+	const existing = items.find(({ slug }) => slug === form.slug);
+	if (existing) return existing.id;
+	log("created", `form ${form.slug}`);
+	return (await forms("POST", "create", form)).id;
 }
 
 // ---------- Helpers ----------

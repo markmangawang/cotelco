@@ -1,6 +1,7 @@
 import node from "@astrojs/node";
 import { fileURLToPath } from "node:url";
 import react from "@astrojs/react";
+import { formsPlugin } from "@emdash-cms/plugin-forms";
 import { emvb } from "@perkyzz/emvb";
 import { defineConfig } from "astro/config";
 import emdash, { local } from "emdash/astro";
@@ -71,6 +72,16 @@ export default defineConfig({
 			}),
 			plugins: [
 				emvb({ canvasStyles: ["/styles/site.css"] }),
+				// The contact form: admin > Forms.
+				formsPlugin(),
+				...(process.env.RESEND_API_KEY
+					? [{
+							id: "email-resend",
+							version: "1.0.0",
+							format: "native",
+							entrypoint: fileURLToPath(new URL("./src/plugins/email-resend.ts", import.meta.url)),
+						}]
+					: []),
 				{
 					id: "featured-limit",
 					version: "1.0.0",

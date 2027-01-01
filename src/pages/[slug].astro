@@ -2,6 +2,7 @@
 import { getEmDashEntry, getSeoMeta, decodeSlug, getSiteSettings } from "emdash";
 import { PortableText } from "emdash/ui";
 import { EmVBPage, resolveEmVBPage } from "@perkyzz/emvb/astro";
+import { EmVBFormsRuntime } from "@perkyzz/emvb/astro/forms/client";
 import { EmVBMenuRuntime } from "@perkyzz/emvb/astro/menu";
 import { EmVBTabsRuntime } from "@perkyzz/emvb/astro/tabs";
 import Base from "../layouts/Base.astro";
@@ -46,6 +47,7 @@ const jsonLd =
 		<EmVBPage page={emvb} standalone title={seo.title} description={seo.description} seo={seo}>
 			{emvb.needsTabsRuntime && <EmVBTabsRuntime />}
 			{emvb.needsMenuRuntime && <EmVBMenuRuntime />}
+			{emvb.needsFormsRuntime && <EmVBFormsRuntime />}
 		</EmVBPage>
 	) : (
 		<Base
@@ -63,6 +65,7 @@ const jsonLd =
 				<EmVBPage page={emvb}>
 					{emvb.needsTabsRuntime && <EmVBTabsRuntime />}
 					{emvb.needsMenuRuntime && <EmVBMenuRuntime />}
+					{emvb.needsFormsRuntime && <EmVBFormsRuntime />}
 				</EmVBPage>
 			)}
 			{page && (
