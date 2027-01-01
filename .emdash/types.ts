@@ -9,6 +9,7 @@ export interface Bid {
   status: string;
   title: string;
   source_url?: string;
+  document?: { id: string; url?: string; src?: string; filename?: string; mimeType?: string; size?: number; provider?: string; meta?: Record<string, unknown> };
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;

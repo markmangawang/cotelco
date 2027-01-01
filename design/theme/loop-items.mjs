@@ -46,12 +46,12 @@ export const advisoryRow = () =>
 		], { bind: { href: fromPost("permalink") } }),
 	]);
 
-/** One bid notice. The whole row links to its document page. */
+/** One bid notice. The whole row links to its own page, /bids/x. */
 export const bidRow = () =>
 	loopItem("bid-row", "Loop item: Bid row", [
 		grid("bids_item", ROW, [
 			el("post-date", "text-style-body-01 text-color-inverse-muted", { format: "medium" }),
 			el("post-title", "heading-style-03", { level: 3 }),
 			icon(ARROW_RIGHT, "", { hiddenOn: ["mobile"] }),
-		], { bind: { href: fromPost("source_url") } }),
+		], { bind: { href: fromPost("permalink") } }),
 	]);

@@ -24,6 +24,18 @@
           "type": "url",
           "required": false,
           "unique": false
+        },
+        {
+          "slug": "document",
+          "label": "Document (PDF)",
+          "type": "file",
+          "required": false,
+          "unique": false,
+          "validation": {
+            "allowedMimeTypes": [
+              "application/pdf"
+            ]
+          }
         }
       ]
     },
@@ -248,5 +260,5 @@
       ]
     }
   ],
-  "version": "1aca3d1f56cd5ac8"
+  "version": "98d1a1445548a72c"
 }

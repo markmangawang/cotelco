@@ -3696,6 +3696,197 @@ main [data-receipt].is-printing {
 	to { clip-path: inset(0 -25rem -1rem -1rem); }
 }
 
+/* Bids hero: the trucks drive in, and drive on as the page scrolls. EmVB prefixes the drawing's ids,
+   so its parts are found by their end. One turn of a wheel is 195px of road. */
+main [data-delivery] {
+	overflow: hidden;
+}
+
+main [data-delivery] > * {
+	display: block;
+}
+
+main [data-delivery] svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	/* No hairline between the road and the list. */
+	margin-block-end: -1px;
+}
+
+@media (max-width: 767px) {
+	main [data-delivery] svg {
+		width: 235%;
+		max-width: none;
+		margin-inline-start: -135%;
+	}
+}
+
+main [data-delivery] [id*="-truck-"] {
+	animation: delivery-in 2800ms cubic-bezier(0.1, 0.6, 0.25, 1) both;
+}
+
+main [data-delivery] [id*="-wheel-"] {
+	transform-box: fill-box;
+	transform-origin: center;
+	animation: delivery-roll 2800ms cubic-bezier(0.1, 0.6, 0.25, 1) both;
+}
+
+main [data-delivery] :is([id$="-truck-b"], [id*="-wheel-b"]) {
+	animation-delay: 300ms;
+}
+
+@supports (animation-timeline: scroll()) {
+	main [data-delivery] [id*="-truck-"] {
+		animation: delivery-in 2800ms cubic-bezier(0.1, 0.6, 0.25, 1) both, delivery-out linear both;
+		animation-timeline: auto, scroll(root);
+		animation-range: normal, 5rem 55rem;
+	}
+
+	main [data-delivery] [id*="-wheel-"] {
+		animation: delivery-roll 2800ms cubic-bezier(0.1, 0.6, 0.25, 1) both, delivery-roll-on linear both;
+		animation-timeline: auto, scroll(root);
+		animation-range: normal, 5rem 55rem;
+	}
+}
+
+@keyframes delivery-in {
+	from { translate: -1500px; }
+}
+
+@keyframes delivery-roll {
+	from { rotate: -2770deg; }
+}
+
+@keyframes delivery-out {
+	to { transform: translateX(1500px); }
+}
+
+@keyframes delivery-roll-on {
+	to { transform: rotate(2770deg); }
+}
+
+/* Bids: rows that more-bids.ts adds, and the count under them. */
+main [data-more-bids] [hidden] {
+	display: none;
+}
+
+main [data-more-bids] .is-added {
+	animation: bid-added 400ms cubic-bezier(0, 0, 0.3, 1) backwards;
+}
+
+@keyframes bid-added {
+	from { opacity: 0; translate: 0 1rem; }
+}
+
+.bids-end {
+	margin: 0;
+	padding-block: 1.5rem;
+	color: var(--emvb-c-text-inverse-muted);
+	font-size: 0.875rem;
+}
+
+/* One bid (src/pages/bids/[slug].astro). The page is not EmVB's, so it brings the colours along. */
+.bid {
+	--emvb-c-surface-muted: #f2eee4;
+	--emvb-c-text-primary: #15130e;
+	--emvb-c-text-inverse: #fff;
+	--emvb-c-brand-yellow: #febe00;
+	--emvb-c-border: #e0dacb;
+	background: #fbf9f4;
+	color: var(--emvb-c-text-primary);
+	font-family: "IBM Plex Sans", sans-serif;
+	line-height: 1.5;
+}
+
+.bid > * {
+	padding: 4rem max(2rem, calc((100% - 95rem) / 2));
+}
+
+.bid > header {
+	background: #14242d;
+	color: #fff;
+}
+
+.bid > header :is(nav, p) {
+	margin: 0;
+	color: #b9c0c3;
+	font-size: 0.875rem;
+}
+
+.bid > header a {
+	color: var(--emvb-c-brand-yellow);
+	text-decoration: none;
+}
+
+.bid > header a:hover {
+	text-decoration: underline;
+}
+
+.bid > header a:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 2px;
+}
+
+.bid h1 {
+	max-width: 56rem;
+	margin: 1.5rem 0;
+	font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+	font-weight: 300;
+	line-height: 1.25;
+}
+
+/* Phones don't show a PDF inside a page: there it opens with the button. */
+.bid-document p {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	margin: 0 0 1.5rem;
+}
+
+.bid-document a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 3rem;
+	box-sizing: border-box;
+	padding: 0.5rem 1.5rem;
+	border: 1px solid var(--emvb-c-text-primary);
+	color: var(--emvb-c-text-primary);
+	font-size: 0.875rem;
+	text-decoration: none;
+	transition: background-color var(--ease), color var(--ease);
+}
+
+.bid-document a:is(:first-child, :hover) {
+	background: var(--emvb-c-text-primary);
+	color: var(--emvb-c-text-inverse);
+}
+
+.bid-document a:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 2px;
+}
+
+.bid-document iframe {
+	display: block;
+	width: 100%;
+	height: max(36rem, calc(100vh - 8rem));
+	border: 1px solid var(--emvb-c-border);
+	background: var(--emvb-c-surface-muted);
+}
+
+@media (max-width: 767px), (hover: none) {
+	.bid-document iframe {
+		display: none;
+	}
+}
+
+@media (max-width: 767px) {
+	.bid > * {
+		padding: 3rem 1rem;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.is-pinned [data-step-layers] > * {
 		scale: none !important;
@@ -3740,6 +3931,8 @@ main [data-receipt].is-printing {
 	main [data-share-bar],
 	main [data-receipt],
 	main [data-receipt] *,
+	main [data-delivery] *,
+	main [data-more-bids] *,
 	main [data-semester-climb] *,
 	main section:has([data-switches]),
 	main [data-switches] *,

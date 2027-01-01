@@ -79,7 +79,8 @@
 			"supports": ["drafts", "revisions", "search"],
 			"fields": [
 				{ "slug": "title", "label": "Title", "type": "string", "required": true, "searchable": true },
-				{ "slug": "source_url", "label": "Link to the bid documents", "type": "url" }
+				{ "slug": "source_url", "label": "Where it came from (not shown)", "type": "url" },
+				{ "slug": "document", "label": "Document (PDF)", "type": "file", "validation": { "allowedMimeTypes": ["application/pdf"] } }
 			]
 		}
 	],

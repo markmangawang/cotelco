@@ -47,7 +47,6 @@ export const LINKS = {
 	energyTipsPdf: live("/wp-content/uploads/2018/05/household_energy_saving_tips.pdf"),
 	rateSchedules: live("/power-rates/"),
 	bids: "/bids",
-	olderBids: live("/bids/"),
 	contact: "/contact",
 	scholarship: "/scholarship-program",
 	community: "/community-programs",

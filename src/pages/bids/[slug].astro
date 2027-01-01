@@ -1,0 +1,61 @@
+---
+/**
+ * One bid: its title, date and document, all from the entry in the admin. The layout is code, as
+ * EmVB's single-entry templates are only for news posts.
+ */
+import { decodeSlug, getEmDashEntry, getSeoMeta } from "emdash";
+import Base from "../../layouts/Base.astro";
+import { bidDocument } from "../../utils/bid-document";
+
+const slug = decodeSlug(Astro.params.slug);
+if (!slug) return Astro.rewrite("/404");
+const { entry: bid, error, cacheHint } = await getEmDashEntry("bids", slug);
+if (error) throw error;
+if (!bid) return Astro.rewrite("/404");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const seo = getSeoMeta(bid, {
+	defaultTitle: `COTELCO | BIDS - ${bid.data.title}`,
+	siteUrl: Astro.url.origin,
+	path: Astro.url.pathname.replace(/\/$/, ""),
+});
+const file = await bidDocument(bid.data.document);
+const pdf = `/bids/${bid.id}/document.pdf`;
+// The form fills itself in from this (contact-form.ts).
+const ask = `/contact?bid=${encodeURIComponent(bid.data.title)}#message`;
+const posted = bid.data.publishedAt;
+const day = posted && new Intl.DateTimeFormat("en-PH", { dateStyle: "long", timeZone: "Asia/Manila" }).format(posted);
+---
+
+<Base
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description ?? bid.data.title}
+	canonical={seo.canonical}
+	image={seo.ogImage}
+	content={{ collection: "bids", id: bid.data.id, slug: bid.id }}
+>
+	<article class="emvb-root bid">
+		<header>
+			<nav aria-label="Breadcrumbs"><a href="/">Home</a> / <a href="/bids">Bids</a> /</nav>
+			<h1 {...bid.edit.title}>{bid.data.title}</h1>
+			{day && <p>Posted {day}</p>}
+		</header>
+		<div class="bid-document">
+			{
+				file ? (
+					<Fragment>
+						<p>
+							<a href={pdf} target="_blank">Open the document</a>
+							<a href={pdf} download={`${bid.id}.pdf`}>Download (PDF, {(file.size / 1e6).toFixed(1)} MB)</a>
+							<a href={ask}>Ask about this bid</a>
+						</p>
+						<iframe src={pdf} title="The bid’s document" loading="lazy" />
+					</Fragment>
+				) : (
+					<p>The document is not online yet. <a href={ask}>Ask us for a copy</a></p>
+				)
+			}
+		</div>
+	</article>
+</Base>
