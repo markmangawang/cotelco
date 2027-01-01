@@ -3214,6 +3214,262 @@ main section:has([data-switches].is-lit) {
 	70% { rotate: 0.8deg; }
 }
 
+/* Community programs, Member councils: three photo panels. src/scripts/community.ts opens one at a
+   time (`is-open`); the others keep their title. Side by side on computers, stacked on small screens. */
+.emvb-root [data-stories] {
+	display: flex;
+	gap: 2px;
+}
+
+.emvb-root [data-story] {
+	display: flex;
+	align-items: flex-end;
+	flex: 1 1 0;
+	min-width: 0;
+	height: 34rem;
+	padding: var(--emvb-s-spacing-06);
+	transition: flex-grow var(--ease-nav), height var(--ease-nav);
+}
+
+/* Dark enough under the words, and over the date the camera printed. */
+.emvb-root [data-story]::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(transparent 25%, rgb(21 19 14 / 0.88) 72%);
+	pointer-events: none;
+}
+
+.emvb-root [data-story] img {
+	transition: filter var(--ease-nav), scale 900ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.emvb-root [data-story] h3 button {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+/* The whole panel is the button. */
+.emvb-root [data-story] h3 button::after {
+	content: "";
+	position: absolute;
+	inset: -40rem -2rem -2rem;
+}
+
+.emvb-root [data-story] h3 button:focus-visible {
+	outline: 2px solid var(--emvb-c-brand-yellow);
+	outline-offset: 4px;
+	box-shadow: none;
+}
+
+/* The story is wider than a closed panel: it must not stretch the title with it. */
+.emvb-root [data-story] > :last-child {
+	min-width: 0;
+}
+
+.emvb-root [data-stories].is-ready [data-story-text] {
+	width: 100%;
+	display: grid;
+	grid-template-rows: 0fr;
+	opacity: 0;
+	visibility: hidden;
+	transition: grid-template-rows var(--ease-nav), opacity var(--ease-nav), visibility var(--ease-nav);
+}
+
+.emvb-root [data-stories].is-ready [data-story-text] > * {
+	min-height: 0;
+	overflow: hidden;
+}
+
+.emvb-root [data-stories].is-ready .is-open [data-story-text] {
+	grid-template-rows: 1fr;
+	opacity: 1;
+	visibility: visible;
+}
+
+.emvb-root [data-stories].is-ready [data-story]:not(.is-open) img {
+	filter: grayscale(1) brightness(0.8);
+}
+
+.emvb-root [data-stories].is-ready .is-open img {
+	scale: 1.04;
+}
+
+/* The open panel's yellow bar, as on the site's other open rows. */
+.emvb-root [data-story]::before {
+	content: "";
+	position: absolute;
+	z-index: 1;
+	inset: auto 0 0;
+	height: 4px;
+	background: var(--emvb-c-brand-yellow);
+	scale: 0 1;
+	transform-origin: left;
+	transition: scale var(--ease-nav);
+}
+
+.emvb-root [data-stories].is-ready .is-open::before {
+	scale: 1;
+}
+
+@media (min-width: 1025px) {
+	.emvb-root [data-stories].is-ready .is-open {
+		flex-grow: 2.6;
+	}
+
+	/* The story has its full width from the start, so its lines don't break anew as the panel grows. */
+	.emvb-root [data-stories].is-ready [data-story-text] > * {
+		width: 34rem;
+	}
+}
+
+@media (max-width: 1024px) {
+	.emvb-root [data-stories] {
+		flex-direction: column;
+	}
+
+	.emvb-root [data-story] {
+		flex: none;
+		height: 28rem;
+	}
+
+	.emvb-root [data-stories].is-ready [data-story]:not(.is-open) {
+		height: 8rem;
+	}
+}
+
+/* COTELCO ng Barangay: a house per barangay. The script sets each one's delay, so the light spreads. */
+[data-houses-field] > *,
+[data-houses-field] svg {
+	display: block;
+	width: 100% !important;
+	height: auto !important;
+}
+
+[data-houses-field] use {
+	color: var(--emvb-c-brand-yellow);
+	transition: color 300ms;
+}
+
+[data-houses].is-ready [data-houses-field] {
+	cursor: pointer;
+}
+
+[data-houses].is-ready:not(.is-on) use {
+	color: var(--emvb-c-border-inverse);
+	transition: none;
+}
+
+@media (hover: hover) {
+	[data-houses].is-ready use:hover {
+		color: var(--emvb-c-text-inverse);
+		transition: none;
+	}
+}
+
+[data-houses-count] {
+	font-variant-numeric: tabular-nums;
+}
+
+[data-houses]:not(.is-ready) [data-houses-controls],
+main [data-parol-next]:not(.is-ready) {
+	display: none;
+}
+
+/* Pointing at one group dims the others, as on the company profile. */
+[data-groups] > * {
+	transition: opacity 240ms cubic-bezier(0.2, 0, 0.38, 0.9), color 240ms;
+}
+
+@media (hover: hover) {
+	main [data-groups]:has(> :hover) > :not(:hover) {
+		opacity: 0.35;
+	}
+
+	main [data-groups] > :hover {
+		color: var(--emvb-c-brand-yellow);
+	}
+}
+
+/* Pamaskong Handog: the parol hangs from the top of the section. Each panel is a lamp. */
+[data-parol] {
+	position: relative;
+	max-width: 32rem;
+	width: 100%;
+	margin-inline: auto;
+	transform-origin: 50% -6rem;
+}
+
+[data-parol]::before {
+	content: "";
+	position: absolute;
+	bottom: 100%;
+	left: 50%;
+	height: 40rem;
+	border-inline-start: 2px solid;
+	translate: -1px;
+}
+
+[data-parol] > *,
+[data-parol] svg {
+	display: block;
+	width: 100% !important;
+	height: auto !important;
+}
+
+[data-parol] svg {
+	filter: drop-shadow(0 0 1.5rem rgb(255 255 255 / 0.75));
+}
+
+[data-parol] [id*="lamp-"] {
+	--lamp: #fff;
+	fill: var(--lamp);
+}
+
+[data-parol] :is([id*="lamp-1-"], [id*="lamp-4-"]:nth-of-type(even)) {
+	--lamp: var(--emvb-c-brand-yellow-light);
+}
+
+/* One half of each point is in shade, so the star stands out. */
+[data-parol] [id*="lamp-5-"] {
+	--lamp: var(--emvb-c-brand-yellow);
+}
+
+[data-parol].is-ready {
+	cursor: pointer;
+}
+
+[data-parol].is-playing {
+	animation: parol-sway 4.5s ease-in-out;
+}
+
+/* 0.7 times a second: well under the three flashes that can harm. */
+[data-parol].is-playing [id*="lamp-"] {
+	animation: parol-lamp 1.4s ease-in-out var(--delay, 0s) 2.5 both;
+}
+
+@keyframes parol-lamp {
+	0%, 100% { fill: var(--emvb-c-text-primary); }
+	40%, 70% { fill: var(--lamp); }
+}
+
+@keyframes parol-sway {
+	20% { rotate: 2deg; }
+	45% { rotate: -1.5deg; }
+	70% { rotate: 0.8deg; }
+}
+
+@media (max-width: 1024px) {
+	[data-parol]::before {
+		display: none;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.is-pinned [data-step-layers] > * {
 		scale: none !important;
@@ -3252,6 +3508,9 @@ main section:has([data-switches].is-lit) {
 	main .emvb-accordion ::details-content,
 	.emvb-lightbox,
 	.emvb-lightbox *,
+	main [data-stories] *,
+	main [data-stories] ::before,
+	main [data-groups] *,
 	main [data-semester-climb] *,
 	main section:has([data-switches]),
 	main [data-switches] *,

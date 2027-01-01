@@ -21,7 +21,7 @@ import { bids } from "./content/notices.mjs";
 import { SERVICE_PHOTOS } from "./content/services.mjs";
 import { BOARD_PHOTOS, boardOfDirectors } from "./pages/board-of-directors.mjs";
 import { bidsPage } from "./pages/bids.mjs";
-import { communityPrograms } from "./pages/community-programs.mjs";
+import { COMMUNITY_PHOTO, communityPrograms } from "./pages/community-programs.mjs";
 import { companyProfile } from "./pages/company-profile.mjs";
 import { contact } from "./pages/contact.mjs";
 import { cotelcoHymn } from "./pages/cotelco-hymn.mjs";
@@ -109,6 +109,7 @@ async function pushMedia() {
 		...SERVICE_PHOTOS,
 		FAQS_PHOTO,
 		SCHOLARSHIP_PHOTO,
+		COMMUNITY_PHOTO,
 		...NET_METERING_FILES,
 		...STAFF_PHOTOS,
 		...BOARD_PHOTOS,
