@@ -2,7 +2,7 @@
 
 New website for Cotabato Electric Cooperative, Inc. (COTELCO), replacing https://cotelco.com.ph. Built with EmDash (a CMS on Astro) and designed in the **EmVB** visual page builder (`@perkyzz/emvb`).
 
-Last updated: 28 December 2026. **Update this file whenever something described here changes.**
+Last updated: 1 January 2027. **Update this file whenever something described here changes.**
 
 ## Rules the user has set
 
@@ -41,15 +41,17 @@ Last updated: 28 December 2026. **Update this file whenever something described 
 | --- | --- |
 | `/` | EmVB page `home`: hero video (its pause button is hidden in EmVB), How can we help today? (Service information), the steps to a new connection, At a glance (rates), news, bids. Each service is named once here; its details are on its own page |
 | `/pay-your-bill` | The offices table with maps, before you pay, late bills |
-| `/power-rates` | Where ₱100 goes, the bill estimator, why the rate changes, every charge of the month |
+| `/power-rates` | Where ₱100 goes, the bill estimator, why the rate changes, every charge of the month as a receipt |
 | `/power-interruptions` | Who to call, before you call, causes, find your feeder |
 | `/new-connection` | The 11 steps as photo cards, seminar, nine papers, fees, what inspectors check, homes far from a pole |
 | `/energy-tips` | The Department of Energy's tips, what an appliance uses, the bill estimator |
 | `/faqs` | Four topics of questions, then the hotline and email. Short answers, each linked to the section that says more |
-| `/bids` | Every entry of the `bids` collection, newest first, in the homepage's rows. The documents are still on the old site |
-| `/contact` | Numbers, email, the main office's map. No message form: it needs an email service |
-| `/scholarship-program` | What the scholarship pays, who can apply, papers, exam. **DRAFT**: from COTELCO's page of 2018 |
-| `/community-programs` | Member councils (`#mseac`), barangay chapters (`#barangay`), Pamaskong Handog (`#pamasko`): the old CSR, MCEP Corner and Pamaskong Regalo pages in one. **DRAFT**: from 2018 to 2020 |
+| `/bids` | Every entry of the `bids` collection, newest first, in the homepage's rows: 15, then more while scrolling |
+| `/bids/[slug]` | One bid: title, date, its PDF to read, open or download. Code, as EmVB's single-entry templates work only for posts (see "Bids") |
+| `/contact` | Numbers, email, the main office's map, and a message form (`#message`, see "Contact form") |
+| `/scholarship-program` | What the scholarship pays (semester slider), who can apply (six switches and a lamp), papers, exam. **DRAFT**: from COTELCO's page of 2018 |
+| `/community-programs` | Member councils (`#mseac`, photo panels), barangay chapters (`#barangay`), Pamaskong Handog (`#pamasko`): the old CSR, MCEP Corner and Pamaskong Regalo pages in one. **DRAFT**: from 2018 to 2020 |
+| `/net-metering` | COTELCO's guide (PDF, in the media library) to download, and its five steps in short. **DRAFT**: our wording |
 | `/privacy-notice` | COTELCO's Data Privacy Notice of June 2024. A legal text: COTELCO approves any change |
 | `/posts` | Featured posts, then Browse all. `/posts/page/2` and on are the same list without JavaScript |
 | `/posts/[slug]` | Article (`news-article`): colour panel picked per post, share links, More news |
@@ -67,9 +69,9 @@ Last updated: 28 December 2026. **Update this file whenever something described 
 
 The five service pages are EmVB pages (`design/pages/<slug>.mjs`) that share `design/lib/service-page.mjs`: a header (see "Service page heroes"), and links to the other services at the end.
 
-The five pages after `/faqs` use `plainHeader` and `related` in the same file: the yellow fade without a picture.
+The pages after `/faqs` end with `related` from the same file. They have the same header with a picture, except `/bids` and `/contact` (see "Heroes of Bids and Contact") and `/privacy-notice`: `plainHeader`, the yellow fade without one.
 
-**Still on the old site** (the `live()` links in `design/links.mjs`, and `source_url` of each bid): bid documents, bids before 2026, earlier months' rates, and three PDFs (rate schedule, energy tips, net metering). **Move these files before cotelco.com.ph points to this site, or the links break**: `/bid/…` would even lead back to `/bids`.
+**Still on the old site** (the `live()` links in `design/links.mjs`): the bids older than our 20 (before August 2024, no link to them here), earlier months' rates, and two PDFs (rate schedule, energy tips). **Move these files before cotelco.com.ph points to this site, or the links break**: `/bid/…` would even lead back to `/bids`.
 
 **Old addresses.** Every page of the old site redirects to the page that took over its content: `redirects` in `astro.config.mjs`, plus three in the admin (Redirects). An old news post (`/some-story`) goes to `/posts/some-story` by itself once it is a post here with the same slug (`src/pages/[slug].astro`). Only 4 of the old site's 64 are here so far; the rest give a 404.
 
@@ -77,8 +79,8 @@ The five pages after `/faqs` use `plainHeader` and `related` in the same file: t
 
 - `posts`: `title`, `featured_image`, `content`, `excerpt`, `featured` (switch). 8 posts: 4 news, 4 advisories.
 - Categories: `notices`, `community`, `power-advisories`.
-- `bids`: the 14 of 2026. The homepage shows the latest three, `/bids` all of them (50 at most, EmVB's limit for one loop). `pages`: empty.
-- `emvb_pages`, `emvb_theme_parts`: what EmVB saves. Homepage ID `01M9NWBT8KH3M50TG1KKBBVZ7E`, Company profile `01M9XFKB1GWMT4G02JK7F6E3W2`, COTELCO Hymn `01M9XSGX2GC3SHZ85DTYCWBM0K`, GM's Corner `01M9YX0H3YTFQVK067Q4RV7K86`, Management staff `01MA21M8ZT2PDTF341D31HD9QC`, Board of directors `01MA23FEXTKGC2SBKGTCBNFHFD`, Photo gallery `01MA29B909Y3HQCQCM3CEACEP1`, Pay your bill `01MASB979VGFF8PSMS72CMBAJA`, Power rates `01MASB97C4W4GPCRWK8P4E3KPX`, Power interruptions `01MASB97D084HVDVW5NRFPQYZ2`, New connection `01MASB97E04GCM3E8MNKTDTG68`, Energy tips `01MASB97ET6X06S8DRKGWKPF55`, FAQs `01MAX9P0AARASW8E7K9BNCKVCG`, Bids `01MAXQS1H7J52CEW037S31R6EH`, Contact `01MAXQS1K3MWRARREKRFTX8K69`, Scholarship program `01MAXQS1NZHMSZ20PM785SZJKS`, Community programs `01MAXQS1QXV1S72ET4N80DQ8X2`, Privacy notice `01MAXQS1SMNW7X1DG10NB96GHQ`.
+- `bids`: the latest 20 (August 2024 to December 2026), each with its PDF in `document`; `source_url` only records where it came from. The homepage shows the latest three, `/bids` all of them (50 at most, EmVB's limit for one loop). `pages`: empty.
+- `emvb_pages`, `emvb_theme_parts`: what EmVB saves. Homepage ID `01M9NWBT8KH3M50TG1KKBBVZ7E`, Company profile `01M9XFKB1GWMT4G02JK7F6E3W2`, COTELCO Hymn `01M9XSGX2GC3SHZ85DTYCWBM0K`, GM's Corner `01M9YX0H3YTFQVK067Q4RV7K86`, Management staff `01MA21M8ZT2PDTF341D31HD9QC`, Board of directors `01MA23FEXTKGC2SBKGTCBNFHFD`, Photo gallery `01MA29B909Y3HQCQCM3CEACEP1`, Pay your bill `01MASB979VGFF8PSMS72CMBAJA`, Power rates `01MASB97C4W4GPCRWK8P4E3KPX`, Power interruptions `01MASB97D084HVDVW5NRFPQYZ2`, New connection `01MASB97E04GCM3E8MNKTDTG68`, Energy tips `01MASB97ET6X06S8DRKGWKPF55`, FAQs `01MAX9P0AARASW8E7K9BNCKVCG`, Bids `01MAXQS1H7J52CEW037S31R6EH`, Contact `01MAXQS1K3MWRARREKRFTX8K69`, Scholarship program `01MAXQS1NZHMSZ20PM785SZJKS`, Community programs `01MAXQS1QXV1S72ET4N80DQ8X2`, Privacy notice `01MAXQS1SMNW7X1DG10NB96GHQ`, Net metering `01MB670GV2S0GVZ8G93KWEJWS5`.
 
 ## How the custom parts work
 
@@ -89,16 +91,44 @@ The five pages after `/faqs` use `plainHeader` and `related` in the same file: t
 **New month's rates.** Typed in EmVB, in four places, from COTELCO's rate schedule (PDF) and rate change chart:
 1. Homepage, At a glance: the month, the two figures and their lines.
 2. Theme part `bill-estimator`: the month in its breakdown, and the attributes of its box: `data-rate` (the schedule's total with VAT), `data-vat` (12% of distribution, supply and metering per kWh, whose VAT that total leaves out), `data-monthly` (metering a month, with VAT), `data-change` (per kWh) and `data-previous` (the month before). The script works out every figure from these; the 200 kWh figures typed in the part show only without JavaScript.
-3. `/power-rates`: the headline, the bars of ₱100 (Style > Background > Gradient), the two lines that name the month, the PDF link and the table.
+3. `/power-rates`: the headline, the bars of ₱100 (Style > Background > Gradient), the two lines that name the month, the PDF link, and under "Every charge on your bill" the month (twice), the rate on each line of the receipt and the table of low and high voltage rates. The receipt works out its amounts from the rates; the 200 kWh amounts typed there show only without JavaScript.
 4. Theme part `menu-consumer-care`: the month and the link of "Power rate schedule".
 
 `design/content/rates.mjs` has the figures and sums used for November 2026.
 
 **Bill estimator** (`/#rates`, `/power-rates#estimate`, `/energy-tips#estimate`). One theme part, `bill-estimator`, placed with EmVB's Theme section element: change it in Theme Builder and all three pages follow. It holds one example month (200 kWh), which is what shows without JavaScript. `bill-estimate.ts` turns it into a slider and a number box, as EmVB has neither outside its forms. The number is the total kWh of a month. The question mark opens the breakdown in a dialog (`dialog.ts`), line by line for the number set. Its words are in the box "Breakdown (shown in the pop-up)", which shows when you edit the part and is hidden on the pages (`site.css`). They are DRAFT. On the homepage `site.css` gives the labels, figures and notes of the three boxes one line each (subgrid, desktop only).
 
+**Where ₱100 goes** (`/power-rates`). Each bar is a gradient set in EmVB. `share-bars.ts` and `site.css` fill it once as it comes into view (`data-share-bar` on the bar: keep it when copying one).
+
+**Receipt** (`/power-rates#charges`). COTELCO's sample bill from its "Know your bill" (February 2018), with this month's rates and without the customer's details. Every line, rate (`8.1212/kWh`, `5.0000/month`, `12%`) and note is in EmVB (`BILL` in `design/content/rates.mjs`). Code (`receipt.ts`, `billLines` in `src/utils/bill.ts`, `site.css`): the kWh box, which follows the bill estimator on the page and the other way round, the sums, the printing, and the notes (beside the line from 1280px, under it below that).
+- `data-receipt-own` marks the lines that the 12% VAT is of. Each line is rounded as on COTELCO's bill, so the total can differ from the estimator's by a few centavos.
+- Its typeface, IBM Plex Mono, is in `public/fonts` and has no ₱ sign.
+
 **Find your feeder** (`/power-interruptions#feeder`). An EmVB Data table; `feeder-search.ts` adds the search box (`data-feeder-search`) and hides the rows that don't match.
 
+**Bids.** To add one: a new entry in the admin with its title, date and PDF (Document). It then appears on the homepage, `/bids` and its own page.
+- `/bids` shows 15 and adds the rest as the end of the list comes into view (`more-bids.ts`; the number is `data-more-bids` on the box around the loop). All are in the page, so without JavaScript all show. Past 50 bids, EmVB's limit for a loop, the oldest drop off.
+- `/bids/[slug]/document.pdf` serves the PDF so it can be read in the page: EmDash's own address only downloads, and can't be framed. Phones get the buttons without the viewer. `src/utils/bid-document.ts` finds the file in `uploads`.
+
+**Contact form** (`/contact#message`). EmDash's forms plugin (`@emdash-cms/plugin-forms`), placed with EmVB's form element. Fields, recipient (cotelco2day@yahoo.com) and the thank-you text: admin > Forms > "Message from the website". Every message is kept there, emailed or not; the sender's address is the reply address. Placeholders are in EmVB. Code: its Carbon look and the dropdown's list (`site.css`; Chrome, Edge and Safari 27, other browsers open their own list), and the checks:
+- The rules for name, email and Philippine mobile number are in `src/utils/contact-fields.ts` and saved with the form, so changing them there means updating the form too. At most 200 characters each, or EmVB leaves the rule out of the page. What a wrong field says is in two places: `data-hint` on the field in EmVB, and the form's own message for the server.
+- `contact-form.ts` writes the number as +63 966 123 4567 and checks a field when it is left.
+- "Ask about this bid" opens `/contact?bid=<title>#message`: `contact-form.ts` picks the topic "Bids" and starts the message with the bid's title. Renaming that topic in the form breaks the pick.
+- **Email needs a sender, not set up yet.** Railway blocks SMTP below its Pro plan, so `src/plugins/email-resend.ts` sends through Resend, and is used only when `RESEND_API_KEY` is set. Without a domain verified at Resend it delivers only to the address of the Resend account, so open that account with cotelco2day@yahoo.com. With a domain, also set `EMAIL_FROM`. On Railway Pro, the admin's Settings > Email (SMTP, a Yahoo app password) does it without Resend.
+- Not tried with the real Resend or Yahoo. On a computer, emails are only logged.
+
 **FAQs** (`design/pages/faqs.mjs`). EmVB's Accordion; to add a question, copy one in EmVB. Code: only the row's look, chevron and motion (`site.css`). The answers repeat facts from the service pages (fees, surcharge, seminar days), so **change both**. To link to one answer, give the box inside it an HTML ID (`system-loss`, `bapa`): the browser opens it. The hero uses `serviceHeader` with its own `photo`.
+
+**Scholarship program** (`scholarship.ts`, `site.css`). Words, drawings and amounts are in EmVB; code adds what EmVB has only inside its forms:
+- "How it works": a slider over the climb of poles counts the money up. The amount per semester and the number of semesters are attributes of the box "Semesters" (`data-amount`, `data-semesters`). It climbs by itself once. The drawing has 8 poles: another number needs a new one (`climb` in `design/pages/scholarship-program.mjs`).
+- "Who can apply": each line with `data-switch` gets a switch; all of them light the lamp and turn the section yellow. Add or remove a line in EmVB and the count follows (the text "All six" is typed).
+- Without JavaScript: the full total and a plain list.
+
+**Community programs** (`community.ts`, `site.css`). Words, photos and drawings are in EmVB; code adds the motion:
+- Member councils: three photo panels (`data-story`), one open at a time, by pointing or pressing. COTELCO's photos carry the events' dates.
+- COTELCO ng Barangay: 348 houses in one SVG, 29 by 12 (`HOUSES` in `design/pages/community-programs.mjs`): light spreads from the house pressed. The names under it dim when one is pointed at (`data-groups`).
+- Pamaskong Handog: a parol. "Change the lights" plays the next of three patterns for a few seconds, slower than one flash a second. An SVG path whose id starts with `lamp-<ring>-<angle>` is a lamp.
+- Without JavaScript all stories, houses and lamps show; with reduced motion the lights stay on.
 
 **Links to a section** (`#section`) glide there on every page (`scroll-behavior` at the top of `site.css`), and jump under reduced motion. A script that must move the page at once passes `behavior: "instant"`.
 
@@ -152,7 +182,12 @@ EmVB's element styles have low specificity (`:where`), so a `site.css` rule beat
 
 **Service page heroes.** The words on the left, a picture on the right, with the Board's print dots, glow, pause button and drift (`halftone.ts`, `site.css`), but not its floor grid: the user prefers power lines for depth. The yellow fade and the pause button are shared in `design/lib/nodes.mjs`. The drift's box is `data-hero-parallax="service"`: only the Board's (no value) has the floor and fills the screen.
 - Pictures: `design/media/hero-*.webp`, all 1200×1000 with a see-through background, so one layout fits all. To replace one, change the Image in the box "Picture" in EmVB. Cut the subject out, and fade it where its photo ends, or an edge shows on the yellow. Depth is drawn into the picture: far wires (also poles, bulbs) are thin and faint behind the subject, near ones thick, one in front, all fading at the sides.
-- COTELCO's own photos: the Antipas office (the date the camera printed was removed), the linemen on the pole and the two on the wires (sky removed). From COTELCO's own news post: the transmission tower on `/power-rates`. **Stand-in from Unsplash**: the bulbs. Drawn: the whole picture of `/faqs` (a cable shaped as a question mark), the poles behind the office, the wires around the bulbs, four faint wires behind the two linemen. **Each page has its own lines**: the user dislikes the same ones on two pages.
+- COTELCO's own photos: the Antipas office (the date the camera printed was removed), the linemen on the pole and the two on the wires (sky removed), the five pushing a pole on `/community-programs` (`gallery-team-2.webp`). From COTELCO's own news post: the transmission tower on `/power-rates`. **Stand-in from Unsplash**: the bulbs. Drawn: the whole pictures of `/faqs` (a cable shaped as a question mark), `/scholarship-program` (a tower of books seen from below, like the tower on `/power-rates`, drawn by `design/tools/scholarship-hero/draw.mjs`) and `/net-metering` (solar panels and a meter), the poles behind the five linemen, the poles behind the office, the wires around the bulbs, four faint wires behind the two linemen. **Each page has its own lines**: the user dislikes the same ones on two pages.
+
+**Heroes of Bids and Contact.** Each has an idea only that page could have; the user asked for that, so don't reuse them elsewhere. The words are in EmVB.
+- `/bids`: two trucks bring what the bids are for ("supply and delivery"), past Mount Apo, on a road that runs into the night-coloured list. One SVG element in EmVB, built by `design/content/delivery.mjs`. They drive in once, and drive on with the scroll (`data-delivery` in `site.css`, no script). On phones the front truck shows.
+- `/contact`: the hotline number edge to edge (a Link in EmVB) under a sky at the hour it is in Cotabato, with a slider for any other hour; "Hotline open" never changes. `day-night.ts` and `src/utils/sky.ts` (colours, sun and moon), `site.css` (`data-day-night`). Words inside the moon turn dark: a copy of them, hidden from screen readers, cut to the same circle. Without JavaScript it is day, without the slider.
+- Under reduced motion the trucks stand still and the sky starts at the present hour.
 
 **Person pop-up** (Management staff and Board of directors). A card opens a dialog with the portrait, name, position and description (`person-cards.ts`, on `dialog.ts`, which the system map and the bill estimator also use). To change a description, edit the box "Description (shown in the pop-up)" inside the card in EmVB: it shows there, and `site.css` hides it on the page. The descriptions are DRAFT.
 
@@ -176,7 +211,7 @@ EmVB's element styles have low specificity (`:where`), so a `site.css` rule beat
 - `Base.astro` links a minified `site.css` that browsers keep, loads the two main fonts early, and lets Chrome and Edge fetch a page while the pointer is on its link.
 - Measured on 28 Dec 2026 on a build, average of 16 pages on a phone: 537 KB before the last round, 335 KB after. The largest single file left is the homepage video (726 KB).
 
-**Other scripts** (`src/scripts/`): `connection-steps` (pinned steps, their photos' layers, and the milestones), `reel-numbers` (GM's Corner days), `news-latest` (active category on the homepage), `nav-compact` (header shrinks on scroll), `phone-menu`, `hero-video` (pause button).
+**Other scripts** (`src/scripts/`): `connection-steps` (pinned steps, their photos' layers, and the milestones), `reel-numbers` (GM's Corner days), `news-latest` (active category on the homepage), `nav-compact` (header shrinks on scroll), `phone-menu`, `hero-video` (pause button), `more-bids` (`/bids`), `contact-form` and `day-night` (`/contact`).
 
 **`src/utils/article-html.ts`** fills what EmVB's elements can't: article body, category links, search results, panel colours, post count. `src/layouts/Base.astro` calls it on theme templates only, not on EmVB pages: a loop on an EmVB page draws its own card instead of the `news-card` part, whose category link would read "Category".
 
@@ -201,13 +236,13 @@ EmVB breakpoints: tablet ≤ 1024px, mobile ≤ 767px. Opening and closing takes
 
 | Path | Holds |
 | --- | --- |
-| `design/` | The EmVB design as code, to rebuild a new site: `pages/home.mjs`, `pages/company-profile.mjs`, `pages/cotelco-hymn.mjs` (lyrics in `content/hymn.mjs`), `pages/general-manager-corner.mjs`, `pages/management-staff.mjs`, `pages/board-of-directors.mjs`, `pages/photo-gallery.mjs` (photos and titles in `content/gallery.mjs`), the five service pages, `pages/faqs.mjs`, `pages/bids.mjs`, `pages/contact.mjs`, `pages/scholarship-program.mjs`, `pages/community-programs.mjs`, `pages/privacy-notice.mjs`, `theme/`, `content/` (`towns.mjs`: map shapes, `connection-steps.mjs`, `rates.mjs`, `services.mjs`, `feeders.mjs`), `links.mjs` |
+| `design/` | The EmVB design as code, to rebuild a new site: `pages/home.mjs`, `pages/company-profile.mjs`, `pages/cotelco-hymn.mjs` (lyrics in `content/hymn.mjs`), `pages/general-manager-corner.mjs`, `pages/management-staff.mjs`, `pages/board-of-directors.mjs`, `pages/photo-gallery.mjs` (photos and titles in `content/gallery.mjs`), the five service pages, `pages/faqs.mjs`, `pages/bids.mjs`, `pages/contact.mjs`, `pages/scholarship-program.mjs`, `pages/community-programs.mjs`, `pages/net-metering.mjs`, `pages/privacy-notice.mjs`, `theme/`, `content/` (`towns.mjs`: map shapes, `connection-steps.mjs`, `rates.mjs`, `services.mjs`, `feeders.mjs`), `links.mjs` |
 | `design/tools/step-photos/` | Cuts a photo into the layers of a connection step (see "Connection step photos") |
 | `design/tools/franchise-map/` | Scripts that traced the franchise map from `media/system-map.jpg`: rerun them if COTELCO sends a better map |
 | `public/styles/site.css` | Styles EmVB has no setting for. Also loaded in the editor; start a selector with `main` to leave the editor out |
 | `src/scripts/`, `src/utils/`, `src/plugins/` | Behaviour, described above |
 | `src/layouts/Base.astro` | Layout: EmVB theme parts, scripts |
-| `astro.config.mjs` | EmDash, EmVB, the featured limit, the speed middleware, redirects |
+| `astro.config.mjs` | EmDash, EmVB, forms, the featured limit, email through Resend, the speed middleware, redirects |
 | `seed/seed.json` | Collections, fields, taxonomies |
 | `data.db`, `uploads/` | The live content. **Gitignored, so git has no history of them: take a temporary copy before a change** |
 
@@ -247,6 +282,7 @@ npm run design:push  # adds what is missing, changes nothing else
 
 ## Open items
 
+- The contact form doesn't email yet: it needs `RESEND_API_KEY` or Railway Pro (see "Contact form").
 - The site is in staging (`noindex`): turn that off at launch.
 - The rates are typed in by hand every month (see "New month's rates").
 - The old site's "Know your bill" PDF shows a customer's details.
