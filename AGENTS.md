@@ -275,24 +275,23 @@ npm run deploy       # builds and puts the code on Cloudflare
 - Editor for a theme part: `/_emdash/admin/plugins/emvb/editor?entry=<id>&collection=emvb_theme_parts`; for a page, `collection=emvb_pages`.
 - A new page: build it in `design/pages/`, add it to `push.mjs`, then create it with a temporary script (upload missing media, `create`, `publish`). Check the layout first by loading EmVB's `Layout` schema (`src/core/schema/layout.ts`) through Vite's `ssrLoadModule`: it rejects unknown style keys such as `display`.
 
-## Deployment on Cloudflare (the final home of the site; not deployed yet)
+## Deployment on Cloudflare (the final home of the site; a test copy is up since 2 Jan 2027)
 
-One Worker, `cotelco`, with a D1 database `cotelco` and an R2 bucket `cotelco-media`. **It needs the Workers Paid plan** (from $5 a month): a page takes far more than the free plan's 10 ms of CPU. Cloudflare Images is free up to 5,000 different sizes a month; the site has about 1,000 at most. The same account holds another project, `portfolio`: leave it alone.
+https://cotelco.markmangawang.workers.dev: one Worker, `cotelco`, with a D1 database `cotelco` and an R2 bucket `cotelco-media`, hidden from search engines. The same account holds another project, `portfolio`: leave it alone.
 
-The first time, in this order:
-1. The user turns on Workers Paid and signs in: `npx cf auth login` and `npx wrangler login`.
-2. `npx wrangler d1 create cotelco --location apac` and `npx wrangler r2 bucket create cotelco-media --location apac`. Decline if they offer to change files.
-3. Get the live content from Railway: a snapshot of its `data.db` made with `VACUUM INTO` (never the live file itself), and its `/app/persist/uploads/`. Not the local `data.db`: it has the stand-in portraits, and the script refuses it.
-4. `npm run content:copy -- --remote --db <snapshot> --uploads <folder>`. **Before the first deploy**: the first visit makes empty tables, and then the copy stops.
-5. `npm run deploy -- --secrets-file <file>`, the file holding a new `EMDASH_ENCRYPTION_KEY` (`npx emdash secrets generate`; nothing in the database is encrypted with the old one) and `EMDASH_SITE_URL` (the new address, with `https://`). Keep that file out of git and delete it after. Never print or record the key.
-6. Open `/_emdash/api/search?q=a` once: it makes the search index.
-7. Sign in. Passkeys belong to the address they were made at, so a new one is needed. `generateTokenWithHash()` of `@emdash-cms/auth` gives a token and its hash. Put the hash in the table `auth_tokens` (`hash, user_id, email, type, expires_at`; email null, type `magic_link`, five minutes), then the user opens `/_emdash/api/auth/magic-link/verify?token=<token>&redirect=/_emdash/admin/settings/security?addPasskey=1` once. The link goes only to the user's own screen, never into chat or files.
-8. Once the site is right: delete `scripts/`, `content:copy`, the local `data.db` and `uploads/`, and this list.
+**It is on the free plan, which is not enough for visitors.** Building a page takes about 100 to 140 ms of processing and the plan allows 10: on the first full check 26 of 54 pages answered 503 (`exceededCpu` in the logs), and some pictures on their first use. Pages already kept in the cache open in 0.2 s. It needs Workers Paid (from $5 a month; the user doesn't want to pay yet). After upgrading, run `npm run deploy` once: a version keeps the limit it was deployed with.
 
-Later: `npm run deploy` for code. Content stays in D1 and R2.
+- `npm run deploy` for code. Content stays in D1 and R2. The secret `EMDASH_ENCRYPTION_KEY` is kept between deploys: never print or record it.
+- The site's address is `EMDASH_SITE_URL` in `cloudflare.config.ts`: change it with the domain. `placement` there runs the Worker beside the database in Singapore.
+- Why a page failed: `npx wrangler tail cotelco`, or Workers & Pages > cotelco > Logs.
+- Cloudflare Images is free up to 5,000 different sizes a month; the site has about 1,000 at most.
+- Backups: D1 can go back to any minute of the last 30 days (7 on the free plan): `npx wrangler d1 time-travel`. Files in R2 have no backup.
 
-- A statement to D1 is at most 100,000 bytes and some EmVB pages are longer: `scripts/d1-sql.mjs` cuts them. Saving them in the editor is fine.
-- Backups: D1 can go back to any minute of the last 30 days (`npx wrangler d1 time-travel`). Files in R2 have no backup.
+**Before it goes live for visitors:**
+1. Workers Paid, then `npm run deploy`, then the full check again.
+2. The content is Railway's of 2 Jan 2027. If Railway was edited since, copy it again: a snapshot of its `data.db` made with `VACUUM INTO` (never the live file itself) and its `/app/persist/uploads/`, into a new, empty D1: `npm run content:copy -- --remote --db <snapshot> --uploads <folder>`. Then open `/_emdash/api/search?q=a` once to make the search index. Not the local `data.db`: it has the stand-in portraits, and the script refuses it. Some EmVB pages are longer than D1's 100,000 bytes for one statement, so `scripts/d1-sql.mjs` cuts them.
+3. Sign in. Passkeys belong to the address they were made at, so a new one is needed. `generateTokenWithHash()` of `@emdash-cms/auth` gives a token and its hash. Put the hash in the table `auth_tokens` (`hash, user_id, email, type, expires_at`; email null, type `magic_link`, five minutes), then the user opens `/_emdash/api/auth/magic-link/verify?token=<token>&redirect=/_emdash/admin/settings/security?addPasskey=1` once. The link goes only to the user's own screen, never into chat or files.
+4. Once it is right: delete `scripts/`, `content:copy`, the local `data.db` and `uploads/`, and this list.
 
 **The old live site** is the Node version on Railway (https://cotelco-production.up.railway.app), deployed from `main`. Until Cloudflare takes over, its database is the source of truth. **Don't merge `cloudflare` into `main` before then**: Railway would deploy it and stop. How it works is on `main`, in `.agents/skills/emdash-railway-setup/SKILL.md`.
 
@@ -303,7 +302,7 @@ Later: `npm run deploy` for code. Content stays in D1 and R2.
 - The rates are typed in by hand every month (see "New month's rates").
 - The old site's "Know your bill" PDF shows a customer's details.
 - The breadcrumb on `/posts` ends in "Home /".
-- Not tested: a real Cloudflare account, Safari, Firefox, real phones, scheduled posts against the limit of five.
+- Not tested: the admin on Cloudflare, Safari, Firefox, real phones, scheduled posts against the limit of five.
 - Waiting for COTELCO: office addresses and direct numbers, the raw photos of the six managers, portraits of two directors, photos for six connection steps, and a check of the older facts on the service pages (fees of 2020, payment rules and feeders of 2018).
 
 ## EmDash rules
