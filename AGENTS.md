@@ -2,7 +2,7 @@
 
 New website for Cotabato Electric Cooperative, Inc. (COTELCO), replacing https://cotelco.com.ph. Built with EmDash (a CMS on Astro) and designed in the **EmVB** visual page builder (`@perkyzz/emvb`).
 
-Last updated: 1 January 2027. **Update this file whenever something described here changes.**
+Last updated: 2 January 2027. **Update this file whenever something described here changes.**
 
 ## Rules the user has set
 
@@ -114,7 +114,7 @@ The pages after `/faqs` end with `related` from the same file. They have the sam
 - The rules for name, email and Philippine mobile number are in `src/utils/contact-fields.ts` and saved with the form, so changing them there means updating the form too. At most 200 characters each, or EmVB leaves the rule out of the page. What a wrong field says is in two places: `data-hint` on the field in EmVB, and the form's own message for the server.
 - `contact-form.ts` writes the number as +63 966 123 4567 and checks a field when it is left.
 - "Ask about this bid" opens `/contact?bid=<title>#message`: `contact-form.ts` picks the topic "Bids" and starts the message with the bid's title. Renaming that topic in the form breaks the pick.
-- **Email needs a sender, not set up yet.** Railway blocks SMTP below its Pro plan, so `src/plugins/email-resend.ts` sends through Resend, and is used only when `RESEND_API_KEY` is set. Without a domain verified at Resend it delivers only to the address of the Resend account, so open that account with cotelco2day@yahoo.com. With a domain, also set `EMAIL_FROM`. On Railway Pro, the admin's Settings > Email (SMTP, a Yahoo app password) does it without Resend.
+- **Email needs a sender, not set up yet.** `src/plugins/email-resend.ts` sends through Resend. It is used only when `RESEND_API_KEY` is set while building, and the Worker needs the same key as a secret. Without a domain verified at Resend it delivers only to the address of the Resend account, so open that account with cotelco2day@yahoo.com. With a domain, also set `EMAIL_FROM`.
 - Not tried with the real Resend or Yahoo. On a computer, emails are only logged.
 
 **FAQs** (`design/pages/faqs.mjs`). EmVB's Accordion; to add a question, copy one in EmVB. Code: only the row's look, chevron and motion (`site.css`). The answers repeat facts from the service pages (fees, surcharge, seminar days), so **change both**. To link to one answer, give the box inside it an HTML ID (`system-loss`, `bapa`): the browser opens it. The hero uses `serviceHeader` with its own `photo`.
@@ -203,13 +203,13 @@ EmVB's element styles have low specificity (`:where`), so a `site.css` rule beat
 - To replace a photo, do it on **both** pages: `node design/tools/step-photos/make-layers.mjs <photo> <name> <left> <top> <width>` (Mac only) cuts it into layers; upload them and swap the Images in the same order, the background first.
 - COTELCO's own photos: seminar, inspection, payment, connection, and the meter, which was cut out and placed on the wall of a stand-in photo. **Stand-ins from Unsplash** (free licence), until COTELCO sends photos: estimate, materials, installation, first and final papers. The electrician is a stand-in too: a Philippine Marine Corps electrician, from a US Marine Corps photo of 2010 on Wikimedia Commons (public domain), with two other men and a brand name edited out of the background.
 
-**Speed.** All code, as EmVB has no setting for it:
-- `src/fast-pages.ts` runs around every request (`middleware.outer`). On the built site it compresses pages and keeps them in memory for 5 minutes for visitors without cookies. Saving anything in the admin empties that at once; a scheduled post, or a change made straight in the database, can take up to 5 minutes to show.
-- It also compresses the built styles and scripts, the admin's included, because neither Astro's server nor Railway does. That is why their addresses start with `/z` (`assetsPrefix` in `astro.config.mjs`). It reads them from `dist/client`, so start the server from the project folder.
-- Library pictures with a width, and sections' background photos, get smaller copies (`src/utils/small-images.ts`), made on first use by `src/pages/img/[width]/[file].ts` and kept in memory: AVIF, or WebP for browsers without it. `cropped-images.ts` asks for a larger one where a wide photo is cut to a tall box: keep it the last script. So upload pictures at full size; no need to shrink them first.
+**Speed.** All code, as EmVB has no setting for it. Cloudflare compresses everything and serves the built styles and scripts itself.
+- Cloudflare keeps each page for 5 minutes (`KEEP` and `routeRules` in `astro.config.mjs`), then refreshes it behind the next visit. Publishing an entry clears them at once; so does publishing EmVB's site styles (`src/outer.ts`). A change made straight in the database needs Settings > Cache in the admin. **Every new public route needs a line in `routeRules`**, or its pages are kept for two hours.
+- `src/outer.ts` runs around every request (`middleware.outer`) and gives pages their smaller pictures.
+- Library pictures with a width, and sections' background photos, get smaller copies (`src/utils/small-images.ts`), made on first use by Cloudflare Images (`src/pages/img/[width]/[file].ts`) and kept in its cache: AVIF, or WebP for browsers without it. `cropped-images.ts` asks for a larger one where a wide photo is cut to a tall box: keep it the last script. So upload pictures at full size; no need to shrink them first.
 - The hymn video downloads only when someone plays it (`videoOnDemand` in `small-images.ts`).
 - `Base.astro` links a minified `site.css` that browsers keep, loads the two main fonts early, and lets Chrome and Edge fetch a page while the pointer is on its link.
-- Measured on 28 Dec 2026 on a build, average of 16 pages on a phone: 537 KB before the last round, 335 KB after. The largest single file left is the homepage video (726 KB).
+- Measured on 28 Dec 2026 on the Node build, average of 16 pages on a phone: 537 KB before the last round, 335 KB after. The largest single file left is the homepage video (726 KB).
 
 **Other scripts** (`src/scripts/`): `connection-steps` (pinned steps, their photos' layers, and the milestones), `reel-numbers` (GM's Corner days), `news-latest` (active category on the homepage), `nav-compact` (header shrinks on scroll), `phone-menu`, `hero-video` (pause button), `more-bids` (`/bids`), `contact-form` and `day-night` (`/contact`).
 
@@ -242,9 +242,12 @@ EmVB breakpoints: tablet ≤ 1024px, mobile ≤ 767px. Opening and closing takes
 | `public/styles/site.css` | Styles EmVB has no setting for. Also loaded in the editor; start a selector with `main` to leave the editor out |
 | `src/scripts/`, `src/utils/`, `src/plugins/` | Behaviour, described above |
 | `src/layouts/Base.astro` | Layout: EmVB theme parts, scripts |
-| `astro.config.mjs` | EmDash, EmVB, forms, the featured limit, email through Resend, the speed middleware, redirects |
+| `astro.config.mjs` | EmDash, EmVB, forms, the featured limit, email through Resend, how long pages are kept, redirects |
+| `cloudflare.config.ts`, `src/worker.ts` | The Worker: its database, files, pictures and scheduled tasks |
+| `scripts/to-cloudflare.mjs` | Copies a `data.db` and `uploads/` to Cloudflare, or to the local copy of it |
 | `seed/seed.json` | Collections, fields, taxonomies |
-| `data.db`, `uploads/` | The live content. **Gitignored, so git has no history of them: take a temporary copy before a change** |
+| `.cloudflare/state` | The local content: a D1 database and R2 files that only `npm run dev` and `npm run preview` read. **Gitignored, so git has no history of them: take a temporary copy before a change** |
+| `data.db`, `uploads/` | The content from before Cloudflare (2 Jan 2027). Nothing reads them except `npm run content:copy` |
 
 ## Commands
 
@@ -254,13 +257,15 @@ npm test             # helpers in src/utils
 npm run typecheck
 npx emdash types     # regenerate emdash-env.d.ts
 npm run design:push  # adds what is missing, changes nothing else
+npm run content:copy # fills an empty local copy from data.db and uploads/
+npm run deploy       # builds and puts the code on Cloudflare
 ```
 
 **Never run `design:push -- --force` or `-- --posts` on this site**: they replace the user's edits. The dev server is usually the user's own: don't stop it.
 
 ## Changing live content
 
-1. Take a temporary copy, as git doesn't hold the content: `sqlite3 data.db ".backup <file>"` into the session's temporary folder, plus `uploads/` if files will change. Delete it once the user is happy with the result.
+1. Take a temporary copy, as git doesn't hold the content: stop the dev server (ask first if it is the user's) and copy `.cloudflare/state` into the session's temporary folder. Delete it once the user is happy with the result.
 2. Edit the source in `design/`.
 3. With a temporary script in `design/`, use `EmDashClient` (`emdash/client`, `{ baseUrl, devBypass: true }`): `get(collection, id, { raw: true })`. Stop if there is an unpublished draft, or if the part you are changing differs from the old source: the user edited it.
 4. Change only that part, `update` with `_rev`, then `publish`. Delete the script.
@@ -271,7 +276,27 @@ npm run design:push  # adds what is missing, changes nothing else
 - Editor for a theme part: `/_emdash/admin/plugins/emvb/editor?entry=<id>&collection=emvb_theme_parts`; for a page, `collection=emvb_pages`.
 - A new page: build it in `design/pages/`, add it to `push.mjs`, then create it with a temporary script (upload missing media, `create`, `publish`). Check the layout first by loading EmVB's `Layout` schema (`src/core/schema/layout.ts`) through Vite's `ssrLoadModule`: it rejects unknown style keys such as `display`.
 
-## Deployment (live on Railway since 17 Dec 2026)
+## Deployment on Cloudflare (ready on the branch `cloudflare`, not deployed yet)
+
+One Worker, `cotelco`, with a D1 database `cotelco` and an R2 bucket `cotelco-media`. **It needs the Workers Paid plan** (from $5 a month): a page takes far more than the free plan's 10 ms of CPU. Cloudflare Images is free up to 5,000 different sizes a month; the site has about 1,000 at most.
+
+The first time, in this order, each step agreed with the user:
+1. `npx wrangler login` and `npx cf auth login`.
+2. `npx wrangler d1 create cotelco --location apac` and `npx wrangler r2 bucket create cotelco-media --location apac`. Decline if they offer to change files.
+3. Get the live content from Railway: a snapshot of its `data.db`, and its `uploads/` (Railway skill, section 3). Not the local `data.db`: it has the stand-in portraits, and the script refuses it.
+4. `npm run content:copy -- --remote --db <snapshot> --uploads <folder>`. **Before the first deploy**: the first visit makes empty tables, and then the copy stops.
+5. `npm run deploy -- --secrets-file <file>`, the file holding Railway's `EMDASH_ENCRYPTION_KEY` and `EMDASH_SITE_URL` (the new address, with `https://`). Keep that file out of git and delete it after.
+6. Open `/_emdash/api/search?q=a` once: it makes the search index.
+7. Sign in. Passkeys belong to the old address, so a new one is needed: the same one-time link as on Railway, with the token's row put in D1.
+
+Later: `npm run deploy` for code. Content stays in D1 and R2.
+
+- A statement to D1 is at most 100,000 bytes and some EmVB pages are longer: `scripts/d1-sql.mjs` cuts them. Saving them in the editor is fine.
+- Backups: D1 can go back to any minute of the last 30 days (`npx wrangler d1 time-travel`). Files in R2 have no backup.
+
+## Deployment on Railway (live since 17 Dec 2026, from `main`)
+
+`main` still holds the Node version. **Don't merge `cloudflare` into `main` while Railway is live**: Railway would deploy it and the site would stop.
 
 - Live at https://cotelco-production.up.railway.app, deployed from GitHub `main`. **The live database is the source of truth**: edits made on the live site are not in the local `data.db`. It was last overwritten with the local content on 1 Jan 2027, keeping the live sign-ins and settings.
 - **A push to `main` deploys only the code.** New pages, EmVB changes and pictures also need the content copied (skill `emdash-railway-setup`, section 3). Do both together: new styles on old content look broken.
@@ -282,12 +307,13 @@ npm run design:push  # adds what is missing, changes nothing else
 
 ## Open items
 
-- The contact form doesn't email yet: it needs `RESEND_API_KEY` or Railway Pro (see "Contact form").
+- The contact form doesn't email yet: it needs `RESEND_API_KEY` (see "Contact form").
 - The site is in staging (`noindex`): turn that off at launch.
 - The rates are typed in by hand every month (see "New month's rates").
 - The old site's "Know your bill" PDF shows a customer's details.
 - The breadcrumb on `/posts` ends in "Home /".
-- Not tested: Safari, Firefox, real phones, scheduled posts against the limit of five.
+- On Railway, pages name `http://localhost:8080` as their own address for search engines (canonical and share links). On Cloudflare they name the right one.
+- Not tested: a real Cloudflare account, Safari, Firefox, real phones, scheduled posts against the limit of five.
 - Waiting for COTELCO: office addresses and direct numbers, the raw photos of the six managers, portraits of two directors, photos for six connection steps, and a check of the older facts on the service pages (fees of 2020, payment rules and feeders of 2018).
 
 ## EmDash rules

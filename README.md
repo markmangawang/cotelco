@@ -1,6 +1,6 @@
 # COTELCO website
 
-The website of Cotabato Electric Cooperative, Inc. (COTELCO), built with [EmDash](https://github.com/emdash-cms/emdash), a CMS on Astro, and designed in the EmVB page builder. It runs on Node.js with SQLite and local file storage.
+The website of Cotabato Electric Cooperative, Inc. (COTELCO), built with [EmDash](https://github.com/emdash-cms/emdash), a CMS on Astro, and designed in the EmVB page builder. It runs on Cloudflare Workers, with D1 for the database and R2 for files.
 
 `AGENTS.md` lists the pages, explains how the custom parts work, and says how to change live content and deploy.
 
