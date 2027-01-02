@@ -182,7 +182,7 @@ EmVB's element styles have low specificity (`:where`), so a `site.css` rule beat
 
 **Service page heroes.** The words on the left, a picture on the right, with the Board's print dots, glow, pause button and drift (`halftone.ts`, `site.css`), but not its floor grid: the user prefers power lines for depth. The yellow fade and the pause button are shared in `design/lib/nodes.mjs`. The drift's box is `data-hero-parallax="service"`: only the Board's (no value) has the floor and fills the screen.
 - Pictures: `design/media/hero-*.webp`, all 1200×1000 with a see-through background, so one layout fits all. To replace one, change the Image in the box "Picture" in EmVB. Cut the subject out, and fade it where its photo ends, or an edge shows on the yellow. Depth is drawn into the picture: far wires (also poles, bulbs) are thin and faint behind the subject, near ones thick, one in front, all fading at the sides.
-- COTELCO's own photos: the Antipas office (the date the camera printed was removed), the linemen on the pole and the two on the wires (sky removed), the five pushing a pole on `/community-programs` (`gallery-team-2.webp`). From COTELCO's own news post: the transmission tower on `/power-rates`. **Stand-in from Unsplash**: the bulbs. Drawn: the whole pictures of `/faqs` (a cable shaped as a question mark), `/scholarship-program` (a tower of books seen from below, like the tower on `/power-rates`, drawn by `design/tools/scholarship-hero/draw.mjs`) and `/net-metering` (solar panels and a meter), the poles behind the five linemen, the poles behind the office, the wires around the bulbs, four faint wires behind the two linemen. **Each page has its own lines**: the user dislikes the same ones on two pages.
+- COTELCO's own photos: the Antipas office (the date the camera printed was removed), the linemen on the pole and the two on the wires (sky removed), the five pushing a pole on `/community-programs` (`gallery-team-2.webp`). From COTELCO's own news post: the transmission tower on `/power-rates`. **Stand-in from Unsplash**: the bulbs. Drawn: the whole pictures of `/faqs` (a cable shaped as a question mark), `/scholarship-program` (a tower of books seen from below, like the tower on `/power-rates`) and `/net-metering` (solar panels and a meter), the poles behind the five linemen, the poles behind the office, the wires around the bulbs, four faint wires behind the two linemen. **Each page has its own lines**: the user dislikes the same ones on two pages.
 
 **Heroes of Bids and Contact.** Each has an idea only that page could have; the user asked for that, so don't reuse them elsewhere. The words are in EmVB.
 - `/bids`: two trucks bring what the bids are for ("supply and delivery"), past Mount Apo, on a road that runs into the night-coloured list. One SVG element in EmVB, built by `design/content/delivery.mjs`. They drive in once, and drive on with the scroll (`data-delivery` in `site.css`, no script). On phones the front truck shows.
@@ -238,7 +238,6 @@ EmVB breakpoints: tablet ≤ 1024px, mobile ≤ 767px. Opening and closing takes
 | --- | --- |
 | `design/` | The EmVB design as code, to rebuild a new site: `pages/home.mjs`, `pages/company-profile.mjs`, `pages/cotelco-hymn.mjs` (lyrics in `content/hymn.mjs`), `pages/general-manager-corner.mjs`, `pages/management-staff.mjs`, `pages/board-of-directors.mjs`, `pages/photo-gallery.mjs` (photos and titles in `content/gallery.mjs`), the five service pages, `pages/faqs.mjs`, `pages/bids.mjs`, `pages/contact.mjs`, `pages/scholarship-program.mjs`, `pages/community-programs.mjs`, `pages/net-metering.mjs`, `pages/privacy-notice.mjs`, `theme/`, `content/` (`towns.mjs`: map shapes, `connection-steps.mjs`, `rates.mjs`, `services.mjs`, `feeders.mjs`), `links.mjs` |
 | `design/tools/step-photos/` | Cuts a photo into the layers of a connection step (see "Connection step photos") |
-| `design/tools/franchise-map/` | Scripts that traced the franchise map from `media/system-map.jpg`: rerun them if COTELCO sends a better map |
 | `public/styles/site.css` | Styles EmVB has no setting for. Also loaded in the editor; start a selector with `main` to leave the editor out |
 | `src/scripts/`, `src/utils/`, `src/plugins/` | Behaviour, described above |
 | `src/layouts/Base.astro` | Layout: EmVB theme parts, scripts |
@@ -276,34 +275,26 @@ npm run deploy       # builds and puts the code on Cloudflare
 - Editor for a theme part: `/_emdash/admin/plugins/emvb/editor?entry=<id>&collection=emvb_theme_parts`; for a page, `collection=emvb_pages`.
 - A new page: build it in `design/pages/`, add it to `push.mjs`, then create it with a temporary script (upload missing media, `create`, `publish`). Check the layout first by loading EmVB's `Layout` schema (`src/core/schema/layout.ts`) through Vite's `ssrLoadModule`: it rejects unknown style keys such as `display`.
 
-## Deployment on Cloudflare (ready on the branch `cloudflare`, not deployed yet)
+## Deployment on Cloudflare (the final home of the site; not deployed yet)
 
-One Worker, `cotelco`, with a D1 database `cotelco` and an R2 bucket `cotelco-media`. **It needs the Workers Paid plan** (from $5 a month): a page takes far more than the free plan's 10 ms of CPU. Cloudflare Images is free up to 5,000 different sizes a month; the site has about 1,000 at most.
+One Worker, `cotelco`, with a D1 database `cotelco` and an R2 bucket `cotelco-media`. **It needs the Workers Paid plan** (from $5 a month): a page takes far more than the free plan's 10 ms of CPU. Cloudflare Images is free up to 5,000 different sizes a month; the site has about 1,000 at most. The same account holds another project, `portfolio`: leave it alone.
 
-The first time, in this order, each step agreed with the user:
-1. `npx wrangler login` and `npx cf auth login`.
+The first time, in this order:
+1. The user turns on Workers Paid and signs in: `npx cf auth login` and `npx wrangler login`.
 2. `npx wrangler d1 create cotelco --location apac` and `npx wrangler r2 bucket create cotelco-media --location apac`. Decline if they offer to change files.
-3. Get the live content from Railway: a snapshot of its `data.db`, and its `uploads/` (Railway skill, section 3). Not the local `data.db`: it has the stand-in portraits, and the script refuses it.
+3. Get the live content from Railway: a snapshot of its `data.db` made with `VACUUM INTO` (never the live file itself), and its `/app/persist/uploads/`. Not the local `data.db`: it has the stand-in portraits, and the script refuses it.
 4. `npm run content:copy -- --remote --db <snapshot> --uploads <folder>`. **Before the first deploy**: the first visit makes empty tables, and then the copy stops.
-5. `npm run deploy -- --secrets-file <file>`, the file holding Railway's `EMDASH_ENCRYPTION_KEY` and `EMDASH_SITE_URL` (the new address, with `https://`). Keep that file out of git and delete it after.
+5. `npm run deploy -- --secrets-file <file>`, the file holding a new `EMDASH_ENCRYPTION_KEY` (`npx emdash secrets generate`; nothing in the database is encrypted with the old one) and `EMDASH_SITE_URL` (the new address, with `https://`). Keep that file out of git and delete it after. Never print or record the key.
 6. Open `/_emdash/api/search?q=a` once: it makes the search index.
-7. Sign in. Passkeys belong to the old address, so a new one is needed: the same one-time link as on Railway, with the token's row put in D1.
+7. Sign in. Passkeys belong to the address they were made at, so a new one is needed. `generateTokenWithHash()` of `@emdash-cms/auth` gives a token and its hash. Put the hash in the table `auth_tokens` (`hash, user_id, email, type, expires_at`; email null, type `magic_link`, five minutes), then the user opens `/_emdash/api/auth/magic-link/verify?token=<token>&redirect=/_emdash/admin/settings/security?addPasskey=1` once. The link goes only to the user's own screen, never into chat or files.
+8. Once the site is right: delete `scripts/`, `content:copy`, the local `data.db` and `uploads/`, and this list.
 
 Later: `npm run deploy` for code. Content stays in D1 and R2.
 
 - A statement to D1 is at most 100,000 bytes and some EmVB pages are longer: `scripts/d1-sql.mjs` cuts them. Saving them in the editor is fine.
 - Backups: D1 can go back to any minute of the last 30 days (`npx wrangler d1 time-travel`). Files in R2 have no backup.
 
-## Deployment on Railway (live since 17 Dec 2026, from `main`)
-
-`main` still holds the Node version. **Don't merge `cloudflare` into `main` while Railway is live**: Railway would deploy it and the site would stop.
-
-- Live at https://cotelco-production.up.railway.app, deployed from GitHub `main`. **The live database is the source of truth**: edits made on the live site are not in the local `data.db`. It was last overwritten with the local content on 1 Jan 2027, keeping the live sign-ins and settings.
-- **A push to `main` deploys only the code.** New pages, EmVB changes and pictures also need the content copied (skill `emdash-railway-setup`, section 3). Do both together: new styles on old content look broken.
-- Setup, variables, copying data, redeploying, and getting back into the admin (sign-in on the live site, passkeys tied to an address): skill `emdash-railway-setup` (`.agents/skills/emdash-railway-setup/SKILL.md`).
-- The persistent volume is `/app/persist` (`EMDASH_DATA_DIR`). `persist/` is gitignored; never commit `data.db` or `uploads/`.
-- `EMDASH_SITE_URL` must include `https://`. Never print or record `EMDASH_ENCRYPTION_KEY`.
-- Hosting choices and prices (Dec 2026): see memory note `railway-deploy-notes`. Re-check prices before any change.
+**The old live site** is the Node version on Railway (https://cotelco-production.up.railway.app), deployed from `main`. Until Cloudflare takes over, its database is the source of truth. **Don't merge `cloudflare` into `main` before then**: Railway would deploy it and stop. How it works is on `main`, in `.agents/skills/emdash-railway-setup/SKILL.md`.
 
 ## Open items
 
@@ -312,7 +303,6 @@ Later: `npm run deploy` for code. Content stays in D1 and R2.
 - The rates are typed in by hand every month (see "New month's rates").
 - The old site's "Know your bill" PDF shows a customer's details.
 - The breadcrumb on `/posts` ends in "Home /".
-- On Railway, pages name `http://localhost:8080` as their own address for search engines (canonical and share links). On Cloudflare they name the right one.
 - Not tested: a real Cloudflare account, Safari, Firefox, real phones, scheduled posts against the limit of five.
 - Waiting for COTELCO: office addresses and direct numbers, the raw photos of the six managers, portraits of two directors, photos for six connection steps, and a check of the older facts on the service pages (fees of 2020, payment rules and feeders of 2018).
 
@@ -325,4 +315,4 @@ Later: `npm run deploy` for code. Content stays in D1 and R2.
 - Taxonomy names in queries must match the seed's `"name"` exactly (`"category"`, not `"categories"`).
 - `src/live.config.ts` is boilerplate: don't change it. `emdash-env.d.ts` is generated.
 - Check EmDash APIs in the docs (MCP server `https://docs.emdashcms.com/mcp`, tool `search_docs`) instead of relying on memory.
-- Skills in `.agents/skills/`: **building-emdash-site** (start here), **creating-plugins**, **emdash-cli**, **emdash-railway-setup** (Railway deploy, variables, data copy, admin sign-in recovery).
+- Skills in `.agents/skills/`: **building-emdash-site** (start here), **creating-plugins**, **emdash-cli**.
