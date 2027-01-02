@@ -16,7 +16,5 @@ data.db-*
 .cloudflare
 .wrangler
 
-persist
-
 # Stand-in portraits from remote.com (not ours to publish): replace with COTELCO photos
 design/media/staff-placeholder-*
