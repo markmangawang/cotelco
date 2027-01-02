@@ -6,7 +6,7 @@ const BACKGROUND = /url\("\/_emdash\/api\/media\/file\/([\w.-]+\.(?:webp|png|jpe
 /** Gives each library picture smaller copies, so a phone doesn't download the desktop one. */
 export const withSmallerImages = (html: string): string =>
 	// The first picture of the page's own content comes before the ones under it.
-	html.replace(/(<main[\s\S]*?<img)(?![^>]*fetchpriority)/, '$1 fetchpriority="high"').replace(/<img\b[^>]*>/g, (tag) => {
+	html.replace(/(<main[\s\S]*?<img)\b([^>]*>)/, (part, start, rest) => (/fetchpriority/.test(rest) ? part : `${start} fetchpriority="high"${rest}`)).replace(/<img\b[^>]*>/g, (tag) => {
 		const file = /\ssrc="\/_emdash\/api\/media\/file\/([\w.-]+\.(?:webp|png|jpe?g))"/.exec(tag)?.[1];
 		const width = Number(/\swidth="(\d+)"/.exec(tag)?.[1]);
 		if (!file || !width || /\ssrcset=/.test(tag)) return tag;

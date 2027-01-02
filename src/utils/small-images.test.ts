@@ -39,3 +39,8 @@ test("a section's background photo is a smaller copy too", () => {
 	const css = (file: string) => `background-image:linear-gradient(red),url("${file}");background-size:auto,cover`;
 	assert.equal(withSmallerImages(css(FILE)), css("/img/1600/A1.webp"));
 });
+
+test("a page that comes through twice (the 404 page) is the same the second time", () => {
+	const html = '<main><img src="/a.png"><img src="/b.png"></main>';
+	assert.equal(withSmallerImages(withSmallerImages(html)), withSmallerImages(html));
+});
