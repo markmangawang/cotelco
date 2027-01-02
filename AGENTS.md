@@ -257,6 +257,7 @@ npm run typecheck
 npx emdash types     # regenerate emdash-env.d.ts
 npm run design:push  # adds what is missing, changes nothing else
 npm run content:copy # fills an empty local copy from data.db and uploads/
+npm run sign-in      # opens a one-time sign-in to the admin on Cloudflare
 npm run deploy       # builds and puts the code on Cloudflare
 ```
 
@@ -290,8 +291,8 @@ https://cotelco.markmangawang.workers.dev: one Worker, `cotelco`, with a D1 data
 **Before it goes live for visitors:**
 1. Workers Paid, then `npm run deploy`, then the full check again.
 2. The content is Railway's of 2 Jan 2027. If Railway was edited since, copy it again: a snapshot of its `data.db` made with `VACUUM INTO` (never the live file itself) and its `/app/persist/uploads/`, into a new, empty D1: `npm run content:copy -- --remote --db <snapshot> --uploads <folder>`. Then open `/_emdash/api/search?q=a` once to make the search index. Not the local `data.db`: it has the stand-in portraits, and the script refuses it. Some EmVB pages are longer than D1's 100,000 bytes for one statement, so `scripts/d1-sql.mjs` cuts them.
-3. Sign in. Passkeys belong to the address they were made at, so a new one is needed. `generateTokenWithHash()` of `@emdash-cms/auth` gives a token and its hash. Put the hash in the table `auth_tokens` (`hash, user_id, email, type, expires_at`; email null, type `magic_link`, five minutes), then the user opens `/_emdash/api/auth/magic-link/verify?token=<token>&redirect=/_emdash/admin/settings/security?addPasskey=1` once. The link goes only to the user's own screen, never into chat or files.
-4. Once it is right: delete `scripts/`, `content:copy`, the local `data.db` and `uploads/`, and this list.
+3. Sign in: passkeys belong to the address they were made at, so after a change of address the user runs `npm run sign-in` (`scripts/sign-in.mjs`). It opens a one-time link in their browser, valid for 5 minutes, and then they add a passkey. The user runs it, not Claude, and the link never goes into chat or files.
+4. Once it is right: delete `scripts/to-cloudflare.mjs`, `scripts/d1-sql*`, `content:copy`, the local `data.db` and `uploads/`, and this list.
 
 **The old live site** is the Node version on Railway (https://cotelco-production.up.railway.app), deployed from `main`. Until Cloudflare takes over, its database is the source of truth. **Don't merge `cloudflare` into `main` before then**: Railway would deploy it and stop. How it works is on `main`, in `.agents/skills/emdash-railway-setup/SKILL.md`.
 
