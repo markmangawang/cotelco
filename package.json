@@ -11,24 +11,27 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "start": "node ./dist/server/entry.mjs",
+    "deploy": "astro build && cf deploy --prebuilt",
     "typecheck": "astro check",
     "design:push": "node design/push.mjs",
+    "content:copy": "node scripts/to-cloudflare.mjs",
     "test": "node --test"
   },
   "dependencies": {
-    "@astrojs/node": "^11.1.5",
+    "@astrojs/cloudflare": "^15.0.1",
     "@astrojs/react": "^7.0.0",
+    "@emdash-cms/cloudflare": "^1.8.0",
     "@emdash-cms/plugin-forms": "^0.2.17",
     "@perkyzz/emvb": "^1.7.0",
     "astro": "^7.3.2",
     "emdash": "^1.8.0",
     "lenis": "^1.3.32",
     "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "sharp": "^0.35.6"
+    "react-dom": "19.2.4"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10"
+    "@astrojs/check": "^0.9.10",
+    "cf": "^1.4.0",
+    "wrangler": "^4.177.0"
   }
 }

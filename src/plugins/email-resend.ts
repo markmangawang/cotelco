@@ -1,6 +1,6 @@
 /**
- * Sends the site's email through Resend, over the web: Railway blocks normal mail (SMTP) below its Pro
- * plan. Used only when RESEND_API_KEY is set (astro.config.mjs). Without a domain of its own, Resend
+ * Sends the site's email through Resend, over the web. Used only when RESEND_API_KEY is set, both while
+ * building (astro.config.mjs) and as a secret of the Worker. Without a domain of its own, Resend
  * delivers only to the address its account was opened with, so open it with the one the form writes to.
  * With a verified domain, set EMAIL_FROM to an address on it.
  */

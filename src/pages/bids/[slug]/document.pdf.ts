@@ -4,15 +4,14 @@
  */
 import type { APIRoute } from "astro";
 import { decodeSlug, getEmDashEntry } from "emdash";
-import { openAsBlob } from "node:fs";
 import { bidDocument } from "../../../utils/bid-document";
 
-export const GET: APIRoute = async ({ params }) => {
+export const GET: APIRoute = async ({ params, locals }) => {
 	const slug = decodeSlug(params.slug);
 	const { entry } = slug ? await getEmDashEntry("bids", slug) : {};
-	const file = await bidDocument(entry?.data.document);
+	const file = await bidDocument(entry?.data.document, locals.emdash.storage);
 	if (!file) return new Response(null, { status: 404 });
-	return new Response(await openAsBlob(file.path), {
+	return new Response(file.body, {
 		headers: {
 			"Content-Type": "application/pdf",
 			"Content-Length": String(file.size),

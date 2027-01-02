@@ -10,8 +10,12 @@ data.db-*
 .env
 .env.*
 !.env.example
+.dev.vars*
 
-# Railway volume, when EMDASH_DATA_DIR points here
+# Cloudflare: builds, and the local database and files
+.cloudflare
+.wrangler
+
 persist
 
 # Stand-in portraits from remote.com (not ours to publish): replace with COTELCO photos

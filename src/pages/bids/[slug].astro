@@ -19,7 +19,9 @@ const seo = getSeoMeta(bid, {
 	siteUrl: Astro.url.origin,
 	path: Astro.url.pathname.replace(/\/$/, ""),
 });
-const file = await bidDocument(bid.data.document);
+const file = await bidDocument(bid.data.document, Astro.locals.emdash.storage);
+// Only its size is shown here.
+await file?.body.cancel();
 const pdf = `/bids/${bid.id}/document.pdf`;
 // The form fills itself in from this (contact-form.ts).
 const ask = `/contact?bid=${encodeURIComponent(bid.data.title)}#message`;

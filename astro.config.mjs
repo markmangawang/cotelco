@@ -1,22 +1,37 @@
-import node from "@astrojs/node";
+import cloudflare from "@astrojs/cloudflare";
+import { cacheCloudflare } from "@astrojs/cloudflare/cache";
 import { fileURLToPath } from "node:url";
 import react from "@astrojs/react";
+import { d1, r2 } from "@emdash-cms/cloudflare";
 import { formsPlugin } from "@emdash-cms/plugin-forms";
 import { emvb } from "@perkyzz/emvb";
 import { defineConfig } from "astro/config";
-import emdash, { local } from "emdash/astro";
-import { sqlite } from "emdash/db";
+import emdash from "emdash/astro";
 
-// Where the live database and uploads are kept. Railway sets this to its volume; locally it is the project folder.
-const DATA = process.env.EMDASH_DATA_DIR ?? ".";
+// How long Cloudflare keeps a page for visitors, in seconds. Publishing any of these collections clears it at once.
+// Keep this on every public page: without it a page is kept for two hours.
+const KEEP = {
+	maxAge: 300,
+	swr: 3600,
+	tags: ["posts", "bids", "pages", "emvb_pages", "emvb_theme_parts", "emdash:taxonomy:category", "emdash:taxonomy:tag"],
+};
 
 export default defineConfig({
 	output: "server",
-	adapter: node({
-		mode: "standalone",
-	}),
-	// Built styles and scripts go through src/fast-pages.ts, which compresses them.
-	build: { assetsPrefix: { css: "/z", js: "/z", fallback: "/" } },
+	adapter: cloudflare(),
+	cache: { provider: cacheCloudflare() },
+	routeRules: {
+		"/": KEEP,
+		"/[slug]": KEEP,
+		"/search": KEEP,
+		"/posts": KEEP,
+		"/posts/[slug]": KEEP,
+		"/bids/[slug]": KEEP,
+		"/bids/[slug]/document.pdf": KEEP,
+		"/category/[slug]": KEEP,
+		"/tag/[slug]": KEEP,
+		"/[...archive]/page/[n]": KEEP,
+	},
 	image: {
 		layout: "constrained",
 		responsiveStyles: true,
@@ -64,12 +79,11 @@ export default defineConfig({
 	integrations: [
 		react(),
 		emdash({
-			middleware: { outer: "./src/fast-pages.ts" },
-			database: sqlite({ url: `file:${DATA}/data.db` }),
-			storage: local({
-				directory: `${DATA}/uploads`,
-				baseUrl: "/_emdash/api/media/file",
-			}),
+			middleware: { outer: "./src/outer.ts" },
+			// Editors get kept pages too, so their toolbar is added in the browser.
+			toolbar: "client",
+			database: d1({ binding: "DB", session: "auto", coalesce: true }),
+			storage: r2({ binding: "MEDIA" }),
 			plugins: [
 				emvb({ canvasStyles: ["/styles/site.css"] }),
 				// The contact form: admin > Forms.
